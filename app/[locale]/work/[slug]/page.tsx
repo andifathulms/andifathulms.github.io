@@ -48,7 +48,7 @@ const mdxComponents = {
 };
 
 export function generateStaticParams() {
-  const slugs = getAllProjectSlugs();
+  const slugs = getAllProjectSlugs().filter((slug) => getProjectMeta(slug)?.status !== 'placeholder');
   return routing.locales.flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug }))
   );

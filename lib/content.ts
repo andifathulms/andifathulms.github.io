@@ -137,9 +137,10 @@ export function getProjectIcon(slug: string): string | null {
 export function getAllProjects(locale?: string): ProjectMeta[] {
   if (!fs.existsSync(PROJECTS_DIR)) return [];
 
+  // Folders starting with "_" are templates, never projects.
   const dirs = fs
     .readdirSync(PROJECTS_DIR)
-    .filter((f) => fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory());
+    .filter((f) => !f.startsWith('_') && fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory());
 
   const projects = dirs
     .map((slug) => {
@@ -275,7 +276,7 @@ export function getAllProjectSlugs(): string[] {
   if (!fs.existsSync(PROJECTS_DIR)) return [];
   return fs
     .readdirSync(PROJECTS_DIR)
-    .filter((f) => fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory());
+    .filter((f) => !f.startsWith('_') && fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory());
 }
 
 export interface ProjectScreenshot {
