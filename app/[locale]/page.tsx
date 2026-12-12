@@ -47,6 +47,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tn = await getTranslations({ locale, namespace: 'nav' });
   const tcv = await getTranslations({ locale, namespace: 'cv' });
   const tcvEn = await getTranslations({ locale: 'en', namespace: 'cv' });
+  const tp = await getTranslations({ locale, namespace: 'profile' });
 
   const government = getTrackProjects('government', locale);
   const lab = getTrackProjects('lab', locale);
@@ -122,7 +123,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         sub={t('hero.subheadline')}
         cv={t('hero.cta_cv_view')}
         contact={tn('contact')}
-        availability={t('hero.availability')}
+        availability={tp('availability')}
       />
 
       <Container as="section" aria-labelledby="reg-h" className="pt-[clamp(2.25rem,1.5rem+2.4vw,3.25rem)]">

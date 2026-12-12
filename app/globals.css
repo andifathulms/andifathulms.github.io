@@ -1052,3 +1052,45 @@
   .clock-line:has(time:empty) .clock-live { display: none; }
   .clock-line:not(:has(time:empty)) .clock-static { display: none; }
 }
+
+/* ------------------------------------------------------------------------
+   CV (phase 07): the sheet on screen, two A4 pages on paper.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .cv-folio { display: none; }
+}
+
+/* Unlayered on purpose, like the global print block above (see 07 §6.2b). */
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+  .cv-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    font-size: 10pt;
+  }
+  .cv-sheet,
+  .cv-sheet :where(h1, h2, h3, p, li, a, span, dt, dd) { color: #000 !important; }
+  /* Never hide the name or the contacts on paper. */
+  .cv-sheet > header { display: block !important; visibility: visible !important; }
+  .cv-contact { display: flex !important; }
+  .cv-contact a { min-height: 0 !important; }
+  .cv-folio {
+    display: block !important;
+    height: 5mm;
+    margin-bottom: 4mm;
+    background-color: #111;
+    opacity: 0.1;
+    -webkit-mask: url('/images/patterns/folio.svg') 0 0 / 5mm 5mm repeat-x;
+    mask: url('/images/patterns/folio.svg') 0 0 / 5mm 5mm repeat-x;
+  }
+  .cv-sheet h1 { font-size: 22pt !important; line-height: 1.1 !important; }
+  .cv-sheet .text-lead { font-size: 11pt !important; }
+  .cv-sheet :is(.text-small, .text-label, .text-body) { font-size: 9.5pt !important; line-height: 1.4 !important; }
+  .cv-section { display: grid !important; grid-template-columns: 28mm minmax(0, 1fr) !important; padding-block: 2.5mm !important; }
+  .cv-section > div > * + * { margin-top: 2mm !important; }
+  .cv-role { break-inside: avoid; }
+  .cv-sheet a[href]::after { content: none !important; }
+}

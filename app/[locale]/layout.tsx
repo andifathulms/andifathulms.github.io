@@ -89,7 +89,7 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: 'a11y' });
   // Strings the header's client parts need from server-only namespaces.
   const tc = await getTranslations({ locale, namespace: 'contact' });
-  const th = await getTranslations({ locale, namespace: 'home' });
+  const tp = await getTranslations({ locale, namespace: 'profile' });
   const contactLinks = {
     mailto: `mailto:${CONTACT.email}?subject=${encodeURIComponent(tc('email_subject'))}`,
     whatsapp: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(tc('whatsapp_message'))}`,
@@ -136,7 +136,7 @@ export default async function LocaleLayout({
             projectCount={projectCount}
             govSlugs={govSlugs}
             links={contactLinks}
-            availability={th('hero.availability')}
+            availability={tp('availability')}
           />
           {/* The skip link focuses this. It kept outline-none, so nothing
               confirmed the jump had happened. */}

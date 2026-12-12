@@ -1,239 +1,171 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { Link } from '@/i18n/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getPortfolioStats, getSelectedProjects, getStackGroups, getTrackProjects } from '@/lib/content';
+import { statusOf } from '@/lib/project';
+import { PROFILE, whatsappHref } from '@/lib/profile';
+import { getProfile } from '@/lib/profile.server';
+import { routeMetadata, SITE_URL } from '@/lib/site';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import HoverPrefetchLink from '@/components/HoverPrefetchLink';
 import PrintButton from '@/components/PrintButton';
-import TrackMark from '@/components/TrackMark';
-import {
-  getPortfolioStats,
-  getSelectedProjects,
-  getStackUsage,
-  getTrackProjects,
-  type ProjectMeta,
-} from '@/lib/content';
-import { CONTACT, routeMetadata, SITE_URL } from '@/lib/site';
+import StatusMark from '@/components/StatusMark';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'cv' });
-  return routeMetadata({
-    locale,
-    path: '/cv',
-    title: t('title'),
-    description: t('meta_description'),
-  });
+  return routeMetadata({ locale, path: '/cv', title: t('title'), description: t('meta_description') });
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+function CvSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <h2 className="mb-5 border-b border-line pb-2 font-mono text-xs uppercase tracking-widest text-subtle">
-      {children}
-    </h2>
+    <section className="cv-section grid gap-x-6 gap-y-2 border-t border-line py-5 sm:grid-cols-[9rem_minmax(0,1fr)]">
+      <h2 className="text-label font-semibold text-ink">{title}</h2>
+      <div className="min-w-0 space-y-4 text-small leading-relaxed text-prose">{children}</div>
+    </section>
   );
 }
 
-function ProjectLine({ project }: { project: ProjectMeta }) {
-  return (
-    <li className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
-      <div>
-        <Link href={`/work/${project.slug}`} className="font-medium text-ink hover:text-ink">
-          {project.title}
-        </Link>
-        <p className="text-muted">{project.tagline}</p>
-        <p className="mt-1 text-sm text-subtle">{project.techStack.slice(0, 5).join(' · ')}</p>
-      </div>
-      <p className="font-mono text-xs text-subtle sm:text-right">{project.timeframe}</p>
-    </li>
-  );
-}
-
-/**
- * A one-page résumé built from the same manifests as the rest of the site, so
- * it can't fall out of date. It uses only facts the site already states; the
- * print stylesheet in globals.css turns it into a clean black-on-white page.
- */
-export default async function CvPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function CvPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'cv' });
+  const tk = await getTranslations({ locale, namespace: 'contact' });
 
-  // Work history comes from the PDF résumé (public/CV_…pdf); keep the two in
-  // step when either changes. Projects below are read from the manifests.
-  const experience = t.raw('experience') as {
-    role: string;
-    org: string;
-    meta: string;
-    body: string;
-    points: string[];
-  }[];
+  const profile = await getProfile(locale);
   const stats = getPortfolioStats();
   const government = getTrackProjects('government', locale);
-  const lab = getTrackProjects('lab', locale);
-  const selectedLab = getSelectedProjects(locale, 'lab').slice(0, 8);
-  const stack = getStackUsage().filter((s) => s.count > 1).slice(0, 14);
-
-  // Skills named in the manifests, most frequent first.
-  const skillCounts = new Map<string, number>();
-  for (const p of [...government, ...lab]) {
-    for (const s of p.skills ?? []) skillCounts.set(s, (skillCounts.get(s) ?? 0) + 1);
-  }
-  const skills = [...skillCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 16)
-    .map(([name]) => name);
+  const selectedLab = getSelectedProjects(locale, 'lab').slice(0, 6);
+  const { groups } = getStackGroups(locale);
+  const webUrl = `${SITE_URL}/${locale}/cv/`;
+  const built = new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
 
   const contacts = [
-    { label: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { label: SITE_URL.replace('https://', ''), href: SITE_URL },
-    { label: CONTACT.linkedin.replace('https://', ''), href: CONTACT.linkedin },
-    { label: CONTACT.github.replace('https://', ''), href: CONTACT.github },
+    { label: PROFILE.email, href: `mailto:${PROFILE.email}`, nowrap: false },
+    { label: PROFILE.whatsappDisplay, href: whatsappHref(tk('whatsapp_message')), nowrap: true },
+    { label: PROFILE.linkedin.replace('https://', ''), href: PROFILE.linkedin, nowrap: false },
+    { label: PROFILE.github.replace('https://', ''), href: PROFILE.github, nowrap: false },
+    { label: SITE_URL.replace('https://', ''), href: SITE_URL, nowrap: false },
   ];
 
   return (
-    <div className="px-gutter pb-section pt-page-top print:pb-0">
-      <article className="mx-auto max-w-doc">
-        <header className="mb-12 flex flex-wrap items-start justify-between gap-6 border-b border-line pb-10 print:mb-6 print:pb-6">
-          <div>
-            <h1 className="mb-2 font-heading text-h1 font-normal text-ink">{t('name')}</h1>
-            <p className="text-lead text-muted">
-              {t('headline')} · {t('location')}
-            </p>
-            <ul className="print-no-href mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-              {contacts.map((c) => (
-                <li key={c.href}>
-                  <a
-                    href={c.href}
-                    target={c.href.startsWith('http') ? '_blank' : undefined}
-                    rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="text-muted hover:text-ink"
-                  >
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="print-hide flex flex-wrap gap-3">
-            <a
-              href={CONTACT.cvPdf}
-              download
-              className="inline-flex min-h-touch items-center gap-2 rounded-control bg-gold px-5 py-2 text-sm font-medium text-navy transition-colors hover:bg-gold/90"
-            >
-              {t('download')}
-              <span aria-hidden="true">↓</span>
-            </a>
-            <PrintButton label={t('print')} />
-          </div>
-        </header>
+    <Container className="pb-(--section) pt-[clamp(1.5rem,1rem+2vw,3rem)] print:p-0">
+      <div className="print-hide mx-auto mb-4 flex max-w-doc flex-wrap justify-end gap-3">
+        <Button href={PROFILE.cvPdf} variant="primary" download>{t('download')}</Button>
+        <PrintButton label={t('print')} />
+      </div>
 
-        <section className="mb-12 print:mb-0">
-          <SectionTitle>{t('summary_title')}</SectionTitle>
-          <p className="text-lead leading-relaxed text-prose">
-            {t('summary', { government: stats.government, lab: stats.independent, live: stats.live })}
+      <article className="cv-sheet mx-auto max-w-doc border border-line bg-sheet p-[clamp(1.25rem,0.5rem+3vw,3.5rem)]">
+        <header className="cv-head pb-5">
+          <span aria-hidden="true" className="cv-folio" />
+          <h1 className="font-heading text-display text-ink">{PROFILE.name}</h1>
+          <p className="mt-2 text-lead text-ink">{profile.headline}</p>
+          <p className="text-small text-muted">
+            {profile.location} · {profile.timezoneLabel}
           </p>
-        </section>
-
-        <section className="mb-12 print:mb-0">
-          <SectionTitle>{t('experience_title')}</SectionTitle>
-          <ol className="flex flex-col gap-8 print:gap-5">
-            {experience.map((job) => (
-              <li key={job.org}>
-                <p className="font-medium text-ink">
-                  {job.role} · {job.org}
-                </p>
-                <p className="mb-2 font-mono text-xs text-subtle">{job.meta}</p>
-                {job.body && <p className="mb-2 text-prose">{job.body}</p>}
-                <ul className="list-disc space-y-1 pl-5 text-prose marker:text-subtle">
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+          <ul className="cv-contact print-no-href mt-3 flex flex-wrap gap-x-5 text-small">
+            {contacts.map((c) => (
+              <li key={c.href}>
+                <a
+                  href={c.href}
+                  className={`inline-flex min-h-touch items-center text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink sm:min-h-0 ${
+                    c.nowrap ? 'whitespace-nowrap' : '[overflow-wrap:anywhere]'
+                  }`}
+                >
+                  {c.label}
+                </a>
               </li>
             ))}
-          </ol>
-        </section>
-
-        <section className="mb-12 print:mb-0">
-          <SectionTitle>
-            <span className="inline-flex items-center gap-2">
-              <TrackMark track="government" />
-              {t('government_title')} · {government.length}
-            </span>
-          </SectionTitle>
-          <ul className="divide-y divide-line">
-            {government.map((p) => (
-              <ProjectLine key={p.slug} project={p} />
-            ))}
           </ul>
-        </section>
+        </header>
 
-        <section className="mb-12 print:mb-0">
-          <SectionTitle>
-            <span className="inline-flex items-center gap-2">
-              <TrackMark track="lab" />
-              {t('lab_title')}
-            </span>
-          </SectionTitle>
-          <ul className="divide-y divide-line">
-            {selectedLab.map((p) => (
-              <ProjectLine key={p.slug} project={p} />
-            ))}
-          </ul>
-          {lab.length > selectedLab.length && (
-            <Link href="/lab" className="mt-3 inline-flex min-h-touch items-center text-sm text-ink hover:text-ink">
-              {t('lab_more', { count: lab.length - selectedLab.length })} →
-            </Link>
-          )}
-        </section>
+        <CvSection title={t('summary_title')}>
+          <p>{t('summary', { government: stats.government, lab: stats.independent, live: stats.live })}</p>
+        </CvSection>
 
-        <section className="mb-12 print:mb-0 grid gap-10 sm:grid-cols-2">
-          {skills.length > 0 && (
-            <div>
-              <SectionTitle>{t('skills_title')}</SectionTitle>
-              <ul className="flex flex-wrap gap-2">
-                {skills.map((s) => (
-                  <li key={s} className="rounded bg-sunk px-2.5 py-1 text-sm text-ink">
-                    {s}
-                  </li>
+        <CvSection title={t('experience_title')}>
+          {profile.career.map((r) => (
+            <div key={r.key} className="cv-role">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="font-semibold text-ink">
+                  {r.role}, {r.org}
+                </h3>
+                <p className="tabular-nums text-muted">{r.range}</p>
+              </div>
+              <p className="text-muted">{[r.place, r.mode, r.unit, r.title].filter(Boolean).join(' · ')}</p>
+              {r.body && <p className="mt-1">{r.body}</p>}
+              {r.key === 'oikn' && (
+                <>
+                  <p className="mt-2 font-medium text-ink">{t('systems_title')}</p>
+                  <ul className="mt-1 grid gap-x-6 sm:grid-cols-2">
+                    {government.map((p) => {
+                      const s = statusOf(p, locale);
+                      return (
+                        <li key={p.slug} className="grid grid-cols-[minmax(min-content,1fr)_minmax(0,max-content)] items-baseline gap-3 border-b border-line py-1">
+                          <HoverPrefetchLink href={`/work/${p.slug}`} className="inline-flex min-h-touch items-center text-ink no-underline hover:underline sm:min-h-0">
+                            {p.title}
+                          </HoverPrefetchLink>
+                          <StatusMark status={s.key} label={s.label} className="min-w-0 justify-end text-right" />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
+              <ul className="mt-2 list-disc space-y-1 ps-5 marker:text-subtle">
+                {r.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
             </div>
-          )}
-          <div>
-            <SectionTitle>{t('stack_title')}</SectionTitle>
-            <ul className="columns-2 gap-6 text-sm">
-              {stack.map((s) => (
-                <li key={s.name} className="flex justify-between gap-3 py-0.5 text-muted">
-                  <span>{s.name}</span>
-                  <span className="font-mono text-subtle">{s.count}</span>
-                </li>
+          ))}
+        </CvSection>
+
+        <CvSection title={t('lab_title')}>
+          <ul className="space-y-1.5">
+            {selectedLab.map((p) => (
+              <li key={p.slug} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <span>
+                  <HoverPrefetchLink href={`/work/${p.slug}`} className="font-medium text-ink no-underline hover:underline">
+                    {p.title}
+                  </HoverPrefetchLink>
+                  <span className="text-muted">: {p.tagline}</span>
+                </span>
+                <span className="tabular-nums text-muted">{p.timeframe}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-muted print:hidden">
+            <HoverPrefetchLink href="/lab" className="inline-flex min-h-touch items-center text-ink underline decoration-line-strong underline-offset-4">
+              {t('lab_more', { count: stats.independent - selectedLab.length })}
+            </HoverPrefetchLink>
+          </p>
+        </CvSection>
+
+        <CvSection title={t('stack_title')}>
+          <dl className="space-y-1">
+            {groups
+              .filter((g) => g.tools.length > 0)
+              .map((g) => (
+                <div key={g.key} className="grid gap-x-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                  <dt className="font-medium text-ink">{g.label}</dt>
+                  <dd>{g.tools.map((u) => `${u.name} ${u.count}`).join(' · ')}</dd>
+                </div>
               ))}
-            </ul>
-          </div>
-        </section>
+          </dl>
+        </CvSection>
 
-        <section className="mb-12 print:mb-0 grid gap-10 sm:grid-cols-2">
-          <div>
-            <SectionTitle>{t('education_title')}</SectionTitle>
-            <p className="text-prose">{t('education')}</p>
-          </div>
-          <div>
-            <SectionTitle>{t('languages_title')}</SectionTitle>
-            <p className="text-prose">{t('languages')}</p>
-          </div>
-        </section>
+        <CvSection title={t('education_title')}>
+          <p>{profile.education}</p>
+        </CvSection>
 
-        <p className="border-t border-line pt-6 text-sm text-subtle print:pt-3">
-          {t('generated_note')}
-        </p>
+        <CvSection title={t('languages_title')}>
+          <p>{profile.languages}</p>
+        </CvSection>
+
+        <p className="border-t border-line pt-4 text-label text-subtle">{t('web_version', { url: webUrl, date: built })}</p>
       </article>
-    </div>
+    </Container>
   );
 }

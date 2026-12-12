@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { getAllProjects } from '@/lib/content';
+import { PROFILE } from '@/lib/profile';
 import { CONTACT, SOCIALS } from '@/lib/site';
 import { cx } from '@/lib/cx';
 import BackCoverSwitch from './BackCoverSwitch';
@@ -126,7 +127,7 @@ export default async function BackCover({ locale }: { locale: string }) {
         <figure className="col-span-6 sm:col-span-4 lg:col-span-3">
           <div className="relative aspect-[4/5] overflow-hidden bg-band-raised">
             <Image
-              src="/images/about/photo.jpg"
+              src={PROFILE.portrait}
               alt={t('portrait_alt')}
               width={941}
               height={941}
