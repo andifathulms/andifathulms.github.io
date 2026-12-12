@@ -5,7 +5,11 @@
     "about": "About",
     "cv": "CV",
     "contact": "Contact",
-    "search": "Search"
+    "search": "Search",
+    "home": "Home",
+    "view_cv": "View CV",
+    "email": "Email",
+    "whatsapp": "Chat on WhatsApp"
   },
   "home": {
     "hero": {
@@ -280,13 +284,23 @@
     "channels_label": "Reach me",
     "also_label": "Also",
     "note": "For a role, a link to the job description is enough. For a project, a few sentences about what you're building and your timeline.",
-    "copied_announcement": "Copied to clipboard"
+    "copied_announcement": "Copied to clipboard",
+    "reply_line": "It’s <clock></clock> in Nusantara (WITA, UTC+8). I usually reply within one working day.",
+    "wa_aside": "Opens with a short message ready to send",
+    "cv_view": "View the CV",
+    "cv_pdf": "PDF, 2 pages"
   },
   "footer": {
     "tagline": "Fullstack developer building government systems for Indonesia's new capital.",
     "copyright": "© {year} Andi Fathul Mukminin",
     "links_title": "Pages",
-    "social_title": "Elsewhere"
+    "social_title": "Elsewhere",
+    "colophon_title": "Colophon",
+    "colophon_facts": "Set in Newsreader and Hanken Grotesk. {count} projects, the newest added on {date}. Every number on this site is read from the project files at build time.",
+    "colophon_facts_nodate": "Set in Newsreader and Hanken Grotesk. {count} projects. Every number on this site is read from the project files at build time.",
+    "back_top": "Back to top",
+    "portrait_alt": "Portrait of Andi Fathul Mukminin",
+    "portrait_caption": "Andi Fathul Mukminin, Nusantara"
   },
   "palette": {
     "open": "Search projects",
@@ -294,7 +308,17 @@
     "no_results": "No projects match that.",
     "hint": "↑ ↓ to move · Enter to open · Esc to close",
     "pages": "Pages",
-    "projects": "Projects"
+    "projects": "Projects",
+    "placeholder_v2": "Search {count} projects",
+    "no_results_v2": "Nothing matches “{q}”. Try a topic (maps, permits, Quran) or a tool (Django, Leaflet).",
+    "browse_lab": "Browse the lab",
+    "close": "Close",
+    "quick_actions": "Quick actions",
+    "gov": "Government systems",
+    "lab_picks": "Lab picks",
+    "loading": "Loading projects",
+    "copy_email": "Copy email address",
+    "copied": "Email address copied"
   },
   "status": {
     "live": "Live",

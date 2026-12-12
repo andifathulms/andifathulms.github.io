@@ -7,6 +7,9 @@ export const SITE_NAME = 'AFM Studio';
 export const CONTACT = {
   email: 'officialandifathul@gmail.com',
   whatsapp: '6281355056456', // international format, no leading 0 / no +
+  // How the number is shown (it is already printed on the PDF CV). Keep in
+  // step with `whatsapp`.
+  whatsappDisplay: '+62 813-5505-6456',
   linkedin: 'https://linkedin.com/in/andifathulmukminin',
   github: 'https://github.com/andifathulms',
   // The PDF résumé, served as-is from public/. /cv is the web version.

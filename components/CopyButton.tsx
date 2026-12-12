@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { cx } from '@/lib/cx';
+import { CopyIcon } from './ui/icons';
 
 interface CopyButtonProps {
   value: string;
@@ -8,8 +10,10 @@ interface CopyButtonProps {
   copiedLabel: string;
   /** Announced when the copy succeeds; the visible label change is silent. */
   announcement: string;
-  /** Shown briefly when the clipboard write throws — previously silent. */
+  /** Shown briefly when the clipboard write throws. */
   failedLabel?: string;
+  /** 'band' on the back cover, 'paper' everywhere else. */
+  tone?: 'paper' | 'band';
 }
 
 export default function CopyButton({
@@ -18,6 +22,7 @@ export default function CopyButton({
   copiedLabel,
   announcement,
   failedLabel,
+  tone = 'paper',
 }: CopyButtonProps) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
@@ -32,20 +37,24 @@ export default function CopyButton({
   };
 
   const label =
-    state === 'copied' ? `${copiedLabel} ✓` : state === 'failed' ? failedLabel ?? copyLabel : copyLabel;
+    state === 'copied' ? `${copiedLabel} ✓` : state === 'failed' ? (failedLabel ?? copyLabel) : copyLabel;
 
   return (
     <>
       <button
         type="button"
         onClick={onCopy}
-        className="min-h-touch inline-flex items-center font-mono text-meta text-subtle hover:text-ink border border-control hover:border-ink px-2.5 py-1 rounded transition-colors"
         aria-label={`${copyLabel} ${value}`}
+        className={cx(
+          'inline-flex min-h-touch shrink-0 items-center gap-1.5 rounded-control border px-3.5 text-label transition-colors duration-(--dur-hover) ease-standard',
+          tone === 'band'
+            ? 'border-line-band bg-band-raised text-band-text hover:border-control-band'
+            : 'border-control bg-transparent text-ink hover:border-ink hover:bg-sunk'
+        )}
       >
+        <CopyIcon className="size-3.5" />
         {label}
       </button>
-      {/* The label flip is visual only — a screen reader got no confirmation
-          that the address had been copied, or that the copy failed. */}
       <span className="sr-only" role="status">
         {state === 'copied' ? announcement : ''}
         {state === 'failed' ? failedLabel : ''}

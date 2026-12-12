@@ -5,7 +5,11 @@
     "about": "Tentang",
     "cv": "CV",
     "contact": "Kontak",
-    "search": "Cari"
+    "search": "Cari",
+    "home": "Beranda",
+    "view_cv": "Lihat CV",
+    "email": "Email",
+    "whatsapp": "Chat di WhatsApp"
   },
   "home": {
     "hero": {
@@ -280,13 +284,23 @@
     "channels_label": "Hubungi saya",
     "also_label": "Lainnya",
     "note": "Untuk posisi, tautan ke deskripsi pekerjaannya sudah cukup. Untuk proyek, beberapa kalimat tentang apa yang dibangun dan tenggat waktunya.",
-    "copied_announcement": "Tersalin ke clipboard"
+    "copied_announcement": "Tersalin ke clipboard",
+    "reply_line": "Sekarang pukul <clock></clock> di Nusantara (WITA, UTC+8). Saya biasanya membalas dalam satu hari kerja.",
+    "wa_aside": "Langsung terisi pesan singkat siap kirim",
+    "cv_view": "Lihat CV",
+    "cv_pdf": "PDF, 2 halaman"
   },
   "footer": {
     "tagline": "Fullstack developer yang membangun sistem pemerintahan untuk ibu kota baru Indonesia.",
     "copyright": "© {year} Andi Fathul Mukminin",
     "links_title": "Halaman",
-    "social_title": "Di tempat lain"
+    "social_title": "Di tempat lain",
+    "colophon_title": "Kolofon",
+    "colophon_facts": "Huruf: Newsreader dan Hanken Grotesk. {count} proyek, yang terbaru ditambahkan pada {date}. Setiap angka di situs ini dibaca dari berkas proyek saat build.",
+    "colophon_facts_nodate": "Huruf: Newsreader dan Hanken Grotesk. {count} proyek. Setiap angka di situs ini dibaca dari berkas proyek saat build.",
+    "back_top": "Kembali ke atas",
+    "portrait_alt": "Foto Andi Fathul Mukminin",
+    "portrait_caption": "Andi Fathul Mukminin, Nusantara"
   },
   "palette": {
     "open": "Cari proyek",
@@ -294,7 +308,17 @@
     "no_results": "Tidak ada proyek yang cocok.",
     "hint": "↑ ↓ untuk berpindah · Enter untuk membuka · Esc untuk menutup",
     "pages": "Halaman",
-    "projects": "Proyek"
+    "projects": "Proyek",
+    "placeholder_v2": "Cari {count} proyek",
+    "no_results_v2": "Tidak ada yang cocok dengan “{q}”. Coba topik (peta, perizinan, Al-Qur’an) atau alat (Django, Leaflet).",
+    "browse_lab": "Jelajahi lab",
+    "close": "Tutup",
+    "quick_actions": "Aksi cepat",
+    "gov": "Sistem pemerintahan",
+    "lab_picks": "Pilihan lab",
+    "loading": "Memuat proyek",
+    "copy_email": "Salin alamat email",
+    "copied": "Alamat email tersalin"
   },
   "status": {
     "live": "Live",
