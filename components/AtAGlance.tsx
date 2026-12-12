@@ -1,4 +1,5 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { statusOf } from '@/lib/project';
 import type { ProjectMeta } from '@/lib/content';
 
 /**
@@ -8,7 +9,9 @@ import type { ProjectMeta } from '@/lib/content';
  */
 export default function AtAGlance({ project }: { project: ProjectMeta }) {
   const t = useTranslations('case_study');
-  const isPrivate = project.status === 'private';
+  const locale = useLocale();
+  const isPrivate = project.release === 'private';
+  const status = statusOf(project, locale);
   // Access badge only makes sense when there's a public URL to click through to.
   const accessBadge =
     project.liveUrl && project.access && project.access !== 'public' ? project.access : null;
@@ -18,6 +21,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
     { label: t('role'), value: project.role },
     { label: t('timeframe'), value: project.timeframe, mono: true },
     { label: t('result'), value: project.glance?.result },
+    { label: t('status_note_label'), value: project.statusNote ?? undefined },
   ].filter((r) => r.value);
 
   return (
@@ -52,10 +56,10 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
           </span>
         ) : (
           <>
-            {project.liveUrl &&
-              (project.liveIsStaging ? (
+            {status.url &&
+              (status.urlKind === 'staging' ? (
                 <a
-                  href={project.liveUrl}
+                  href={status.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-gov border border-line-strong min-h-touch inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control hover:border-ink transition-colors"
@@ -72,7 +76,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
                 </a>
               ) : (
                 <a
-                  href={project.liveUrl}
+                  href={status.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   // min-h-touch to match its neighbours: every other control
@@ -99,28 +103,22 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
                 <span className="sr-only">— {t('access_registration_hint')}</span>
               </span>
             )}
-            {Array.isArray(project.githubUrl)
-              ? project.githubUrl.map((url, i) => (
-                  <a
-                    key={url}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-muted border border-control min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-ink transition-colors"
-                  >
-                    {t('view_github')} {project.githubUrl!.length > 1 ? `(${i + 1})` : ''} ↗
-                  </a>
-                ))
-              : project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-muted border border-control min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-ink transition-colors"
-                  >
-                    {t('view_github')} ↗
-                  </a>
-                )}
+            {project.repos
+              .filter((repo) => repo.public)
+              .map((repo) => (
+                <a
+                  key={repo.url}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted border border-control min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-ink transition-colors"
+                >
+                  {repo.label
+                    ? t('view_repo', { label: locale === 'id' ? repo.label.id : repo.label.en })
+                    : t('view_github')}{' '}
+                  ↗
+                </a>
+              ))}
           </>
         )}
 

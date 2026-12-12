@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
-import { getAllProjects } from '@/lib/content';
+import { getAllProjectSlugs } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
 
 // Static export emits this as /sitemap.xml at build time.
@@ -8,9 +8,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = ['', '/work', '/lab', '/about', '/cv', '/contact'];
-  const projectPaths = getAllProjects()
-    .filter((p) => p.status !== 'placeholder')
-    .map((p) => `/work/${p.slug}`);
+  const projectPaths = getAllProjectSlugs().map((slug) => `/work/${slug}`);
 
   const allPaths = [...staticPaths, ...projectPaths];
 

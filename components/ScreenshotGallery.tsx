@@ -76,10 +76,10 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
                     and the button carries the action. Three copies of the same
                     caption is noise, not description. */}
                 <Image
-                  src={shot.src}
+                  src={shot.thumb ?? shot.src}
                   alt=""
-                  width={800}
-                  height={500}
+                  width={shot.device === 'mobile' ? 360 : 800}
+                  height={shot.device === 'mobile' ? 780 : 450}
                   className="w-full h-auto object-cover transition-opacity group-hover:opacity-90"
                 />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -92,6 +92,11 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
             {shot.caption && (
               <figcaption className="mt-2.5 px-0.5 text-sm text-muted">
                 {shot.caption}
+                {shot.data !== 'real' && (
+                  <span className="block text-subtle">
+                    {t(shot.data === 'demo' ? 'screen_demo' : 'screen_blurred')}
+                  </span>
+                )}
               </figcaption>
             )}
           </figure>
@@ -143,7 +148,7 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
             <div className="rounded border border-control overflow-hidden bg-navy/60">
               <Image
                 src={screenshots[activeIndex].src}
-                alt={screenshots[activeIndex].caption}
+                alt={screenshots[activeIndex].alt}
                 width={1600}
                 height={1000}
                 // 65vh left no room for the controls above and below once the

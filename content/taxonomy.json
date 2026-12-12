@@ -1,0 +1,71 @@
+{
+  "topics": [
+    {
+      "key": "indonesia-in-data",
+      "en": "Indonesia in data",
+      "id": "Indonesia dalam data",
+      "blurb": {
+        "en": "Climate, earthquakes, rainfall, languages and cities, computed from public data you can check.",
+        "id": "Iklim, gempa, curah hujan, bahasa, dan kota, dihitung dari data publik yang bisa diperiksa."
+      }
+    },
+    {
+      "key": "how-software-works",
+      "en": "How software works",
+      "id": "Cara kerja perangkat lunak",
+      "blurb": {
+        "en": "Interactive replays of what databases, networks and version control do inside.",
+        "id": "Tayangan interaktif tentang apa yang terjadi di dalam database, jaringan, dan version control."
+      }
+    },
+    {
+      "key": "money-work-daily-life",
+      "en": "Money, work and daily life",
+      "id": "Uang, kerja, dan keseharian",
+      "blurb": {
+        "en": "Mortgages, banknotes, QRIS payments, drug doses, inheritance shares and public holidays, worked out step by step.",
+        "id": "KPR, uang kertas, pembayaran QRIS, dosis obat, pembagian waris, dan hari libur, dihitung langkah demi langkah."
+      }
+    },
+    {
+      "key": "culture-faith-language",
+      "en": "Culture, faith and language",
+      "id": "Budaya, iman, dan bahasa",
+      "blurb": {
+        "en": "Calendars, scripts, instruments, traditional houses and hadith chains, read with their sources beside them.",
+        "id": "Kalender, aksara, alat musik, rumah adat, dan sanad hadis, dibaca bersama sumbernya."
+      }
+    },
+    {
+      "key": "science-and-play",
+      "en": "Science and play",
+      "id": "Sains dan permainan",
+      "blurb": {
+        "en": "Physics, chemistry, sound, the map of the sciences, sports rules and a few games for the browser.",
+        "id": "Fisika, kimia, bunyi, peta ilmu pengetahuan, aturan olahraga, dan beberapa game untuk browser."
+      }
+    }
+  ],
+  "shapeDesc": {
+    "workflow": {
+      "en": "Tools that move a task between people and keep the record.",
+      "id": "Alat yang memindahkan tugas antarorang dan menyimpan catatannya."
+    },
+    "data": {
+      "en": "Public data turned into maps and charts anyone can check.",
+      "id": "Data publik yang diolah menjadi peta dan grafik yang bisa diperiksa siapa saja."
+    },
+    "tool": {
+      "en": "Calculators and converters for everyday questions: dates, doses, mortgages, numbers in words.",
+      "id": "Kalkulator dan pengonversi untuk pertanyaan sehari-hari: tanggal, dosis obat, KPR, angka jadi kata."
+    },
+    "explainer": {
+      "en": "Interactive walk-throughs of how something works, from Git to rainfall.",
+      "id": "Penjelasan interaktif tentang cara kerja sesuatu, dari Git sampai curah hujan."
+    },
+    "game": {
+      "en": "Games you can play in the browser.",
+      "id": "Game yang bisa dimainkan di browser."
+    }
+  }
+}

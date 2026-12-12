@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { routeMetadata } from '@/lib/site';
 import WorkGallery from '@/components/WorkGallery';
 import TrackMark from '@/components/TrackMark';
-import { getAllProjects, getTrackProjects } from '@/lib/content';
+import { getProjectSummaries, getTrackProjects } from '@/lib/content';
 
 export async function generateMetadata({
   params,
@@ -34,7 +34,7 @@ export default async function LabPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'work' });
 
-  const projects = getAllProjects(locale).filter((p) => p.status !== 'placeholder');
+  const projects = getProjectSummaries(locale);
   const labCount = getTrackProjects('lab').length;
 
   return (

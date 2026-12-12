@@ -5,6 +5,7 @@ import PrintButton from '@/components/PrintButton';
 import TrackMark from '@/components/TrackMark';
 import {
   getPortfolioStats,
+  getSelectedProjects,
   getStackUsage,
   getTrackProjects,
   type ProjectMeta,
@@ -75,7 +76,7 @@ export default async function CvPage({
   const stats = getPortfolioStats();
   const government = getTrackProjects('government', locale);
   const lab = getTrackProjects('lab', locale);
-  const selectedLab = lab.filter((p) => p.featured).slice(0, 8);
+  const selectedLab = getSelectedProjects(locale, 'lab').slice(0, 8);
   const stack = getStackUsage().filter((s) => s.count > 1).slice(0, 14);
 
   // Skills named in the manifests, most frequent first.

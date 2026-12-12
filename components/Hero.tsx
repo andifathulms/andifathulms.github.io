@@ -89,9 +89,9 @@ export default function Hero({
                 key={p.slug}
                 className={`absolute m-0 overflow-hidden rounded-media border border-line-strong bg-deck ${frames[i]}`}
               >
-                {p.heroImage && (
+                {p.hero && (
                   <Image
-                    src={p.heroImage}
+                    src={p.hero}
                     alt=""
                     fill
                     priority={i === 0}

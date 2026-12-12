@@ -1,8 +1,8 @@
 import { ViewTransition } from 'react';
 import Image from 'next/image';
-import { Link } from '@/i18n/navigation';
-import type { ProjectMeta } from '@/lib/content';
-import { isLive, trackOf, yearOf } from '@/lib/project';
+import HoverPrefetchLink from './HoverPrefetchLink';
+import PrivateCover from './PrivateCover';
+import type { CardDTO } from '@/lib/project';
 import CardPreview from './CardPreview';
 import StatusPill from './StatusPill';
 import TrackMark from './TrackMark';
@@ -25,30 +25,29 @@ export default function ProjectCard({
   project,
   labels,
 }: {
-  project: ProjectMeta;
+  project: CardDTO;
   labels: ProjectCardLabels;
 }) {
-  const year = yearOf(project);
-  const isPrivate = project.status === 'private';
+  const year = project.year;
+  const isPrivate = project.isPrivate;
 
   return (
-    <Link href={`/work/${project.slug}`} className="group flex h-full flex-col">
+    <HoverPrefetchLink href={`/work/${project.slug}`} className="group flex h-full flex-col">
       <ViewTransition name={`shot-${project.slug}`} share="morph" default="none">
         <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-media border border-line bg-deck transition-colors group-hover:border-line-strong">
-          <CardPreview
-            hero={project.heroImage}
-            images={project.previewImages ?? []}
-            alt={project.title}
-            sizes={CARD_SIZES}
-          />
-          {isLive(project) && (
+          {project.thumb ? (
+            <CardPreview hero={project.thumb} images={project.previewThumbs} alt={project.title} sizes={CARD_SIZES} />
+          ) : (
+            <PrivateCover project={project} size="md" fill instance="card" />
+          )}
+          {project.live && (
             <StatusPill label={labels.live} className="absolute right-2.5 top-2.5 z-10" />
           )}
         </div>
       </ViewTransition>
 
       <div className="mb-2 flex items-center gap-2 text-sm text-muted">
-        <TrackMark track={trackOf(project)} />
+        <TrackMark track={project.track} />
         <span>{labels.type}</span>
         {isPrivate && (
           <span className="inline-flex items-center gap-1 text-subtle">
@@ -87,8 +86,8 @@ export default function ProjectCard({
         {project.tagline}
       </p>
 
-      <p className="mt-auto text-sm text-subtle">{project.techStack.slice(0, 3).join(' · ')}</p>
-    </Link>
+      <p className="mt-auto text-sm text-subtle">{project.stackTop3.join(' · ')}</p>
+    </HoverPrefetchLink>
   );
 }
 

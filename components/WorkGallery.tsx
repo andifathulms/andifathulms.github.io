@@ -4,10 +4,9 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
 import { PROBLEM_SHAPES, isProblemShape, type ProblemShape } from '@/lib/shapes';
-import { isLive, trackOf } from '@/lib/project';
-import type { ProjectMeta } from '@/lib/content';
+import type { CardDTO } from '@/lib/project';
+import HoverPrefetchLink from './HoverPrefetchLink';
 import ProjectCard, { LockIcon } from './ProjectCard';
 import TrackMark from './TrackMark';
 
@@ -19,9 +18,9 @@ const DEFAULT_SOURCE: Source = 'independent';
 
 type View = 'grid' | 'list';
 
-function matchesSource(project: ProjectMeta, source: Source): boolean {
+function matchesSource(project: CardDTO, source: Source): boolean {
   if (source === 'all') return true;
-  return (trackOf(project) === 'government') === (source === 'government');
+  return (project.track === 'government') === (source === 'government');
 }
 
 /**
@@ -30,17 +29,9 @@ function matchesSource(project: ProjectMeta, source: Source): boolean {
  * instead of widening, and substring rather than fuzzy so a result is always
  * explainable by what the visitor typed.
  */
-function matchesQuery(project: ProjectMeta, terms: string[]): boolean {
+function matchesQuery(project: CardDTO, terms: string[]): boolean {
   if (terms.length === 0) return true;
-  const haystack = [
-    project.title,
-    project.tagline,
-    ...project.categoryTags,
-    ...project.techStack,
-    ...(project.skills ?? []),
-  ]
-    .join(' ')
-    .toLowerCase();
+  const haystack = `${project.title} ${project.tagline} ${project.terms}`.toLowerCase();
   return terms.every((term) => haystack.includes(term));
 }
 
@@ -136,7 +127,7 @@ function AxisLabel({ children }: { children: React.ReactNode }) {
  * is the same gallery with no filters, so the prerendered HTML lists every
  * project.
  */
-export default function WorkGallery({ projects }: { projects: ProjectMeta[] }) {
+export default function WorkGallery({ projects }: { projects: CardDTO[] }) {
   return (
     <Suspense fallback={<GalleryView projects={projects} params={new URLSearchParams()} />}>
       <GalleryFromUrl projects={projects} />
@@ -144,7 +135,7 @@ export default function WorkGallery({ projects }: { projects: ProjectMeta[] }) {
   );
 }
 
-function GalleryFromUrl({ projects }: { projects: ProjectMeta[] }) {
+function GalleryFromUrl({ projects }: { projects: CardDTO[] }) {
   const params = useSearchParams();
   return <GalleryView projects={projects} params={params} />;
 }
@@ -153,9 +144,8 @@ interface ReadableParams {
   get(name: string): string | null;
 }
 
-function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: ReadableParams }) {
+function GalleryView({ projects, params }: { projects: CardDTO[]; params: ReadableParams }) {
   const t = useTranslations('work');
-  const tc = useTranslations('case_study');
 
   const f = params.get('filter');
   const source: Source = f && (SOURCES as string[]).includes(f) ? (f as Source) : DEFAULT_SOURCE;
@@ -196,26 +186,26 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
   const updateQuery = (next: string) => write({ query: next });
   const selectView = (next: View) => write({ view: next });
 
-  const matchesShape = (p: ProjectMeta) =>
+  const matchesShape = (p: CardDTO) =>
     shapes.size === 0 || (p.problemShape !== undefined && shapes.has(p.problemShape));
 
   // Fifty-odd projects: filtering on every render is cheaper than memoising.
   const visible = projects.filter(
-    (p) => matchesSource(p, source) && (!liveOnly || isLive(p)) && matchesShape(p) && matchesQuery(p, terms)
+    (p) => matchesSource(p, source) && (!liveOnly || p.live) && matchesShape(p) && matchesQuery(p, terms)
   );
 
   // Each axis counts against the other axes' current selection, so a chip
   // never advertises results that clicking it wouldn't produce.
-  const sourcePool = projects.filter((p) => (!liveOnly || isLive(p)) && matchesShape(p) && matchesQuery(p, terms));
+  const sourcePool = projects.filter((p) => (!liveOnly || p.live) && matchesShape(p) && matchesQuery(p, terms));
   const sourceCounts = Object.fromEntries(
     SOURCES.map((s) => [s, sourcePool.filter((p) => matchesSource(p, s)).length])
   ) as Record<Source, number>;
 
   const liveCount = projects.filter(
-    (p) => matchesSource(p, source) && matchesShape(p) && matchesQuery(p, terms) && isLive(p)
+    (p) => matchesSource(p, source) && matchesShape(p) && matchesQuery(p, terms) && p.live
   ).length;
 
-  const shapePool = projects.filter((p) => matchesSource(p, source) && (!liveOnly || isLive(p)) && matchesQuery(p, terms));
+  const shapePool = projects.filter((p) => matchesSource(p, source) && (!liveOnly || p.live) && matchesQuery(p, terms));
   const shapeCounts = Object.fromEntries(
     PROBLEM_SHAPES.map((s) => [s, shapePool.filter((p) => p.problemShape === s).length])
   ) as Record<ProblemShape, number>;
@@ -235,17 +225,17 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
 
   const narrowed = liveOnly || shapes.size > 0 || terms.length > 0;
 
-  const typeLabel = (p: ProjectMeta) =>
-    p.problemShape ? t(`type_${p.problemShape}`) : t(trackOf(p) === 'government' ? 'track_government' : 'track_lab');
+  const typeLabel = (p: CardDTO) =>
+    p.problemShape ? t(`type_${p.problemShape}`) : t(p.track === 'government' ? 'track_government' : 'track_lab');
 
   // Unfiltered, the lab reads best grouped by type and "all" by track. Once
   // the visitor narrows anything, one flat result list is easier to scan.
-  const sections: { key: string; label: string; items: ProjectMeta[] }[] = narrowed
+  const sections: { key: string; label: string; items: CardDTO[] }[] = narrowed
     ? [{ key: 'results', label: terms.length > 0 ? t('search_results') : '', items: visible }]
     : source === 'all'
       ? [
-          { key: 'government', label: t('track_government'), items: visible.filter((p) => trackOf(p) === 'government') },
-          { key: 'lab', label: t('track_lab'), items: visible.filter((p) => trackOf(p) === 'lab') },
+          { key: 'government', label: t('track_government'), items: visible.filter((p) => p.track === 'government') },
+          { key: 'lab', label: t('track_lab'), items: visible.filter((p) => p.track === 'lab') },
         ]
       : source === 'independent'
         ? PROBLEM_SHAPES.map((s) => ({
@@ -255,16 +245,10 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
           })).sort((a, b) => b.items.length - a.items.length)
         : [{ key: 'government', label: '', items: visible }];
 
-  const statusOf = (p: ProjectMeta) => {
-    if (isLive(p)) {
-      return p.access === 'internal'
-        ? { text: tc('access_internal'), tone: 'muted', lock: true }
-        : { text: t('live_badge'), tone: 'live' };
-    }
-    if (p.liveIsStaging) return { text: t('staging_short'), tone: 'muted' };
-    if (p.status === 'private') return { text: t('private_short'), tone: 'muted', lock: true };
-    return null;
-  };
+  const statusOf = (p: CardDTO) =>
+    p.live
+      ? { text: p.statusLabel, tone: 'live' }
+      : { text: p.statusLabel, tone: 'muted', lock: p.release === 'internal' || p.release === 'private' };
 
   return (
     <>
@@ -415,10 +399,10 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
                         return (
                           <tr key={p.slug} className="group border-b border-line transition-colors hover:bg-deck">
                             <td className="py-3 pr-4">
-                              <Link href={`/work/${p.slug}`} className="flex items-center gap-3.5">
+                              <HoverPrefetchLink href={`/work/${p.slug}`} className="flex items-center gap-3.5">
                                 <span className="relative block h-10 w-16 flex-shrink-0 overflow-hidden rounded-md border border-line bg-deck">
-                                  {p.heroImage && (
-                                    <Image src={p.heroImage} alt="" fill sizes="64px" className="object-cover object-top" />
+                                  {p.thumbSm && (
+                                    <Image src={p.thumbSm} alt="" fill sizes="64px" className="object-cover object-top" />
                                   )}
                                 </span>
                                 <span className="min-w-0">
@@ -427,11 +411,11 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
                                   </span>
                                   <span className="line-clamp-1 block text-muted">{p.tagline}</span>
                                 </span>
-                              </Link>
+                              </HoverPrefetchLink>
                             </td>
                             <td className="whitespace-nowrap py-3 pr-4 text-muted">
                               <span className="inline-flex items-center gap-2">
-                                <TrackMark track={trackOf(p)} />
+                                <TrackMark track={p.track} />
                                 {typeLabel(p)}
                               </span>
                             </td>

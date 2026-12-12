@@ -140,6 +140,12 @@
     "under_the_hood": "Di balik layar",
     "under_the_hood_hint": "Detail teknis untuk engineer",
     "access_internal": "Perlu login",
+    "walkthrough": "Minta penjelasan langsung",
+    "walkthrough_subject": "Penjelasan sistem: {title}",
+    "status_note_label": "Status",
+    "screen_demo": "Data contoh",
+    "screen_blurred": "Nama dan NIP disamarkan",
+    "view_repo": "Kode {label} di GitHub",
     "access_internal_hint": "Sistem internal — perlu login; tidak bisa dilihat publik.",
     "access_registration": "Pendaftaran terbuka",
     "access_registration_hint": "Perlu login, tapi siapa pun bisa mendaftar sendiri.",
@@ -289,6 +295,18 @@
     "hint": "↑ ↓ untuk berpindah · Enter untuk membuka · Esc untuk menutup",
     "pages": "Halaman",
     "projects": "Proyek"
+  },
+  "status": {
+    "live": "Live",
+    "registration": "Pendaftaran terbuka",
+    "internal": "Perlu login",
+    "staging": "Staging",
+    "unreleased": "Belum dirilis",
+    "private": "Privat"
+  },
+  "cover": {
+    "label": "Sistem internal, Otorita IKN",
+    "note": "Layar tetap internal"
   },
   "a11y": {
     "skip_to_content": "Langsung ke konten",

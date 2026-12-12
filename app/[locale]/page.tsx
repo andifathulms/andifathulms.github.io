@@ -11,10 +11,12 @@ import ProcessSection from '@/components/ProcessSection';
 import StackUsageList from '@/components/StackUsageList';
 import TrackMark from '@/components/TrackMark';
 import {
+  getHeroProjects,
   getPortfolioStats,
   getStackUsage,
   getTrackProjects,
   PROBLEM_SHAPES,
+  toCardDTO,
 } from '@/lib/content';
 import { CONTACT, routeMetadata, SITE_NAME } from '@/lib/site';
 
@@ -100,16 +102,15 @@ export default async function HomePage({
     key: shape,
     label: tw(`shape_${shape}`),
     typeLabel: tw(`type_${shape}`),
-    projects: lab
-      .filter((p) => p.problemShape === shape)
-      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))),
+    // getTrackProjects('lab') already puts showcase.selected first, then newest.
+    projects: lab.filter((p) => p.problemShape === shape).map((p) => toCardDTO(p, locale)),
   }))
     .filter((g) => g.projects.length > 0)
     .sort((a, b) => b.projects.length - a.projects.length);
 
   return (
     <>
-      <Hero stats={stats} collage={government.filter((p) => p.status !== 'private').slice(0, 3)} />
+      <Hero stats={stats} collage={getHeroProjects(locale)} />
 
       {/* Government first: it's the work a visitor can't find anywhere else,
           and most of it sits behind a login, so the site is its only window. */}

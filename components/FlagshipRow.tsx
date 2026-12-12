@@ -2,7 +2,10 @@ import { ViewTransition } from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import type { ProjectMeta } from '@/lib/content';
-import { isLive } from '@/lib/project';
+import { statusOf } from '@/lib/project';
+import { useLocale } from 'next-intl';
+import { toCardDTO } from '@/lib/content';
+import PrivateCover from './PrivateCover';
 import { LockIcon } from './ProjectCard';
 import StatusPill from './StatusPill';
 
@@ -36,15 +39,9 @@ export default function FlagshipRow({
   const metrics = (project.metrics ?? []).slice(0, 3);
   const href = `/work/${project.slug}`;
 
-  const status = isLive(project)
-    ? project.access === 'internal'
-      ? { text: labels.internal, lock: true }
-      : { text: labels.live, pill: true }
-    : project.liveIsStaging
-      ? { text: labels.staging }
-      : project.status === 'private'
-        ? { text: labels.private, lock: true }
-        : null;
+  const locale = useLocale();
+  const s = statusOf(project, locale);
+  const status = { text: s.label, pill: s.live, lock: s.glyph === 'lock' };
 
   return (
     // The screenshot always gets the wider column. Reversing only the order
@@ -63,15 +60,17 @@ export default function FlagshipRow({
             reverse ? 'lg:order-2' : ''
           }`}
         >
-          {project.heroImage && (
+          {project.hero ? (
             <Image
-              src={project.heroImage}
+              src={project.hero}
               alt=""
               fill
               priority={priority}
               sizes="(max-width: 1024px) 100vw, 620px"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
+          ) : (
+            <PrivateCover project={toCardDTO(project, locale)} size="md" fill instance="row" />
           )}
         </Link>
       </ViewTransition>
@@ -139,20 +138,23 @@ export default function FlagshipRow({
 
 /** The compact sibling, for the two rows under the lead flagship on the home page. */
 export function FlagshipMini({ project }: { project: ProjectMeta }) {
+  const locale = useLocale();
   return (
     <Link
       href={`/work/${project.slug}`}
       className="group flex items-center gap-4 rounded-media border border-line bg-deck p-3.5 transition-colors hover:border-line-strong"
     >
       <span className="relative block aspect-[16/10] w-28 flex-shrink-0 overflow-hidden rounded-md border border-line">
-        {project.heroImage && (
+        {project.hero ? (
           <Image
-            src={project.heroImage}
+            src={project.thumbSm ?? project.hero}
             alt=""
             fill
             sizes="112px"
             className="object-cover object-top"
           />
+        ) : (
+          <PrivateCover project={toCardDTO(project, locale)} size="mono" fill instance="mini" />
         )}
       </span>
       <span className="min-w-0">

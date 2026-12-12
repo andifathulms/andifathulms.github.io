@@ -140,6 +140,12 @@
     "under_the_hood": "Under the hood",
     "under_the_hood_hint": "Technical detail for engineers",
     "access_internal": "Login required",
+    "walkthrough": "Ask for a walkthrough",
+    "walkthrough_subject": "Walkthrough: {title}",
+    "status_note_label": "Status",
+    "screen_demo": "Demo data",
+    "screen_blurred": "Names and IDs blurred",
+    "view_repo": "{label} on GitHub",
     "access_internal_hint": "Internal system — sign-in required; not publicly viewable.",
     "access_registration": "Open registration",
     "access_registration_hint": "Sign-in required, but anyone can self-register.",
@@ -289,6 +295,18 @@
     "hint": "↑ ↓ to move · Enter to open · Esc to close",
     "pages": "Pages",
     "projects": "Projects"
+  },
+  "status": {
+    "live": "Live",
+    "registration": "Open registration",
+    "internal": "Login required",
+    "staging": "Staging",
+    "unreleased": "Not released yet",
+    "private": "Private"
+  },
+  "cover": {
+    "label": "Internal system, Otorita IKN",
+    "note": "Screens stay internal"
   },
   "a11y": {
     "skip_to_content": "Skip to content",

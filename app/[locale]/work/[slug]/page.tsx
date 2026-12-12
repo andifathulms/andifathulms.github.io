@@ -10,12 +10,11 @@ import {
   getProjectMeta,
   getProjectContent,
   getAdjacentProjects,
-  getProjectScreenshots,
   extractHeadings,
   readingTimeMinutes,
   slugify,
   splitUnderTheHood,
-  trackOf,
+  toCardDTO,
 } from '@/lib/content';
 import { routing } from '@/i18n/routing';
 import { CONTACT, routeMetadata } from '@/lib/site';
@@ -27,6 +26,7 @@ import ReadingProgress from '@/components/ReadingProgress';
 import CaseStudyToc from '@/components/CaseStudyToc';
 import TechStackChips from '@/components/TechStackChips';
 import ScreenshotGallery from '@/components/ScreenshotGallery';
+import PrivateCover from '@/components/PrivateCover';
 import { serifItalic } from './fonts';
 
 // Flatten heading children to a string so the anchor id matches the TOC slug.
@@ -49,7 +49,7 @@ const mdxComponents = {
 };
 
 export function generateStaticParams() {
-  const slugs = getAllProjectSlugs().filter((slug) => getProjectMeta(slug)?.status !== 'placeholder');
+  const slugs = getAllProjectSlugs();
   return routing.locales.flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug }))
   );
@@ -64,7 +64,7 @@ export async function generateMetadata({
   const project = getProjectMeta(slug, locale);
   if (!project) return {};
 
-  // heroImage is a root-relative path; metadataBase (set in the locale layout)
+  // The image is a root-relative path; metadataBase (set in the locale layout)
   // resolves it to an absolute URL for social cards.
   //
   // This used to build `alternates` and `openGraph` by hand, and because those
@@ -76,7 +76,7 @@ export async function generateMetadata({
     path: `/work/${slug}`,
     title: project.title,
     description: project.tagline,
-    image: project.heroImage || '/og.png',
+    image: project.hero || '/og.png',
     type: 'article',
   });
 }
@@ -101,8 +101,8 @@ export default async function CaseStudyPage({
   const tw = await getTranslations({ locale, namespace: 'work' });
   const tn = await getTranslations({ locale, namespace: 'nav' });
   const { prev, next } = getAdjacentProjects(slug, locale);
-  const screenshots = getProjectScreenshots(slug);
-  const track = trackOf(project);
+  const screenshots = project.gallery;
+  const track = project.track;
   const HOOD_ID = 'under-the-hood';
   const toc = [
     ...extractHeadings(main),
@@ -111,7 +111,7 @@ export default async function CaseStudyPage({
   // Reading time covers what everyone reads; the collapsed section is extra.
   const readingMinutes = readingTimeMinutes(main);
   const indexHref = track === 'government' ? '/work' : '/lab';
-  const heroSrc = project.heroImage || screenshots[0]?.src;
+  const heroSrc = project.hero;
 
   return (
     <article className={`${serifItalic.variable} pt-page-top pb-8`}>
@@ -158,8 +158,8 @@ export default async function CaseStudyPage({
         </header>
 
         <div className="mb-6 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
-          {heroSrc && (
-            <ViewTransition name={`shot-${project.slug}`} share="morph" default="none">
+          <ViewTransition name={`shot-${project.slug}`} share="morph" default="none">
+            {heroSrc ? (
               <div className="relative aspect-[16/10] overflow-hidden rounded-media border border-line-strong bg-deck">
                 <Image
                   src={heroSrc}
@@ -170,8 +170,26 @@ export default async function CaseStudyPage({
                   className="object-cover object-top"
                 />
               </div>
-            </ViewTransition>
-          )}
+            ) : (
+              <PrivateCover
+                project={toCardDTO(project, locale)}
+                size="lg"
+                instance="hero"
+                walkthrough={
+                  project.release === 'private' ||
+                  project.release === 'unreleased' ||
+                  (project.release === 'internal' && !project.liveUrl)
+                    ? {
+                        href: `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+                          t('walkthrough_subject', { title: project.title })
+                        )}`,
+                        label: t('walkthrough'),
+                      }
+                    : undefined
+                }
+              />
+            )}
+          </ViewTransition>
           <AtAGlance project={project} />
         </div>
 

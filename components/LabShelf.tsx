@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
-import type { ProjectMeta } from '@/lib/content';
+import type { CardDTO } from '@/lib/project';
 import ProjectCard, { type ProjectCardLabels } from './ProjectCard';
 
 export interface ShelfGroup {
@@ -9,7 +9,7 @@ export interface ShelfGroup {
   label: string;
   /** Singular type label for the cards in this group. */
   typeLabel: string;
-  projects: ProjectMeta[];
+  projects: CardDTO[];
 }
 
 /**

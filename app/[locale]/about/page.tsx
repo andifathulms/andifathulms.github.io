@@ -7,7 +7,7 @@ import { CONTACT, PERSON, routeMetadata } from '@/lib/site';
 import { Link } from '@/i18n/navigation';
 import StackUsageList from '@/components/StackUsageList';
 import SocialLinks from '@/components/SocialLinks';
-import { getFeaturedProjects, getPortfolioStats, getStackUsage } from '@/lib/content';
+import { getSelectedProjects, getPortfolioStats, getStackUsage } from '@/lib/content';
 
 export async function generateMetadata({
   params,
@@ -36,7 +36,7 @@ export default async function AboutPage({
 
   const hasPhoto = existsSync(path.join(process.cwd(), 'public/images/about/photo.jpg'));
   const stats = getPortfolioStats();
-  const featured = getFeaturedProjects(4, locale);
+  const featured = getSelectedProjects(locale).slice(0, 4);
 
   const statItems = [
     { value: stats.total, label: ts('systems_shipped') },

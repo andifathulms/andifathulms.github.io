@@ -2,118 +2,360 @@ import fs from 'fs';
 import path from 'path';
 
 import { PROBLEM_SHAPES, type ProblemShape } from './shapes';
-import { isLive, trackOf, yearOf, type Track } from './project';
+import {
+  normalizeManifest,
+  type LegacyMedia,
+  type LocalizedBlock,
+  type ManifestV2,
+  type Project,
+  type ResolvedScreen,
+  type Track,
+} from './manifest';
+import { byNewest, dateSortKey, formatTimeframe, metricOf, statusOf, trackOf, yearOf, type CardDTO } from './project';
 
-export { PROBLEM_SHAPES, type ProblemShape, isLive, trackOf, yearOf, type Track };
+export { PROBLEM_SHAPES, type ProblemShape, statusOf, trackOf, yearOf, type Track, type Project, type CardDTO };
+/** Kept so existing component imports keep working; same as Project. */
+export type ProjectMeta = Project;
+/** Kept for ScreenshotGallery; same as ResolvedScreen. */
+export type ProjectScreenshot = ResolvedScreen;
 
-export interface ProjectMeta {
-  slug: string;
-  title: string;
-  tagline: string;
-  categoryTags: string[];
-  problemShape?: ProblemShape;
-  techStack: string[];
-  status: 'active' | 'private' | 'placeholder' | 'archived';
-  role?: string;
-  timeframe?: string;
-  liveUrl: string | null;
-  liveIsStaging?: boolean;
-  /**
-   * Access level of the live URL:
-   * - 'public': freely viewable (default when omitted)
-   * - 'internal': login wall, nothing visible without credentials
-   * - 'registration': login wall, but anyone can self-register
-   */
-  access?: 'public' | 'internal' | 'registration';
-  githubUrl: string | string[] | null;
-  heroImage: string;
-  /** App/logo icon, auto-detected from public/images/projects/<slug>/icon.*. */
-  icon?: string | null;
-  /** First few screenshots, used for the card hover-preview carousel. */
-  previewImages?: string[];
-  order?: number;
-  featured?: boolean;
-  /** Headline outcomes, impact first (see VOICE.md rule 5). */
-  metrics?: { value: string; label: string }[];
-  /** The case study's at-a-glance panel: who it's for and what came of it. */
-  glance?: { for: string; result: string };
-  /** 3–4 skills a recruiter would search for. Not library names. */
-  skills?: string[];
-  /**
-   * Indonesian copy for the fields above. Applied by localizeProject(), so a
-   * component always reads `project.tagline` and gets the page's language.
-   */
-  id?: LocalizedCopy;
-  /**
-   * Which PORTFOLIO_CONTEXT.md this copy was last built from. Written by the
-   * portfolio-intake skill; `check-context.mjs --pending` compares it with the
-   * context's `generated` date.
-   */
-  source?: { schema: string; generated: string };
+const ROOT = process.cwd();
+const PROJECTS_DIR = path.join(ROOT, 'content', 'projects');
+const IMAGES_DIR = path.join(ROOT, 'public', 'images', 'projects');
+const IMAGE_EXT = /\.(webp|png|jpe?g)$/i;
+
+// Static export reads each file many times per build; cache in production
+// only, so `next dev` still picks up edits.
+const CACHE = process.env.NODE_ENV === 'production';
+const cache = new Map<string, unknown>();
+function cached<T>(key: string, load: () => T): T {
+  if (!CACHE) return load();
+  if (!cache.has(key)) cache.set(key, load());
+  return cache.get(key) as T;
 }
 
-type LocalizedCopy = Partial<Pick<ProjectMeta, 'tagline' | 'glance' | 'skills' | 'metrics'>>;
+// ---------------------------------------------------------------------------
+// Curation and canonical names
+
+export interface Showcase {
+  /** Government systems in /work and register order. */
+  work: string[];
+  /** The register row the home preview plate shows first. */
+  homePreview: string | null;
+  /** The best work, ranked, both tracks. */
+  selected: string[];
+}
+
+export function getShowcase(): Showcase {
+  return cached('showcase', () => {
+    const file = path.join(ROOT, 'content', 'showcase.json');
+    if (!fs.existsSync(file)) return { work: [], homePreview: null, selected: [] };
+    const raw = JSON.parse(fs.readFileSync(file, 'utf-8')) as Partial<Showcase>;
+    return { work: raw.work ?? [], homePreview: raw.homePreview ?? null, selected: raw.selected ?? [] };
+  });
+}
+
+function stackAliases(): Record<string, string> {
+  return cached('stack', () => {
+    const file = path.join(ROOT, 'content', 'stack.json');
+    if (!fs.existsSync(file)) return {};
+    return (JSON.parse(fs.readFileSync(file, 'utf-8')).aliases ?? {}) as Record<string, string>;
+  });
+}
+
+export function canonicalTech(name: string): string {
+  return stackAliases()[name] ?? name;
+}
+
+// ---------------------------------------------------------------------------
+// Reading one project
+
+export function getAllProjectSlugs(): string[] {
+  if (!fs.existsSync(PROJECTS_DIR)) return [];
+  // Folders starting with "_" are templates, never projects.
+  return fs
+    .readdirSync(PROJECTS_DIR)
+    .filter(
+      (f) =>
+        !f.startsWith('_') &&
+        fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory() &&
+        fs.existsSync(path.join(PROJECTS_DIR, f, 'meta.json'))
+    )
+    .sort();
+}
+
+function readManifest(slug: string): { manifest: ManifestV2; legacy: LegacyMedia | null } | null {
+  return cached(`manifest:${slug}`, () => {
+    const file = path.join(PROJECTS_DIR, slug, 'meta.json');
+    if (!fs.existsSync(file)) return null;
+    const { manifest, legacy } = normalizeManifest(JSON.parse(fs.readFileSync(file, 'utf-8')), slug);
+    const seen = new Set<string>();
+    manifest.techStack = manifest.techStack.map(canonicalTech).filter((t) => !seen.has(t) && seen.add(t));
+    return { manifest, legacy };
+  });
+}
+
+/** Look for an app icon at public/images/projects/<slug>/icon.{svg,png,webp,jpg,jpeg}. */
+export function getProjectIcon(slug: string): string | null {
+  const dir = path.join(IMAGES_DIR, slug);
+  for (const ext of ['svg', 'png', 'webp', 'jpg', 'jpeg']) {
+    if (fs.existsSync(path.join(dir, `icon.${ext}`))) return `/images/projects/${slug}/icon.${ext}`;
+  }
+  return null;
+}
+
+function publicUrl(slug: string, rel: string): string | null {
+  return fs.existsSync(path.join(IMAGES_DIR, slug, rel)) ? `/images/projects/${slug}/${rel}` : null;
+}
+
+/** Screens in display order, in the page's language. */
+function resolveGallery(m: ManifestV2, legacy: LegacyMedia | null, l: 'en' | 'id'): ResolvedScreen[] {
+  if (legacy) {
+    // v1 data: screenshots/ sorted by leading number, caption from filename.
+    const dir = path.join(IMAGES_DIR, m.slug, 'screenshots');
+    if (!fs.existsSync(dir)) return [];
+    return fs
+      .readdirSync(dir)
+      .filter((f) => IMAGE_EXT.test(f) && !f.startsWith('.'))
+      .sort((a, b) => (parseInt(a) || 0) - (parseInt(b) || 0) || a.localeCompare(b))
+      .map((f) => {
+        const caption = path.basename(f, path.extname(f)).replace(/^\d+[_\s-]+/, '');
+        return {
+          src: `/images/projects/${m.slug}/screenshots/${f}`,
+          thumb: null,
+          W: 1600,
+          H: 1000,
+          device: 'desktop' as const,
+          caption,
+          alt: caption,
+          data: 'real' as const,
+        };
+      });
+  }
+  return m.media.screens.map((s) => ({
+    src: `/images/projects/${m.slug}/screens/${s.file}`,
+    thumb: publicUrl(m.slug, `screens/${s.file.replace(/\.(webp|png|jpe?g)$/i, '.thumb.webp')}`),
+    W: s.W,
+    H: s.H,
+    device: s.device,
+    caption: s.caption[l] || s.caption.en,
+    alt: s.alt?.[l] || s.alt?.en || s.caption[l] || s.caption.en,
+    decision: s.decision,
+    preview: s.preview,
+    detail: s.detail,
+    translation: l === 'en' ? s.translation : undefined,
+    data: s.data ?? 'real',
+  }));
+}
+
+function resolveProject(slug: string, locale = 'en'): Project | null {
+  const l = locale === 'id' ? 'id' : 'en';
+  return cached(`project:${slug}:${l}`, () => {
+    const read = readManifest(slug);
+    if (!read) return null;
+    const { manifest: m, legacy } = read;
+    const { id, statusNote, domain, problem, surfaces, manifest: _schema, ...base } = m;
+    void _schema;
+    const copy: LocalizedBlock = l === 'id' ? id : {};
+    const hero = legacy
+      ? legacy.heroImage
+      : m.media.hero
+        ? `/images/projects/${slug}/screens/${m.media.hero}`
+        : null;
+    return {
+      ...base,
+      tagline: copy.tagline ?? base.tagline,
+      glance: copy.glance ?? base.glance,
+      skills: copy.skills ?? base.skills,
+      metrics: copy.metrics ?? base.metrics,
+      role: copy.role ?? base.role,
+      statusNote: statusNote ? statusNote[l] || statusNote.en : null,
+      domain: domain ? domain[l] || domain.en : null,
+      problem: problem ? problem[l] || problem.en : null,
+      surfaces: (surfaces ?? []).map((s) => ({ name: s.name[l] || s.name.en, what: s.what[l] || s.what.en })),
+      icon: getProjectIcon(slug),
+      timeframe: formatTimeframe(m.dates, l),
+      hero,
+      thumb: hero && !legacy ? publicUrl(slug, 'thumb.webp') : null,
+      thumbSm: hero && !legacy ? publicUrl(slug, 'thumb-sm.webp') : null,
+      thumbLg: hero && !legacy ? publicUrl(slug, 'thumb-lg.webp') : null,
+      previewSrc: m.media.preview ? publicUrl(slug, m.media.preview) : null,
+      poster: m.media.preview ? publicUrl(slug, 'preview.poster.webp') : null,
+      gallery: resolveGallery(m, legacy, l),
+    } satisfies Project;
+  });
+}
+
+/** One project in the page's language, or null. */
+export function getProject(slug: string, locale?: string): Project | null {
+  return resolveProject(slug, locale);
+}
+
+/** Old name, same thing. */
+export const getProjectMeta = getProject;
+
+// ---------------------------------------------------------------------------
+// Lists and order
+
+/** Every project, newest first. */
+export function getAllProjects(locale?: string): Project[] {
+  return getAllProjectSlugs()
+    .map((slug) => resolveProject(slug, locale))
+    .filter((p): p is Project => p !== null)
+    .sort(byNewest);
+}
+
+/** 0-based rank in showcase.selected, or null. */
+export function selectedRank(slug: string): number | null {
+  const i = getShowcase().selected.indexOf(slug);
+  return i === -1 ? null : i;
+}
 
 /**
- * Overlay a locale's copy onto the English manifest. English is the base
- * language of meta.json; any other locale is a block keyed by its code. A
- * field the block leaves out falls back to English rather than disappearing.
+ * One track in display order.
+ * government: showcase.work order, then unlisted systems newest first.
+ * lab: showcase.selected rank first, then the rest newest first.
  */
-export function localizeProject(project: ProjectMeta, locale?: string): ProjectMeta {
-  const { id, ...base } = project;
-  if (locale !== 'id') return base;
-  const timeframe = base.timeframe?.replace(/\b(May|Aug|Oct|Dec)\b/g, (m) => ID_MONTHS[m]);
-  return { ...base, ...id, timeframe };
+export function getTrackProjects(track: Track, locale?: string): Project[] {
+  const all = getAllProjects(locale).filter((p) => p.track === track);
+  const order = track === 'government' ? getShowcase().work : getShowcase().selected;
+  const rank = (slug: string) => {
+    const i = order.indexOf(slug);
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  // Array.prototype.sort is stable, so unranked projects keep newest-first.
+  return all.sort((a, b) => rank(a.slug) - rank(b.slug));
 }
 
-// Timeframes are written as "May – Jul 2026"; only these four abbreviations
-// differ in Indonesian.
-const ID_MONTHS: Record<string, string> = { May: 'Mei', Aug: 'Agu', Oct: 'Okt', Dec: 'Des' };
+/** showcase.selected in rank order, optionally one track only. */
+export function getSelectedProjects(locale?: string, track?: Track): Project[] {
+  return getShowcase()
+    .selected.map((slug) => resolveProject(slug, locale))
+    .filter((p): p is Project => p !== null && (!track || p.track === track));
+}
 
-/** Every real project on one track, in manifest `order`. */
-export function getTrackProjects(track: Track, locale?: string): ProjectMeta[] {
-  return getAllProjects(locale).filter(
-    (p) => p.status !== 'placeholder' && trackOf(p) === track
+/** The first 3 government systems (showcase.work order) that have a hero image. */
+export function getHeroProjects(locale?: string): Project[] {
+  return getTrackProjects('government', locale)
+    .filter((p) => p.hero)
+    .slice(0, 3);
+}
+
+/** Slim, localised card data. The only shape client components receive. */
+export function toCardDTO(p: Project, locale = 'en'): CardDTO {
+  const status = statusOf(p, locale);
+  const outcome = metricOf(p, p.outcome ?? p.headline);
+  const coverFact = outcome?.value ? { value: outcome.value, label: outcome.label ?? '' } : p.metrics[0] ?? null;
+  return {
+    slug: p.slug,
+    title: p.title,
+    tagline: p.tagline,
+    track: p.track,
+    problemShape: p.problemShape,
+    topics: p.topics,
+    release: p.release,
+    status,
+    statusLabel: status.label,
+    statusNote: status.note,
+    live: status.live,
+    domain: p.domain,
+    problem: p.problem,
+    headline: metricOf(p, p.headline),
+    coverFact,
+    thumb: p.thumb ?? p.hero,
+    thumbSm: p.thumbSm ?? p.thumb ?? p.hero,
+    thumbLg: p.thumbLg ?? p.thumb ?? p.hero,
+    isPrivate: p.release === 'private',
+    timeframe: p.timeframe,
+    year: yearOf(p),
+    dateKey: dateSortKey(p.dates),
+    icon: p.icon,
+    selectedRank: selectedRank(p.slug),
+    previewThumbs: p.gallery
+      .filter((s) => s.device === 'desktop')
+      .slice(0, 4)
+      .map((s) => s.thumb ?? s.src),
+    previewSrc: p.previewSrc,
+    poster: p.poster,
+    stackTop3: p.techStack.slice(0, 3),
+    terms: [...p.techStack, ...p.skills, ...p.categoryTags].join(' ').toLowerCase(),
+  };
+}
+
+/** Card DTOs for client components: government in /work order, then lab. */
+export function getProjectSummaries(locale = 'en'): CardDTO[] {
+  return [...getTrackProjects('government', locale), ...getTrackProjects('lab', locale)].map((p) =>
+    toCardDTO(p, locale)
   );
 }
+
+/**
+ * Previous / next within the same track, in that track's display order, so
+ * reading through the government systems doesn't drop the reader into a game.
+ */
+export function getAdjacentProjects(
+  currentSlug: string,
+  locale?: string
+): { prev: Project | null; next: Project | null } {
+  const current = resolveProject(currentSlug, locale);
+  if (!current) return { prev: null, next: null };
+  const all = getTrackProjects(current.track, locale);
+  const index = all.findIndex((p) => p.slug === currentSlug);
+  return {
+    prev: index > 0 ? all[index - 1] : null,
+    next: index < all.length - 1 ? all[index + 1] : null,
+  };
+}
+
+/** Screens of one project, resolved. */
+export function getProjectScreenshots(slug: string, locale?: string): ResolvedScreen[] {
+  return resolveProject(slug, locale)?.gallery ?? [];
+}
+
+/** Absolute path of the JPEG the share-image route draws from, or null. */
+export function getOgHeroPath(slug: string): string | null {
+  const file = path.join(PROJECTS_DIR, slug, 'og-hero.jpg');
+  return fs.existsSync(file) ? file : null;
+}
+
+// ---------------------------------------------------------------------------
+// Counts
 
 export interface PortfolioStats {
   total: number;
   government: number;
   independent: number;
+  /** statusOf().live: live sites, including open registration. */
   live: number;
+  /** Per statusOf().bucket, for the register summary line. */
+  buckets: Record<'live' | 'registration' | 'internal' | 'staging' | 'waiting', number>;
 }
 
-/**
- * Aggregate, verifiable counts derived from the real project set — no hardcoded
- * marketing numbers, so the home stat band never drifts from the content.
- */
-export function getPortfolioStats(): PortfolioStats {
-  const projects = getAllProjects().filter((p) => p.status !== 'placeholder');
-  const isGov = (p: ProjectMeta) => trackOf(p) === 'government';
+/** Countable claims, derived from the manifests so they never drift. */
+export function getPortfolioStats(track?: Track): PortfolioStats {
+  const all = getAllProjects();
+  const projects = track ? all.filter((p) => p.track === track) : all;
+  const buckets = { live: 0, registration: 0, internal: 0, staging: 0, waiting: 0 };
+  for (const p of projects) buckets[statusOf(p).bucket]++;
   return {
     total: projects.length,
-    government: projects.filter(isGov).length,
-    independent: projects.filter((p) => !isGov(p)).length,
-    live: projects.filter(isLive).length,
+    government: projects.filter((p) => p.track === 'government').length,
+    independent: projects.filter((p) => p.track === 'lab').length,
+    live: projects.filter((p) => statusOf(p).live).length,
+    buckets,
   };
 }
 
 export interface StackUsage {
-  /** Technology name exactly as written in the project manifests. */
+  /** Canonical technology name (content/stack.json). */
   name: string;
   /** How many shipped systems use it. */
   count: number;
 }
 
-/**
- * How often each technology actually appears across the portfolio. A logo says
- * "I have heard of Keycloak"; a count says "seven systems depend on it" — and
- * because it derives from the manifests, it can't drift from the case studies.
- */
 export function getStackUsage(): StackUsage[] {
   const counts = new Map<string, number>();
-  for (const p of getAllProjects().filter((p) => p.status !== 'placeholder')) {
+  for (const p of getAllProjects()) {
     for (const tech of p.techStack) counts.set(tech, (counts.get(tech) ?? 0) + 1);
   }
   return [...counts.entries()]
@@ -121,94 +363,14 @@ export function getStackUsage(): StackUsage[] {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-const PROJECTS_DIR = path.join(process.cwd(), 'content', 'projects');
-
-/** Look for an app icon at public/images/projects/<slug>/icon.{svg,png,webp,jpg,jpeg}. */
-export function getProjectIcon(slug: string): string | null {
-  const dir = path.join(process.cwd(), 'public', 'images', 'projects', slug);
-  for (const ext of ['svg', 'png', 'webp', 'jpg', 'jpeg']) {
-    if (fs.existsSync(path.join(dir, `icon.${ext}`))) {
-      return `/images/projects/${slug}/icon.${ext}`;
-    }
-  }
-  return null;
-}
-
-export function getAllProjects(locale?: string): ProjectMeta[] {
-  if (!fs.existsSync(PROJECTS_DIR)) return [];
-
-  // Folders starting with "_" are templates, never projects.
-  const dirs = fs
-    .readdirSync(PROJECTS_DIR)
-    .filter((f) => !f.startsWith('_') && fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory());
-
-  const projects = dirs
-    .map((slug) => {
-      const metaPath = path.join(PROJECTS_DIR, slug, 'meta.json');
-      if (!fs.existsSync(metaPath)) return null;
-      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
-      return localizeProject(
-        {
-          ...meta,
-          slug,
-          icon: getProjectIcon(slug),
-          previewImages: getProjectScreenshots(slug).slice(0, 4).map((s) => s.src),
-        } as ProjectMeta,
-        locale
-      );
-    })
-    .filter((p): p is ProjectMeta => p !== null);
-
-  return projects.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-}
-
-// Curated display sequence for the featured strip — independent of the global
-// `order` field that drives the work grid. Without this the strip renders in
-// `order`, which front-loads the three government workflows and buries the
-// most visual independent builds (orders 33/35/36) at the very end. This
-// alternates employer and problem-shape so the set opens strong. Any featured
-// project not named here falls back to after the listed ones, by `order`.
-const FEATURED_ORDER = [
-  'climate-watch', // indep · data
-  'falak-visualizer', // indep · tool
-  'aksara', // gov · workflow
-  'jdih', // gov · workflow
-  'lantara', // gov · workflow
-  'nusantara-languages', // indep · data
-  'scimotion', // indep · explainer
-  'doserx', // indep · tool
-  'anatomi-rupiah', // indep · explainer
-  'quranlytics', // indep · data
-  'gempa-watch', // indep · data
-  'zero-shadow-day', // indep · explainer
-  'pola-hujan', // indep · explainer
-  'cubiq', // indep · tool
-];
-
-export function getFeaturedProjects(limit = 3, locale?: string): ProjectMeta[] {
-  const rank = (slug: string) => {
-    const i = FEATURED_ORDER.indexOf(slug);
-    return i === -1 ? FEATURED_ORDER.length : i;
-  };
-  return getAllProjects(locale)
-    .filter((p) => p.featured && p.status !== 'placeholder')
-    .sort((a, b) => rank(a.slug) - rank(b.slug) || (a.order ?? 99) - (b.order ?? 99))
-    .slice(0, limit);
-}
-
-export function getProjectMeta(slug: string, locale?: string): ProjectMeta | null {
-  const metaPath = path.join(PROJECTS_DIR, slug, 'meta.json');
-  if (!fs.existsSync(metaPath)) return null;
-  const meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
-  return localizeProject({ ...meta, slug, icon: getProjectIcon(slug) }, locale);
-}
+// ---------------------------------------------------------------------------
+// Case-study text (unchanged from v1)
 
 export function getProjectContent(slug: string, locale: string): string | null {
   const filePath = path.join(PROJECTS_DIR, slug, `${locale}.mdx`);
   if (!fs.existsSync(filePath)) return null;
   const raw = fs.readFileSync(filePath, 'utf-8');
-  // Case study MDX conventionally opens with "# Title", but the hero banner
-  // above already renders the title — strip it here so it isn't duplicated.
+  // Case study MDX opens with "# Title", which the page header already shows.
   return raw.replace(/^#\s+.+\n+/, '');
 }
 
@@ -218,11 +380,6 @@ export const HOOD_HEADINGS: Record<string, string> = {
   id: 'Di balik layar',
 };
 
-/**
- * Split case study MDX into the part everyone reads and the "Under the hood"
- * section, which the page renders collapsed. The heading line itself is
- * dropped; the page supplies its own summary.
- */
 export function splitUnderTheHood(mdx: string): { main: string; hood: string | null } {
   const headings = Object.values(HOOD_HEADINGS).join('|');
   const match = new RegExp(`^##\\s+(?:${headings})\\s*$`, 'm').exec(mdx);
@@ -245,7 +402,6 @@ export interface TocItem {
   slug: string;
 }
 
-/** Pull h2/h3 headings from MDX source for the table of contents (skips code fences). */
 export function extractHeadings(mdx: string): TocItem[] {
   const items: TocItem[] = [];
   let inFence = false;
@@ -266,63 +422,7 @@ export function extractHeadings(mdx: string): TocItem[] {
   return items;
 }
 
-/** Rough reading-time estimate at ~200 words/min. */
 export function readingTimeMinutes(mdx: string): number {
   const words = mdx.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
-}
-
-export function getAllProjectSlugs(): string[] {
-  if (!fs.existsSync(PROJECTS_DIR)) return [];
-  return fs
-    .readdirSync(PROJECTS_DIR)
-    .filter((f) => !f.startsWith('_') && fs.statSync(path.join(PROJECTS_DIR, f)).isDirectory());
-}
-
-export interface ProjectScreenshot {
-  src: string;
-  caption: string;
-}
-
-export function getProjectScreenshots(slug: string): ProjectScreenshot[] {
-  const screenshotsDir = path.join(process.cwd(), 'public', 'images', 'projects', slug, 'screenshots');
-  if (!fs.existsSync(screenshotsDir)) return [];
-
-  const exts = new Set(['.jpg', '.jpeg', '.png', '.webp']);
-  return fs
-    .readdirSync(screenshotsDir)
-    .filter((f) => exts.has(path.extname(f).toLowerCase()) && !f.startsWith('.'))
-    .sort((a, b) => {
-      const numA = parseInt(a) || 0;
-      const numB = parseInt(b) || 0;
-      return numA - numB;
-    })
-    .map((filename) => {
-      const nameWithoutExt = path.basename(filename, path.extname(filename));
-      // "1_Beranda" → "Beranda", "Dashboard Admin" stays as-is
-      const caption = nameWithoutExt.replace(/^\d+[_\s-]+/, '');
-      return {
-        src: `/images/projects/${slug}/screenshots/${filename}`,
-        caption,
-      };
-    });
-}
-
-/**
- * Previous / next within the same track, so reading through the government
- * systems doesn't drop the reader into a browser game halfway.
- */
-export function getAdjacentProjects(
-  currentSlug: string,
-  locale?: string
-): { prev: ProjectMeta | null; next: ProjectMeta | null } {
-  const current = getProjectMeta(currentSlug);
-  const all = current
-    ? getTrackProjects(trackOf(current), locale)
-    : getAllProjects(locale).filter((p) => p.status !== 'placeholder');
-  const index = all.findIndex((p) => p.slug === currentSlug);
-  return {
-    prev: index > 0 ? all[index - 1] : null,
-    next: index < all.length - 1 ? all[index + 1] : null,
-  };
 }
