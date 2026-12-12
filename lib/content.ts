@@ -328,6 +328,44 @@ export function getStackUsage(): StackUsage[] {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
+export interface StackGroup {
+  key: string;
+  label: string;
+  /** Used in two or more projects, most used first. */
+  tools: StackUsage[];
+  /** Used in one project. */
+  once: StackUsage[];
+}
+
+/**
+ * The stack grouped by job (content/stack.json `groups`). Counts are
+ * getStackUsage()'s. A tool no group lists goes to "Other"; names in
+ * `notTools` are returned separately so the page can say they weren't counted.
+ */
+export function getStackGroups(locale: string): { groups: StackGroup[]; excluded: string[] } {
+  const l = locale === 'id' ? 'id' : 'en';
+  const raw = cached('stack-groups', () => {
+    const file = path.join(ROOT, 'content', 'stack.json');
+    return (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : {}) as {
+      groups?: { key: string; en: string; id: string; tools: string[] }[];
+      other?: { en: string; id: string };
+      notTools?: string[];
+    };
+  });
+  const notTools = new Set(raw.notTools ?? []);
+  const groupOf = new Map<string, string>();
+  for (const g of raw.groups ?? []) for (const tool of g.tools) groupOf.set(tool, g.key);
+  const defs = [...(raw.groups ?? []), { key: 'other', en: raw.other?.en ?? 'Other', id: raw.other?.id ?? 'Lainnya', tools: [] }];
+  const usage = getStackUsage();
+  const groups = defs
+    .map((g) => {
+      const items = usage.filter((u) => !notTools.has(u.name) && (groupOf.get(u.name) ?? 'other') === g.key);
+      return { key: g.key, label: g[l], tools: items.filter((u) => u.count > 1), once: items.filter((u) => u.count === 1) };
+    })
+    .filter((g) => g.tools.length + g.once.length > 0);
+  return { groups, excluded: usage.filter((u) => notTools.has(u.name)).map((u) => u.name) };
+}
+
 // ---------------------------------------------------------------------------
 // Case-study text (unchanged from v1)
 

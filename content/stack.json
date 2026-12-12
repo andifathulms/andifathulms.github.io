@@ -3,5 +3,45 @@
     "D3.js": "D3",
     "D3 (d3-shape)": "D3",
     "Web Worker": "Web Workers"
-  }
+  },
+  "groups": [
+    {
+      "key": "frontend",
+      "en": "Frontend",
+      "id": "Frontend",
+      "tools": ["TypeScript", "React", "Next.js", "Tailwind CSS", "Vite", "Zod", "MDX", "Zustand", "TanStack Query", "Framer Motion", "React Flow", "vite-plugin-pwa", "react-markdown", "KaTeX", "cubing.js", "Fontsource", "gray-matter", "js-yaml"]
+    },
+    {
+      "key": "backend",
+      "en": "Backend",
+      "id": "Backend",
+      "tools": ["Django", "Django REST Framework", "Django Channels", "Celery", "FastAPI", "Python", "Node.js", "WeasyPrint", "reportlab", "SendGrid", "whatsapp-web.js"]
+    },
+    {
+      "key": "data",
+      "en": "Data, maps and charts",
+      "id": "Data, peta, dan grafik",
+      "tools": ["PostgreSQL", "Redis", "MinIO", "MySQL", "PostGIS", "TimescaleDB", "pgvector", "Apache Airflow", "NetworkX", "PyTorch", "Pyodide", "D3", "Recharts", "Leaflet", "topojson-client", "world-atlas"]
+    },
+    {
+      "key": "browser",
+      "en": "In the browser",
+      "id": "Di browser",
+      "tools": ["Web Workers", "Canvas", "WebRTC", "Web Audio API", "WebGL", "GLSL", "three.js"]
+    },
+    {
+      "key": "ops",
+      "en": "Infrastructure and sign-in",
+      "id": "Infrastruktur dan login",
+      "tools": ["Docker", "GitHub Actions", "Keycloak"]
+    },
+    {
+      "key": "quality",
+      "en": "Testing and tooling",
+      "id": "Pengujian dan tooling",
+      "tools": ["Vitest", "ESLint", "pnpm"]
+    }
+  ],
+  "other": { "en": "Other", "id": "Lainnya" },
+  "notTools": ["SVG", "GitHub Pages", "YAML", "BigInt"]
 }
