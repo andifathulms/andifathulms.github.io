@@ -57,7 +57,9 @@ export function routeMetadata({
   type?: 'website' | 'article';
 }) {
   const url = (l: string) => `${SITE_URL}/${l}${path}`.replace(/\/?$/, '/');
-  const ogImage = image ?? '/og.png';
+  // Default share card per locale, drawn from the manifests by
+  // app/[locale]/og.png/route.tsx; case studies pass their own.
+  const ogImage = image ?? `/${locale}/og.png`;
 
   return {
     title,
