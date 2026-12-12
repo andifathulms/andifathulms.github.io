@@ -102,7 +102,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
   }, [menuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-navy/90 backdrop-blur-sm">
+    <header id="site-header" className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-navy/90 backdrop-blur-sm">
       <div className="max-w-page mx-auto px-gutter h-16 flex items-center">
         <Link
           href="/"

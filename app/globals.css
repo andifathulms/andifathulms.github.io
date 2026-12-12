@@ -269,19 +269,23 @@ body {
     font-size: 11pt;
   }
 
-  /* Chrome and nav aren't useful on paper. */
-  header,
-  footer,
+  /* The site's own chrome isn't useful on paper. Only the site header and
+     footer: a page's <header> (the CV's name and contacts, a case study's
+     title) must print. */
+  #site-header,
+  #site-footer,
   .print-hide {
     display: none !important;
   }
 
-  main {
+  main,
+  [class*='pt-page-top'] {
     padding-top: 0 !important;
   }
 
   /* Flatten dark surfaces and brand fills to ink. */
   [class*='bg-navy'],
+  [class*='bg-deck'],
   [class*='bg-gold'],
   [class*='bg-cream'] {
     background: transparent !important;
@@ -320,9 +324,10 @@ body {
     break-after: avoid;
   }
 
-  section,
-  article,
-  li {
+  /* Keep single entries whole; let sections flow across pages. */
+  li,
+  figure,
+  tr {
     break-inside: avoid;
   }
 
@@ -332,6 +337,10 @@ body {
     font-size: 9pt;
     color: #555;
     word-break: break-all;
+  }
+
+  .print-no-href a::after {
+    content: none !important;
   }
 }
 

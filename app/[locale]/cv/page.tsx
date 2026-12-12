@@ -96,15 +96,15 @@ export default async function CvPage({
   ];
 
   return (
-    <div className="px-gutter pb-section pt-page-top">
+    <div className="px-gutter pb-section pt-page-top print:pb-0">
       <article className="mx-auto max-w-doc">
-        <header className="mb-12 flex flex-wrap items-start justify-between gap-6 border-b border-line pb-10">
+        <header className="mb-12 flex flex-wrap items-start justify-between gap-6 border-b border-line pb-10 print:mb-6 print:pb-6">
           <div>
             <h1 className="mb-2 font-heading text-h1 font-normal text-cream">{t('name')}</h1>
             <p className="text-lead text-text-muted">
               {t('headline')} · {t('location')}
             </p>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            <ul className="print-no-href mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
               {contacts.map((c) => (
                 <li key={c.href}>
                   <a
@@ -132,16 +132,16 @@ export default async function CvPage({
           </div>
         </header>
 
-        <section className="mb-12">
+        <section className="mb-12 print:mb-0">
           <SectionTitle>{t('summary_title')}</SectionTitle>
           <p className="text-lead leading-relaxed text-text-prose">
             {t('summary', { government: stats.government, lab: stats.independent, live: stats.live })}
           </p>
         </section>
 
-        <section className="mb-12">
+        <section className="mb-12 print:mb-0">
           <SectionTitle>{t('experience_title')}</SectionTitle>
-          <ol className="flex flex-col gap-8">
+          <ol className="flex flex-col gap-8 print:gap-5">
             {experience.map((job) => (
               <li key={job.org}>
                 <p className="font-medium text-cream">
@@ -159,7 +159,7 @@ export default async function CvPage({
           </ol>
         </section>
 
-        <section className="mb-12">
+        <section className="mb-12 print:mb-0">
           <SectionTitle>
             <span className="inline-flex items-center gap-2">
               <TrackMark track="government" />
@@ -173,7 +173,7 @@ export default async function CvPage({
           </ul>
         </section>
 
-        <section className="mb-12">
+        <section className="mb-12 print:mb-0">
           <SectionTitle>
             <span className="inline-flex items-center gap-2">
               <TrackMark track="lab" />
@@ -192,7 +192,7 @@ export default async function CvPage({
           )}
         </section>
 
-        <section className="mb-12 grid gap-10 sm:grid-cols-2">
+        <section className="mb-12 print:mb-0 grid gap-10 sm:grid-cols-2">
           {skills.length > 0 && (
             <div>
               <SectionTitle>{t('skills_title')}</SectionTitle>
@@ -218,7 +218,7 @@ export default async function CvPage({
           </div>
         </section>
 
-        <section className="mb-12 grid gap-10 sm:grid-cols-2">
+        <section className="mb-12 print:mb-0 grid gap-10 sm:grid-cols-2">
           <div>
             <SectionTitle>{t('education_title')}</SectionTitle>
             <p className="text-text-prose">{t('education')}</p>
@@ -229,7 +229,7 @@ export default async function CvPage({
           </div>
         </section>
 
-        <p className="border-t border-line pt-6 text-sm text-text-subtle">
+        <p className="border-t border-line pt-6 text-sm text-text-subtle print:pt-3">
           {t('generated_note')}
         </p>
       </article>

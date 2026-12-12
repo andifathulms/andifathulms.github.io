@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer id="site-footer" className="mt-24 border-t border-line">
       <div className="mx-auto max-w-page px-gutter py-section-tight">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
           <div>
