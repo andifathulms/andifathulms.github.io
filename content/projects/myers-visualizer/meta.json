@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "myers-visualizer",
   "title": "Myers Visualizer",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "An interactive replay of what git diff does inside, including why it sometimes blames the wrong line",
   "glance": {
     "for": "Developers, students and teachers curious how git diff works",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -27,15 +32,22 @@
     "Web Workers",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/myers-visualizer/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/myers-visualizer",
-  "heroImage": "/images/projects/myers-visualizer/hero.webp",
-  "order": 19,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/myers-visualizer/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/myers-visualizer",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "4",
@@ -54,6 +66,64 @@
       "label": "presets, each showing one diff behaviour"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "edit-graph.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Edit Graph",
+          "id": "Edit Graph"
+        }
+      },
+      {
+        "file": "what-it-search.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "What it search",
+          "id": "What it search"
+        }
+      },
+      {
+        "file": "algorithm-comparison.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Algorithm Comparison",
+          "id": "Algorithm Comparison"
+        }
+      },
+      {
+        "file": "presets.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Presets",
+          "id": "Presets"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Tayangan ulang interaktif tentang cara kerja git diff, termasuk alasan ia kadang salah menunjuk baris",
     "glance": {

@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "montara",
   "title": "Montara",
+  "track": "government",
+  "problemShape": "data",
+  "topics": [],
   "tagline": "Construction monitoring for IKN where every change to a project is approved by the right officer and logged",
   "glance": {
     "for": "Contractors, contracting officers, compliance staff and executives at IKN",
@@ -17,7 +21,6 @@
     "Platform",
     "Web App"
   ],
-  "problemShape": "data",
   "techStack": [
     "Next.js",
     "Django",
@@ -28,14 +31,31 @@
     "Leaflet",
     "Recharts"
   ],
-  "status": "private",
   "role": "Fullstack Developer",
-  "timeframe": "May – Jul 2026",
+  "dates": {
+    "start": "2026-05",
+    "end": "2026-07",
+    "launched": null
+  },
+  "release": "private",
+  "statusNote": {
+    "en": "Private, awaiting launch",
+    "id": "Privat, menunggu peluncuran"
+  },
+  "access": "internal",
   "liveUrl": null,
-  "githubUrl": null,
-  "heroImage": "/images/projects/montara/cover.svg",
-  "order": 12,
-  "featured": false,
+  "stagingUrl": null,
+  "repos": [],
+  "domain": {
+    "en": "Construction monitoring",
+    "id": "Pemantauan konstruksi"
+  },
+  "problem": {
+    "en": "Many contractors build Nusantara at once, and their progress reports moved through spreadsheets and email with no record of approvals.",
+    "id": "Banyak kontraktor membangun Nusantara bersamaan, dan laporan progresnya beredar lewat spreadsheet dan email tanpa catatan persetujuan."
+  },
+  "headline": 0,
+  "outcome": 0,
   "metrics": [
     {
       "value": "8",
@@ -50,6 +70,13 @@
       "label": "kinds of change that need approval"
     }
   ],
+  "media": {
+    "hero": null,
+    "focus": "50% 0%",
+    "screens": [],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Pemantauan konstruksi IKN tempat setiap perubahan proyek disetujui pejabat yang berwenang dan tercatat",
     "glance": {

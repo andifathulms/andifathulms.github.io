@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "zero-shadow-day",
   "title": "Zero Shadow Day",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "Finds the two days a year the sun stands overhead anywhere in Indonesia, with dates checked against BMKG",
   "glance": {
     "for": "Curious residents, science teachers and students across Indonesia",
@@ -17,7 +23,6 @@
     "Astronomy",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,23 @@
     "Vitest",
     "pnpm"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/zero-shadow-day/",
+  "team": 1,
+  "dates": {
+    "start": "2026-08-13",
+    "end": "2026-09-28",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/zero-shadow-day",
-  "heroImage": "/images/projects/zero-shadow-day/hero.webp",
-  "order": 36,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/zero-shadow-day/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/zero-shadow-day",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "75/76",
@@ -49,6 +62,104 @@
       "label": "network requests at runtime"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Beranda (2)",
+          "id": "Beranda (2)"
+        }
+      },
+      {
+        "file": "beranda-3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda (3)",
+          "id": "Beranda (3)"
+        }
+      },
+      {
+        "file": "dates.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Dates",
+          "id": "Dates"
+        }
+      },
+      {
+        "file": "dates-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Dates (2)",
+          "id": "Dates (2)"
+        }
+      },
+      {
+        "file": "gnomon.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Gnomon",
+          "id": "Gnomon"
+        }
+      },
+      {
+        "file": "shadow-trail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Shadow Trail",
+          "id": "Shadow Trail"
+        }
+      },
+      {
+        "file": "analemma.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Analemma",
+          "id": "Analemma"
+        }
+      },
+      {
+        "file": "measure-the-earth.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Measure the Earth",
+          "id": "Measure the Earth"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Menemukan dua hari setahun saat matahari tepat di atas kepala di seluruh Indonesia, dicek dengan tabel BMKG",
     "glance": {

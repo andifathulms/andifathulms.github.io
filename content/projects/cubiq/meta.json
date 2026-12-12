@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "cubiq",
   "title": "Cubiq",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A speedcubing trainer with competition-grade timing and a solver I wrote for each of the 8 major puzzles",
   "glance": {
     "for": "Intermediate and advanced speedcubers who have outgrown csTimer",
@@ -17,7 +23,6 @@
     "ML / AI",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "TypeScript",
@@ -29,15 +34,23 @@
     "PyTorch",
     "Web Workers"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "May – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/cubiq/",
+  "team": 1,
+  "dates": {
+    "start": "2026-05-03",
+    "end": "2026-09-28",
+    "launched": "2026-09-28"
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/cubiq",
-  "heroImage": "/images/projects/cubiq/hero.webp",
-  "order": 9,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/cubiq/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/cubiq",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "8",
@@ -56,6 +69,84 @@
       "label": "averages tracked to WCA rules"
     }
   ],
+  "media": {
+    "hero": "practice-timer.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "practice-timer.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Practice Timer",
+          "id": "Practice Timer"
+        }
+      },
+      {
+        "file": "progress.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 918,
+        "caption": {
+          "en": "Progress",
+          "id": "Progress"
+        }
+      },
+      {
+        "file": "solve-lab-3x3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 919,
+        "caption": {
+          "en": "Solve Lab (3x3)",
+          "id": "Solve Lab (3x3)"
+        }
+      },
+      {
+        "file": "solve-lab-4x4.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Solve Lab (4x4)",
+          "id": "Solve Lab (4x4)"
+        }
+      },
+      {
+        "file": "solve-lab-square-1.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Solve Lab (Square-1)",
+          "id": "Solve Lab (Square-1)"
+        }
+      },
+      {
+        "file": "learn-drill.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Learn (Drill)",
+          "id": "Learn (Drill)"
+        }
+      },
+      {
+        "file": "learn-lessons.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Learn (Lessons)",
+          "id": "Learn (Lessons)"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Pelatih speedcubing dengan timer setara kompetisi dan solver buatan sendiri untuk 8 puzzle utama",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "lontara",
   "title": "Lontara",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A Bugis Lontara reader and writer that lists every possible reading when the script leaves the word open",
   "glance": {
     "for": "Bugis readers, learners, linguistics students and signmakers",
@@ -17,7 +23,6 @@
     "Language Tool",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jul – Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/lontara/",
+  "dates": {
+    "start": "2026-07",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/lontara",
-  "heroImage": "/images/projects/lontara/hero.webp",
-  "order": 17,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/lontara/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/lontara",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "94%",
@@ -53,6 +65,64 @@
       "label": "open questions recorded instead of guessed"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "baca.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Baca",
+          "id": "Baca"
+        }
+      },
+      {
+        "file": "tulis.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Tulis",
+          "id": "Tulis"
+        }
+      },
+      {
+        "file": "aksara.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Aksara",
+          "id": "Aksara"
+        }
+      },
+      {
+        "file": "ejaan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Ejaan",
+          "id": "Ejaan"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Pembaca dan penulis aksara Lontara Bugis yang mendaftar semua bacaan saat aksaranya tidak menentukan kata",
     "glance": {

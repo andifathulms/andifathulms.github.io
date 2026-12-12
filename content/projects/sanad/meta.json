@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "sanad",
   "title": "Sanad",
+  "track": "lab",
+  "problemShape": "data",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A hadith reader that draws each narrator chain as a graph and credits every grade to its scholar",
   "glance": {
     "for": "Muslim students, general readers and Islamic-studies researchers",
@@ -17,7 +23,6 @@
     "Web App",
     "Data Platform"
   ],
-  "problemShape": "data",
   "techStack": [
     "Django",
     "Next.js",
@@ -28,14 +33,26 @@
     "Redis",
     "React Flow"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Jun 2026",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-06",
+    "launched": null
+  },
+  "release": "unreleased",
+  "statusNote": {
+    "en": "Not online yet, source open",
+    "id": "Belum online, kode terbuka"
+  },
+  "access": "public",
   "liveUrl": null,
-  "githubUrl": "https://github.com/andifathulms/sanad",
-  "heroImage": "/images/projects/sanad/hero.webp",
-  "order": 17,
-  "featured": false,
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/sanad",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "3",
@@ -54,6 +71,144 @@
       "label": "to a feature-complete build"
     }
   ],
+  "media": {
+    "hero": "dashboard.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "dashboard.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Dashboard",
+          "id": "Dashboard"
+        }
+      },
+      {
+        "file": "hadith-collection.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Hadith Collection",
+          "id": "Hadith Collection"
+        }
+      },
+      {
+        "file": "collection-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Collection Detail",
+          "id": "Collection Detail"
+        }
+      },
+      {
+        "file": "hadith-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Hadith Detail",
+          "id": "Hadith Detail"
+        }
+      },
+      {
+        "file": "explore-by-topic.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 907,
+        "caption": {
+          "en": "Explore by Topic",
+          "id": "Explore by Topic"
+        }
+      },
+      {
+        "file": "explore-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Explore Detail",
+          "id": "Explore Detail"
+        }
+      },
+      {
+        "file": "search-the-corpus.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Search the Corpus",
+          "id": "Search the Corpus"
+        }
+      },
+      {
+        "file": "rijal.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Rijal",
+          "id": "Rijal"
+        }
+      },
+      {
+        "file": "narrator-network.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Narrator Network",
+          "id": "Narrator Network"
+        }
+      },
+      {
+        "file": "narrator-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Narrator Detail",
+          "id": "Narrator Detail"
+        }
+      },
+      {
+        "file": "compare-two-chains.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 908,
+        "caption": {
+          "en": "Compare Two Chains",
+          "id": "Compare Two Chains"
+        }
+      },
+      {
+        "file": "word-frequency.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Word Frequency",
+          "id": "Word Frequency"
+        }
+      },
+      {
+        "file": "grade-distribution.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Grade Distribution",
+          "id": "Grade Distribution"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Pembaca hadis yang menggambar setiap sanad sebagai graf dan menyandarkan setiap derajat kepada ulamanya",
     "glance": {

@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "lantara",
   "title": "Lantara v2",
+  "track": "government",
+  "problemShape": "workflow",
+  "topics": [],
   "tagline": "A permit engine for Otorita IKN where administrators add new permit types from a screen, without a developer",
   "glance": {
     "for": "Citizens, reviewers and permit administrators at Otorita IKN",
@@ -17,7 +21,6 @@
     "Platform",
     "Web App"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Django",
     "React",
@@ -28,16 +31,32 @@
     "Django Channels",
     "WeasyPrint"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Jun 2026",
-  "liveUrl": "https://lantara.kotacerdas.id",
-  "liveIsStaging": true,
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-06",
+    "launched": null
+  },
+  "release": "staging",
   "access": "public",
-  "githubUrl": "https://github.com/thdoikn/lantara-v2",
-  "heroImage": "/images/projects/lantara/hero.webp",
-  "order": 2,
-  "featured": true,
+  "liveUrl": null,
+  "stagingUrl": "https://lantara.kotacerdas.id",
+  "repos": [
+    {
+      "url": "https://github.com/thdoikn/lantara-v2",
+      "public": false
+    }
+  ],
+  "domain": {
+    "en": "Permit engine",
+    "id": "Mesin perizinan"
+  },
+  "problem": {
+    "en": "Otorita IKN issues permits in 31 regulated sectors, and in most government systems a developer hardcodes every permit type.",
+    "id": "Otorita IKN menerbitkan izin di 31 sektor yang diatur, dan di kebanyakan sistem pemerintah setiap jenis izin di-hardcode oleh developer."
+  },
+  "headline": 0,
+  "outcome": 1,
   "metrics": [
     {
       "value": "31",
@@ -56,6 +75,114 @@
       "label": "modules: online permits and walk-in queue"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 917,
+        "caption": {
+          "en": "Beranda(2)",
+          "id": "Beranda(2)"
+        }
+      },
+      {
+        "file": "katalog-izin.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 909,
+        "caption": {
+          "en": "Katalog Izin",
+          "id": "Katalog Izin"
+        }
+      },
+      {
+        "file": "katalog-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Katalog Detail",
+          "id": "Katalog Detail"
+        }
+      },
+      {
+        "file": "validasi-dokumen.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Validasi Dokumen",
+          "id": "Validasi Dokumen"
+        }
+      },
+      {
+        "file": "portal-pemohon.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 918,
+        "caption": {
+          "en": "Portal Pemohon",
+          "id": "Portal Pemohon"
+        }
+      },
+      {
+        "file": "portal-verifikator.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Portal Verifikator",
+          "id": "Portal Verifikator"
+        }
+      },
+      {
+        "file": "portal-admin.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Portal Admin",
+          "id": "Portal Admin"
+        }
+      },
+      {
+        "file": "portal-tenant.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Portal Tenant",
+          "id": "Portal Tenant"
+        }
+      },
+      {
+        "file": "portal-loket.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Portal Loket",
+          "id": "Portal Loket"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Mesin perizinan Otorita IKN tempat administrator menambah jenis izin baru dari layar, tanpa developer",
     "glance": {

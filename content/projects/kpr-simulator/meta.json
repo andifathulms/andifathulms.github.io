@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "kpr-simulator",
   "title": "KPR Simulator",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "An ad-free Indonesian mortgage calculator showing what happens after the fixed rate ends, and where instalments break",
   "glance": {
     "for": "Indonesian households weighing a subsidised or commercial KPR",
@@ -17,7 +23,6 @@
     "Finance Tool",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/kpr-simulator/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/kpr-simulator",
-  "heroImage": "/images/projects/kpr-simulator/hero.webp",
-  "order": 27,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/kpr-simulator/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/kpr-simulator",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "27",
@@ -53,6 +65,84 @@
       "label": "effective rate of flat 5% over 20 years"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "hitung-angsuran.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Hitung Angsuran",
+          "id": "Hitung Angsuran"
+        }
+      },
+      {
+        "file": "batas-anda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Batas Anda",
+          "id": "Batas Anda"
+        }
+      },
+      {
+        "file": "kpr-subsidi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "KPR Subsidi",
+          "id": "KPR Subsidi"
+        }
+      },
+      {
+        "file": "bandingkan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Bandingkan",
+          "id": "Bandingkan"
+        }
+      },
+      {
+        "file": "biaya-awal.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Biaya Awal",
+          "id": "Biaya Awal"
+        }
+      },
+      {
+        "file": "sumber-angka.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Sumber Angka",
+          "id": "Sumber Angka"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Kalkulator KPR bebas iklan yang menunjukkan nasib cicilan setelah bunga tetap habis, dan di mana cicilan jebol",
     "glance": {

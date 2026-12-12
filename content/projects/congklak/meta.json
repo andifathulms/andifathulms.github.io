@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "congklak",
   "title": "Congklak",
+  "track": "lab",
+  "problemShape": "game",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "Congklak in the browser where you choose which region's rules to play, each ruleset cited to its sources",
   "glance": {
     "for": "Indonesian players, newcomers, and anyone curious where the rules come from",
@@ -17,7 +23,6 @@
     "Game",
     "Web App"
   ],
-  "problemShape": "game",
   "techStack": [
     "Next.js",
     "React",
@@ -27,15 +32,22 @@
     "WebRTC",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/congklak/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/congklak",
-  "heroImage": "/images/projects/congklak/hero.webp",
-  "order": 18,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/congklak/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/congklak",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "3",
@@ -54,6 +66,74 @@
       "label": "game servers needed for online play"
     }
   ],
+  "media": {
+    "hero": "papan-permainan.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "papan-permainan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Papan Permainan",
+          "id": "Papan Permainan"
+        }
+      },
+      {
+        "file": "belajar.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Belajar",
+          "id": "Belajar"
+        }
+      },
+      {
+        "file": "aturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Aturan",
+          "id": "Aturan"
+        }
+      },
+      {
+        "file": "bandingkan-aturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Bandingkan Aturan",
+          "id": "Bandingkan Aturan"
+        }
+      },
+      {
+        "file": "tanding.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Tanding",
+          "id": "Tanding"
+        }
+      },
+      {
+        "file": "putar-ulang.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Putar Ulang",
+          "id": "Putar Ulang"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Congklak di browser tempat pemain memilih aturan daerah mana yang dipakai, setiap aturan disertai sumbernya",
     "glance": {

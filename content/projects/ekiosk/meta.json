@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "ekiosk",
   "title": "eKiosk IKN",
+  "track": "government",
+  "problemShape": "workflow",
+  "topics": [],
   "tagline": "Two control rooms for Nusantara: kiosk content management and live bus tracking with arrival times that grade themselves",
   "glance": {
     "for": "IKN content staff running kiosks and transport staff running buses",
@@ -17,7 +21,6 @@
     "Smart City",
     "Web App"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Django",
     "React",
@@ -28,18 +31,44 @@
     "TanStack Query",
     "Recharts"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Mar – Jul 2026",
-  "liveUrl": "https://ekiosk.ikn.go.id",
+  "dates": {
+    "start": "2026-03",
+    "end": "2026-07",
+    "launched": null
+  },
+  "release": "internal",
   "access": "internal",
-  "githubUrl": [
-    "https://github.com/thdoikn/ekiosk-cms",
-    "https://github.com/thdoikn/ekiosk-frontend-cms"
+  "liveUrl": "https://ekiosk.ikn.go.id",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/thdoikn/ekiosk-cms",
+      "label": {
+        "en": "Backend",
+        "id": "Backend"
+      },
+      "public": false
+    },
+    {
+      "url": "https://github.com/thdoikn/ekiosk-frontend-cms",
+      "label": {
+        "en": "Frontend",
+        "id": "Frontend"
+      },
+      "public": false
+    }
   ],
-  "heroImage": "/images/projects/ekiosk/hero.webp",
-  "order": 3,
-  "featured": false,
+  "domain": {
+    "en": "Kiosks and live bus tracking",
+    "id": "Kios dan pelacakan bus live"
+  },
+  "problem": {
+    "en": "Changing what a kiosk showed meant touching the device, and the old bus service kept no history and no arrival times.",
+    "id": "Mengubah isi kios berarti menyentuh perangkatnya, dan layanan bus lama tidak menyimpan riwayat maupun waktu kedatangan."
+  },
+  "headline": 1,
+  "outcome": 1,
   "metrics": [
     {
       "value": "2",
@@ -58,6 +87,84 @@
       "label": "pages across the two apps"
     }
   ],
+  "media": {
+    "hero": "ekiosk-dashboard.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "ekiosk-dashboard.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 909,
+        "caption": {
+          "en": "eKiosk Dashboard",
+          "id": "eKiosk Dashboard"
+        }
+      },
+      {
+        "file": "ekiosk-list.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "eKiosk List",
+          "id": "eKiosk List"
+        }
+      },
+      {
+        "file": "ekiosk-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "eKiosk Detail",
+          "id": "eKiosk Detail"
+        }
+      },
+      {
+        "file": "ekiosk-media.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "eKiosk Media",
+          "id": "eKiosk Media"
+        }
+      },
+      {
+        "file": "fleet-management-dashboard.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Fleet Management Dashboard",
+          "id": "Fleet Management Dashboard"
+        }
+      },
+      {
+        "file": "fleet-management-analytics.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Fleet Management Analytics",
+          "id": "Fleet Management Analytics"
+        }
+      },
+      {
+        "file": "fleet-management-kinerja-rute.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Fleet Management Kinerja Rute",
+          "id": "Fleet Management Kinerja Rute"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Dua ruang kendali untuk Nusantara: konten kios dan pelacakan bus live dengan estimasi kedatangan yang menilai dirinya sendiri",
     "glance": {

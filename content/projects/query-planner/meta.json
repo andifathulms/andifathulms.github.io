@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "query-planner",
   "title": "Query Planner",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "A browser-based database engine that shows every plan it considered and where its row estimates went wrong",
   "glance": {
     "for": "Backend and data engineers, DBAs, and people learning query optimisation",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -25,15 +30,22 @@
     "Vitest",
     "SVG"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/query-planner/",
+  "dates": {
+    "start": "2026-09",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/query-planner",
-  "heroImage": "/images/projects/query-planner/hero.webp",
-  "order": 41,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/query-planner/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/query-planner",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "300×",
@@ -52,6 +64,74 @@
       "label": "network requests; nothing leaves the browser"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "evidence-correlation.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Evidence - Correlation",
+          "id": "Evidence - Correlation"
+        }
+      },
+      {
+        "file": "evidence-histogram.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Evidence - Histogram",
+          "id": "Evidence - Histogram"
+        }
+      },
+      {
+        "file": "evidence-sample.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Evidence - Sample",
+          "id": "Evidence - Sample"
+        }
+      },
+      {
+        "file": "evidence-timeline.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Evidence - Timeline",
+          "id": "Evidence - Timeline"
+        }
+      },
+      {
+        "file": "evidence-recovery.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Evidence - Recovery",
+          "id": "Evidence - Recovery"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Mesin database di browser yang menampilkan setiap rencana yang dipertimbangkan dan letak taksiran barisnya meleset",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "doserx",
   "title": "DoseRx",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "A bedside dose calculator for 127 drugs that rounds each dose to tablets and syrups Indonesian pharmacies sell",
   "glance": {
     "for": "A practising doctor, on a phone at the bedside and on desktop",
@@ -17,7 +23,6 @@
     "Healthcare",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "React",
     "TypeScript",
@@ -27,15 +32,23 @@
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jun – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/doserx/",
+  "team": 1,
+  "dates": {
+    "start": "2026-06-20",
+    "end": "2026-09-27",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/doserx",
-  "heroImage": "/images/projects/doserx/hero.webp",
-  "order": 8,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/doserx/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/doserx",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "127",
@@ -50,6 +63,74 @@
       "label": "smallest tablet fraction the app suggests"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "obat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Obat",
+          "id": "Obat"
+        }
+      },
+      {
+        "file": "darurat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Darurat",
+          "id": "Darurat"
+        }
+      },
+      {
+        "file": "racik-puyer.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 907,
+        "caption": {
+          "en": "Racik Puyer",
+          "id": "Racik Puyer"
+        }
+      },
+      {
+        "file": "cairan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 909,
+        "caption": {
+          "en": "Cairan",
+          "id": "Cairan"
+        }
+      },
+      {
+        "file": "riwayat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 909,
+        "caption": {
+          "en": "Riwayat",
+          "id": "Riwayat"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Kalkulator dosis untuk 127 obat yang membulatkan dosis ke tablet dan sirup yang dijual apotek Indonesia",
     "glance": {

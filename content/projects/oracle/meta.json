@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "oracle",
   "title": "Oracle",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "An educational demo that reads an encrypted message without the key, using only yes-or-no answers from a server",
   "glance": {
     "for": "Engineers and security teachers learning why authenticated encryption exists",
@@ -17,7 +23,6 @@
     "Security",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -25,15 +30,22 @@
     "Vitest",
     "SVG"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/oracle/#seed=oracle&cipher=aes&mac=0&dis=1&speed=0.00&mode=recover",
+  "dates": {
+    "start": "2026-09",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/oracle",
-  "heroImage": "/images/projects/oracle/hero.webp",
-  "order": 48,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/oracle/#seed=oracle&cipher=aes&mac=0&dis=1&speed=0.00&mode=recover",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/oracle",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "~2,000",
@@ -52,6 +64,74 @@
       "label": "runtime dependencies, React and its renderer"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 918,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "the-interrogator.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 917,
+        "caption": {
+          "en": "The Interrogator",
+          "id": "The Interrogator"
+        }
+      },
+      {
+        "file": "the-resolution.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "The Resolution",
+          "id": "The Resolution"
+        }
+      },
+      {
+        "file": "the-message.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 918,
+        "caption": {
+          "en": "The Message",
+          "id": "The Message"
+        }
+      },
+      {
+        "file": "the-defences.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 918,
+        "caption": {
+          "en": "The Defences",
+          "id": "The Defences"
+        }
+      },
+      {
+        "file": "the-record.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 917,
+        "caption": {
+          "en": "The Record",
+          "id": "The Record"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Demo edukasi yang membaca pesan terenkripsi tanpa kunci, hanya dari jawaban ya atau tidak sebuah server",
     "glance": {

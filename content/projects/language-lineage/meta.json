@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "language-lineage",
   "title": "Language Lineage",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A branching map of how language families split over history, where every disputed classification shows both sides' evidence",
   "glance": {
     "for": "Curious non-specialists who want a language family's origin story",
@@ -17,32 +23,119 @@
     "Knowledge Platform",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "TypeScript",
     "React",
-    "D3.js",
+    "D3",
     "Tailwind CSS",
     "topojson-client",
     "world-atlas",
     "react-markdown"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/language-lineage/",
+  "team": 1,
+  "dates": {
+    "start": "2026-09-23",
+    "end": "2026-09-27",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/language-lineage",
-  "heroImage": "/images/projects/language-lineage/hero.webp",
-  "order": 52,
-  "featured": false,
-  "metrics": [
-    { "value": "18", "label": "language families covered, root to present" },
-    { "value": "602", "label": "turning points, each citing a source" },
-    { "value": "77", "label": "disputed classifications shown with evidence for both sides" },
-    { "value": "67", "label": "historical figures indexed by turning point" }
+  "liveUrl": "https://andifathulms.github.io/language-lineage/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/language-lineage",
+      "public": true
+    }
   ],
+  "metrics": [
+    {
+      "value": "18",
+      "label": "language families covered, root to present"
+    },
+    {
+      "value": "602",
+      "label": "turning points, each citing a source"
+    },
+    {
+      "value": "77",
+      "label": "disputed classifications shown with evidence for both sides"
+    },
+    {
+      "value": "67",
+      "label": "historical figures indexed by turning point"
+    }
+  ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "language-families.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Language Families",
+          "id": "Language Families"
+        }
+      },
+      {
+        "file": "language-family-tree.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Language Family Tree",
+          "id": "Language Family Tree"
+        }
+      },
+      {
+        "file": "language-family-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Language Family Detail",
+          "id": "Language Family Detail"
+        }
+      },
+      {
+        "file": "language-family-on-the-map.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Language Family On The Map",
+          "id": "Language Family On The Map"
+        }
+      },
+      {
+        "file": "sound-laws.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Sound Laws",
+          "id": "Sound Laws"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Peta percabangan bagaimana rumpun bahasa terpecah sepanjang sejarah, dengan setiap klasifikasi yang diperdebatkan menampilkan bukti dari kedua sisi",
     "glance": {
@@ -56,10 +149,22 @@
       "Perancangan pipeline konten"
     ],
     "metrics": [
-      { "value": "18", "label": "rumpun bahasa dicakup, dari akar sampai kini" },
-      { "value": "602", "label": "titik balik, masing-masing dengan sumber terkutip" },
-      { "value": "77", "label": "klasifikasi diperdebatkan dengan bukti dari kedua sisi" },
-      { "value": "67", "label": "tokoh sejarah terindeks per titik balik" }
+      {
+        "value": "18",
+        "label": "rumpun bahasa dicakup, dari akar sampai kini"
+      },
+      {
+        "value": "602",
+        "label": "titik balik, masing-masing dengan sumber terkutip"
+      },
+      {
+        "value": "77",
+        "label": "klasifikasi diperdebatkan dengan bukti dari kedua sisi"
+      },
+      {
+        "value": "67",
+        "label": "tokoh sejarah terindeks per titik balik"
+      }
     ]
   },
   "source": {

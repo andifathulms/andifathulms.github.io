@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "tanggal-merah",
   "title": "Tanggal Merah",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "An Indonesian holiday and leave planner that shows whether collective leave eats into your 12 days",
   "glance": {
     "for": "Indonesian office workers planning annual leave, private sector and ASN",
@@ -17,7 +23,6 @@
     "Calendar Tool",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/tanggal-merah/id/tahun/#t=2026&s=swastaCutiBersamaTanpaPotong&j=12&p=lima-hari",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/tanggal-merah",
-  "heroImage": "/images/projects/tanggal-merah/hero.webp",
-  "order": 32,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/tanggal-merah/id/tahun/#t=2026&s=swastaCutiBersamaTanpaPotong&j=12&p=lima-hari",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/tanggal-merah",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "12 → 4",
@@ -53,6 +65,54 @@
       "label": "employment statuses, each with its own rule"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "kalender.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kalender",
+          "id": "Kalender"
+        }
+      },
+      {
+        "file": "rencana.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Rencana",
+          "id": "Rencana"
+        }
+      },
+      {
+        "file": "aturan-dan-sitasi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Aturan dan Sitasi",
+          "id": "Aturan dan Sitasi"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Perencana libur dan cuti yang menunjukkan apakah cuti bersama memotong jatah cuti 12 hari Anda",
     "glance": {

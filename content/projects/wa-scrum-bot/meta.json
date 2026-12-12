@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "wa-scrum-bot",
   "title": "WA Daily Scrum Bot",
+  "track": "lab",
+  "problemShape": "workflow",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "A WhatsApp bot that chases missing standup reports for a 14-person team and flags tasks stuck for days",
   "glance": {
     "for": "A 14-person software team at Otorita IKN",
@@ -17,7 +23,6 @@
     "Automation",
     "Bot"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Node.js",
     "whatsapp-web.js",
@@ -25,14 +30,26 @@
     "GitHub Actions",
     "React"
   ],
-  "status": "active",
   "role": "Developer",
-  "timeframe": "Jun 2026",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-06",
+    "launched": null
+  },
+  "release": "internal",
+  "statusNote": {
+    "en": "Team tool, no public link",
+    "id": "Alat tim, tanpa tautan publik"
+  },
+  "access": "internal",
   "liveUrl": null,
-  "githubUrl": "https://github.com/thdoikn/wa-scrum-bot",
-  "heroImage": "",
-  "order": 11,
-  "featured": false,
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/thdoikn/wa-scrum-bot",
+      "public": false
+    }
+  ],
   "metrics": [
     {
       "value": "14",
@@ -51,6 +68,13 @@
       "label": "self-service chat commands"
     }
   ],
+  "media": {
+    "hero": null,
+    "focus": "50% 0%",
+    "screens": [],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Bot WhatsApp yang menagih laporan standup tim 14 orang dan menandai tugas yang macet berhari-hari",
     "glance": {

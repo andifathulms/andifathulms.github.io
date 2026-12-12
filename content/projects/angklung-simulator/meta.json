@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "angklung-simulator",
   "title": "Angklung Simulator",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A browser angklung that shares a song across a room of players, every note computed from bamboo physics",
   "glance": {
     "for": "People curious about angklung, and music and culture teachers",
@@ -17,7 +23,6 @@
     "Music & Audio",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/angklung-simulator/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/angklung-simulator",
-  "heroImage": "/images/projects/angklung-simulator/hero.webp",
-  "order": 31,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/angklung-simulator/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/angklung-simulator",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "0",
@@ -53,6 +65,84 @@
       "label": "bundled melodies, public-domain or my own"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "rak.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Rak",
+          "id": "Rak"
+        }
+      },
+      {
+        "file": "ansambel.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Ansambel",
+          "id": "Ansambel"
+        }
+      },
+      {
+        "file": "laboratorium-teknik.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Laboratorium Teknik",
+          "id": "Laboratorium Teknik"
+        }
+      },
+      {
+        "file": "laras.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Laras",
+          "id": "Laras"
+        }
+      },
+      {
+        "file": "aransemen.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Aransemen",
+          "id": "Aransemen"
+        }
+      },
+      {
+        "file": "diagnostik.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Diagnostik",
+          "id": "Diagnostik"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Angklung di browser yang membagi satu lagu ke banyak pemain, dengan setiap nada dihitung dari fisika bambu",
     "glance": {

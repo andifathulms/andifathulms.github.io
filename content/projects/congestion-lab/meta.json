@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "congestion-lab",
   "title": "Congestion Lab",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "A packet-by-packet simulator showing why your video call stutters when someone at home starts a download",
   "glance": {
     "for": "Networking students, engineers and teachers",
@@ -17,7 +23,6 @@
     "Networking",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "SVG",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/tcp-congestion/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/tcp-congestion",
-  "heroImage": "/images/projects/congestion-lab/hero.webp",
-  "order": 30,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/tcp-congestion/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/tcp-congestion",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "5",
@@ -53,6 +65,74 @@
       "label": "packets simulated in about half a second"
     }
   ],
+  "media": {
+    "hero": "landing-page.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "landing-page.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Landing Page",
+          "id": "Landing Page"
+        }
+      },
+      {
+        "file": "trace.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Trace",
+          "id": "Trace"
+        }
+      },
+      {
+        "file": "compare.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Compare",
+          "id": "Compare"
+        }
+      },
+      {
+        "file": "fairness.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Fairness",
+          "id": "Fairness"
+        }
+      },
+      {
+        "file": "queue-and-aqm.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Queue and AQM",
+          "id": "Queue and AQM"
+        }
+      },
+      {
+        "file": "scenarios.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Scenarios",
+          "id": "Scenarios"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Simulator per paket yang menunjukkan kenapa panggilan video tersendat saat ada yang mulai mengunduh di rumah",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "mind-reader",
   "title": "Mind Reader",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A left-or-right game where machines guess your next press, including two rebuilt 1950s Bell Labs machines",
   "glance": {
     "for": "People curious about game theory, randomness and computing history",
@@ -17,7 +23,6 @@
     "Game Theory",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -28,15 +33,23 @@
     "GitHub Pages",
     "Fontsource"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/mind-reader/",
+  "team": 1,
+  "dates": {
+    "start": "2026-09-04",
+    "end": "2026-09-26",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/mind-reader",
-  "heroImage": "/images/projects/mind-reader/hero.webp",
-  "order": 47,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/mind-reader/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/mind-reader",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "2",
@@ -47,6 +60,104 @@
       "label": "measurements of how you fail to be random"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 922,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "the-protocol.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 919,
+        "caption": {
+          "en": "The Protocol",
+          "id": "The Protocol"
+        }
+      },
+      {
+        "file": "the-ensemble.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 921,
+        "caption": {
+          "en": "The Ensemble",
+          "id": "The Ensemble"
+        }
+      },
+      {
+        "file": "the-machine-settings.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 922,
+        "caption": {
+          "en": "The Machine Settings",
+          "id": "The Machine Settings"
+        }
+      },
+      {
+        "file": "the-portrait.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 919,
+        "caption": {
+          "en": "The Portrait",
+          "id": "The Portrait"
+        }
+      },
+      {
+        "file": "the-strategy-lab.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 922,
+        "caption": {
+          "en": "The Strategy Lab",
+          "id": "The Strategy Lab"
+        }
+      },
+      {
+        "file": "the-rematch.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 921,
+        "caption": {
+          "en": "The Rematch",
+          "id": "The Rematch"
+        }
+      },
+      {
+        "file": "the-archive.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 921,
+        "caption": {
+          "en": "The Archive",
+          "id": "The Archive"
+        }
+      },
+      {
+        "file": "export.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 899,
+        "caption": {
+          "en": "Export",
+          "id": "Export"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Permainan kiri-kanan tempat mesin menebak tekanan Anda berikutnya, termasuk dua mesin Bell Labs 1950-an",
     "glance": {

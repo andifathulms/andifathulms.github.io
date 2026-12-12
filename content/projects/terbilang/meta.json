@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "terbilang",
   "title": "Terbilang",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "A library that writes Indonesian amounts in words for invoices and reads them back, exact at any size",
   "glance": {
     "for": "Developers building Indonesian invoicing, payroll and accounting software",
@@ -17,7 +23,6 @@
     "Library",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "TypeScript",
     "BigInt",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/terbilang/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/terbilang",
-  "heroImage": "/images/projects/terbilang/hero.webp",
-  "order": 23,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/terbilang/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/terbilang",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "1,000,001",
@@ -53,6 +65,64 @@
       "label": "runtime dependencies in the library"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "pengubah.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Pengubah",
+          "id": "Pengubah"
+        }
+      },
+      {
+        "file": "kata-ke-angka.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kata ke Angka",
+          "id": "Kata ke Angka"
+        }
+      },
+      {
+        "file": "aturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Aturan",
+          "id": "Aturan"
+        }
+      },
+      {
+        "file": "survei.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Survei",
+          "id": "Survei"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Library yang menulis jumlah uang dalam huruf untuk faktur dan membacanya kembali, tetap tepat di ukuran berapa pun",
     "glance": {

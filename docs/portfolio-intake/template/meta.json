@@ -1,0 +1,44 @@
+{
+  "manifest": 2,
+  "slug": "example-project",
+  "title": "Example Project",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": ["money-work-daily-life"],
+  "tagline": "One plain sentence: what it does and for whom, at most 18 words",
+  "glance": {
+    "for": "Who uses it, at most 12 words",
+    "result": "Live at example.com, built solo in August 2026"
+  },
+  "skills": ["Skill a recruiter searches", "Second skill", "Third skill"],
+  "categoryTags": ["Personal Project", "Web App"],
+  "techStack": ["Next.js", "TypeScript"],
+  "role": "Solo Developer",
+  "team": 1,
+  "dates": { "start": "2026-08-01", "end": "2026-08-31", "launched": null },
+  "release": "live",
+  "access": "public",
+  "liveUrl": "https://example.com",
+  "stagingUrl": null,
+  "repos": [{ "url": "https://github.com/andifathulms/example-project", "public": true }],
+  "metrics": [
+    { "value": "12", "label": "things a non-engineer can picture" },
+    { "value": "3", "label": "second countable outcome" }
+  ],
+  "media": {
+    "hero": null,
+    "focus": "50% 0%",
+    "screens": [],
+    "preview": null,
+    "privacyReviewed": null
+  },
+  "id": {
+    "tagline": "Satu kalimat: apa fungsinya dan untuk siapa, paling banyak 18 kata",
+    "glance": { "for": "Siapa penggunanya", "result": "Sudah live di example.com, dibangun sendiri pada Agustus 2026" },
+    "skills": ["Keahlian pertama", "Keahlian kedua", "Keahlian ketiga"],
+    "metrics": [
+      { "value": "12", "label": "hal yang bisa dibayangkan non-engineer" },
+      { "value": "3", "label": "hasil terukur kedua" }
+    ]
+  }
+}

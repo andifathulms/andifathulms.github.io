@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "mixed-traffic-simulator",
   "title": "Mixed Traffic Simulator",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "A traffic simulator showing that Indonesia's rule of one motorcycle as 0.25 cars depends on how it's measured",
   "glance": {
     "for": "Indonesian transport engineers, planners and traffic engineering students",
@@ -17,7 +23,6 @@
     "Smart City",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "TypeScript",
     "React",
@@ -26,19 +31,27 @@
     "SVG",
     "Vitest",
     "ESLint",
-    "Web Worker",
+    "Web Workers",
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/mixed-traffic-simulator/",
+  "team": 1,
+  "dates": {
+    "start": "2026-09-02",
+    "end": "2026-09-28",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/mixed-traffic-simulator",
-  "heroImage": "/images/projects/mixed-traffic-simulator/hero.webp",
-  "order": 42,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/mixed-traffic-simulator/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/mixed-traffic-simulator",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "5",
@@ -57,6 +70,84 @@
       "label": "spread between methods, against one flat truth"
     }
   ],
+  "media": {
+    "hero": "phantom-jam.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "phantom-jam.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Phantom Jam",
+          "id": "Phantom Jam"
+        }
+      },
+      {
+        "file": "corridor.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Corridor",
+          "id": "Corridor"
+        }
+      },
+      {
+        "file": "bottleneck.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Bottleneck",
+          "id": "Bottleneck"
+        }
+      },
+      {
+        "file": "signalised-approach.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Signalised Approach",
+          "id": "Signalised Approach"
+        }
+      },
+      {
+        "file": "angkot.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Angkot",
+          "id": "Angkot"
+        }
+      },
+      {
+        "file": "equivalence-bench.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Equivalence Bench",
+          "id": "Equivalence Bench"
+        }
+      },
+      {
+        "file": "parameters.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Parameters",
+          "id": "Parameters"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Simulator lalu lintas yang menunjukkan aturan satu motor setara 0,25 mobil bergantung pada cara mengukurnya",
     "glance": {

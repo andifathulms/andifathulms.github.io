@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "chipfire",
   "title": "Chipfire",
+  "track": "lab",
+  "problemShape": "game",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A chain-reaction grid game you can play against a friend on another device, with no server at all",
   "glance": {
     "for": "Casual players, and developers curious about serverless multiplayer",
@@ -17,7 +23,6 @@
     "Game",
     "Web App"
   ],
-  "problemShape": "game",
   "techStack": [
     "Next.js",
     "React",
@@ -27,15 +32,22 @@
     "Web Workers",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer & Architect",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/chipfire/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/chipfire",
-  "heroImage": "/images/projects/chipfire/hero.webp",
-  "order": 15,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/chipfire/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/chipfire",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "0",
@@ -54,6 +66,54 @@
       "label": "AI difficulty levels"
     }
   ],
+  "media": {
+    "hero": "main-page.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "main-page.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Main Page",
+          "id": "Main Page"
+        }
+      },
+      {
+        "file": "the-game.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "The Game",
+          "id": "The Game"
+        }
+      },
+      {
+        "file": "tutorial.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Tutorial",
+          "id": "Tutorial"
+        }
+      },
+      {
+        "file": "tanding-page.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Tanding Page",
+          "id": "Tanding Page"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Game rantai ledakan di grid yang bisa dimainkan melawan teman di perangkat lain, tanpa server sama sekali",
     "glance": {

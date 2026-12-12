@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "compression-lab",
   "title": "Compression Lab",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "An interactive lab that shows what text costs to store once the compressor's own model is counted",
   "glance": {
     "for": "Students and self-taught engineers learning information theory",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -25,15 +30,22 @@
     "Vitest",
     "SVG"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/compression-lab/?sample=random&order=0&adaptive=0&coder=huffman",
+  "dates": {
+    "start": "2026-09",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/compression-lab",
-  "heroImage": "/images/projects/compression-lab/hero.webp",
-  "order": 45,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/compression-lab/?sample=random&order=0&adaptive=0&coder=huffman",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/compression-lab",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "6",
@@ -52,6 +64,54 @@
       "label": "compression or chart libraries used"
     }
   ],
+  "media": {
+    "hero": "arithmetic.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "huffman.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 921,
+        "caption": {
+          "en": "Huffman",
+          "id": "Huffman"
+        }
+      },
+      {
+        "file": "arithmetic.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Arithmetic",
+          "id": "Arithmetic"
+        }
+      },
+      {
+        "file": "lz77.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "LZ77",
+          "id": "LZ77"
+        }
+      },
+      {
+        "file": "compare.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Compare",
+          "id": "Compare"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Lab interaktif yang menunjukkan biaya menyimpan teks, dengan ukuran model kompresornya ikut dihitung",
     "glance": {

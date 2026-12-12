@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "falak-visualizer",
   "title": "Falak",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A Hijri calendar, prayer time and qibla tool that shows the moon and sun numbers behind every answer",
   "glance": {
     "for": "Indonesian Muslims, ilmu falak teachers and curious developers",
@@ -17,26 +23,33 @@
     "Web App",
     "Astronomy"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "TypeScript",
-    "D3.js",
+    "D3",
     "Web Workers",
     "Python",
     "Django",
     "Vitest",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jul 2026 – present",
-  "liveUrl": "https://andifathulms.github.io/falak-visualizer/",
+  "team": 1,
+  "dates": {
+    "start": "2026-07-05",
+    "end": "ongoing",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/falak-visualizer",
-  "heroImage": "/images/projects/falak-visualizer/hero.webp",
-  "order": 15,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/falak-visualizer/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/falak-visualizer",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "50",
@@ -55,6 +68,104 @@
       "label": "points on the Indonesia visibility map"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Beranda (2)",
+          "id": "Beranda (2)"
+        }
+      },
+      {
+        "file": "shalat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Shalat",
+          "id": "Shalat"
+        }
+      },
+      {
+        "file": "jadwal-sebulan-shalat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Jadwal Sebulan Shalat",
+          "id": "Jadwal Sebulan Shalat"
+        }
+      },
+      {
+        "file": "kiblat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Kiblat",
+          "id": "Kiblat"
+        }
+      },
+      {
+        "file": "awal-bulan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Awal Bulan",
+          "id": "Awal Bulan"
+        }
+      },
+      {
+        "file": "awal-bulan-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Awal Bulan (2)",
+          "id": "Awal Bulan (2)"
+        }
+      },
+      {
+        "file": "awal-bulan-3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Awal Bulan (3)",
+          "id": "Awal Bulan (3)"
+        }
+      },
+      {
+        "file": "kalender.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kalender",
+          "id": "Kalender"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Alat kalender Hijriah, jadwal salat, dan arah kiblat yang menampilkan angka bulan dan matahari di balik setiap jawaban",
     "glance": {

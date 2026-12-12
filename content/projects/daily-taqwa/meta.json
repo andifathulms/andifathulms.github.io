@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "daily-taqwa",
   "title": "Daily Taqwa",
+  "track": "government",
+  "problemShape": "workflow",
+  "topics": [],
   "tagline": "Tamper-resistant prayer attendance system for ~2,000 OIKN government employees at Masjid Negara IKN",
   "glance": {
     "for": "OIKN employees, plus HR and mosque administrators",
@@ -17,7 +21,6 @@
     "Internal Tool",
     "Web App"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Django",
     "Next.js",
@@ -27,15 +30,32 @@
     "Docker",
     "Keycloak"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Apr – Jun 2026",
-  "liveUrl": "https://dailytaqwa.kotacerdas.id/login",
+  "dates": {
+    "start": "2026-04",
+    "end": "2026-06",
+    "launched": null
+  },
+  "release": "internal",
   "access": "internal",
-  "githubUrl": "https://github.com/thdoikn/daily-taqwa.git",
-  "heroImage": "/images/projects/daily-taqwa/hero.webp",
-  "order": 1.5,
-  "featured": false,
+  "liveUrl": "https://dailytaqwa.kotacerdas.id/login",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/thdoikn/daily-taqwa",
+      "public": false
+    }
+  ],
+  "domain": {
+    "en": "Attendance at Masjid Negara",
+    "id": "Presensi di Masjid Negara"
+  },
+  "problem": {
+    "en": "Paper sign-in sheets could be filled in afterwards, and a simple web check-in could be faked from outside the mosque.",
+    "id": "Daftar hadir kertas bisa diisi belakangan, dan presensi web sederhana bisa dipalsukan dari luar masjid."
+  },
+  "headline": 0,
+  "outcome": 0,
   "metrics": [
     {
       "value": "~2,000",
@@ -54,6 +74,63 @@
       "label": "leaderboards, including dawn prayer and directorate"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 917,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        },
+        "preview": {
+          "x": 265,
+          "y": 330,
+          "w": 866
+        },
+        "alt": {
+          "en": "Daily Taqwa web portal: the banner that sends check-ins to the mobile app, above the day’s prayer windows at Masjid Negara IKN in WITA",
+          "id": "Portal web Daily Taqwa: banner yang mengarahkan presensi ke aplikasi mobile, di atas jendela waktu salat hari itu di Masjid Negara IKN dalam WITA"
+        }
+      },
+      {
+        "file": "catatan-rilis.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 916,
+        "caption": {
+          "en": "Catatan Rilis",
+          "id": "Catatan Rilis"
+        }
+      },
+      {
+        "file": "dashboard-admin.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Dashboard Admin",
+          "id": "Dashboard Admin"
+        }
+      },
+      {
+        "file": "admin-pengaturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Admin Pengaturan",
+          "id": "Admin Pengaturan"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Sistem presensi salat anti-manipulasi untuk ~2.000 pegawai OIKN di Masjid Negara IKN",
     "glance": {

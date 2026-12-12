@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "rumah-adat-nusantara",
   "title": "Rumah Adat Nusantara",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A collection of 35 traditional Indonesian buildings computed from their cultural rules, each showing how much is documented",
   "glance": {
     "for": "Curious Indonesian readers, plus architecture and anthropology students",
@@ -17,7 +23,6 @@
     "3D & Architecture",
     "Education"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug–Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/rumah-adat-nusantara/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/rumah-adat-nusantara",
-  "heroImage": "/images/projects/rumah-adat-nusantara/hero.webp",
-  "order": 40,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/rumah-adat-nusantara/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/rumah-adat-nusantara",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "35",
@@ -53,6 +65,84 @@
       "label": "network calls, works with wifi off"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 826,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "tapak-nusantara.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 824,
+        "caption": {
+          "en": "Tapak Nusantara",
+          "id": "Tapak Nusantara"
+        }
+      },
+      {
+        "file": "list-of-rumah.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 827,
+        "caption": {
+          "en": "List of Rumah",
+          "id": "List of Rumah"
+        }
+      },
+      {
+        "file": "rumah-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 836,
+        "caption": {
+          "en": "Rumah Detail",
+          "id": "Rumah Detail"
+        }
+      },
+      {
+        "file": "bangun-rumah.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 842,
+        "caption": {
+          "en": "Bangun Rumah",
+          "id": "Bangun Rumah"
+        }
+      },
+      {
+        "file": "urai-rumah.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 832,
+        "caption": {
+          "en": "Urai Rumah",
+          "id": "Urai Rumah"
+        }
+      },
+      {
+        "file": "sumber.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 838,
+        "caption": {
+          "en": "Sumber",
+          "id": "Sumber"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Koleksi 35 bangunan adat Indonesia yang dihitung dari aturan adatnya, masing-masing menunjukkan porsi yang terdokumentasi",
     "glance": {

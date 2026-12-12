@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "selapan",
   "title": "Selapan",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A Javanese calendar that converts any date to its weton and shows the cited arithmetic behind every number",
   "glance": {
     "for": "Javanese families checking a weton, and Aboge communities",
@@ -17,7 +23,6 @@
     "Calendar Tool",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/selapan/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/selapan",
-  "heroImage": "/images/projects/selapan/hero.webp",
-  "order": 24,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/selapan/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/selapan",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "4",
@@ -53,6 +65,84 @@
       "label": "consecutive days checked for exact cycles"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "ubah-tanggal.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Ubah Tanggal",
+          "id": "Ubah Tanggal"
+        }
+      },
+      {
+        "file": "kalender-bulanan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Kalender Bulanan",
+          "id": "Kalender Bulanan"
+        }
+      },
+      {
+        "file": "selapanan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Selapanan",
+          "id": "Selapanan"
+        }
+      },
+      {
+        "file": "mangsa.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Mangsa",
+          "id": "Mangsa"
+        }
+      },
+      {
+        "file": "kurup.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Kurup",
+          "id": "Kurup"
+        }
+      },
+      {
+        "file": "sumber.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Sumber",
+          "id": "Sumber"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Kalender Jawa yang mengubah tanggal apa pun menjadi weton dan menampilkan hitungan bersumber di balik setiap angka",
     "glance": {

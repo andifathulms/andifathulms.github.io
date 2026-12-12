@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "git-rebase-simulator",
   "title": "Git Rebase Simulator",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "A safe sandbox for practising rebase, hard reset and force-push, where commit ids change as in Git",
   "glance": {
     "for": "Developers who use Git daily but don't trust rebase, and their teachers",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -25,15 +30,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/git-rebase-visualizer/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/git-rebase-visualizer",
-  "heroImage": "/images/projects/git-rebase-simulator/hero.webp",
-  "order": 20,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/git-rebase-visualizer/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/git-rebase-visualizer",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "17",
@@ -48,6 +60,54 @@
       "label": "shareable scenarios from everyday Git trouble"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "sandbox.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Sandbox",
+          "id": "Sandbox"
+        }
+      },
+      {
+        "file": "scenarios.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Scenarios",
+          "id": "Scenarios"
+        }
+      },
+      {
+        "file": "compare.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Compare",
+          "id": "Compare"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Sandbox aman untuk berlatih rebase, hard reset, dan force-push, dengan id commit yang berubah seperti di Git",
     "glance": {

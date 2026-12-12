@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "sports-codex",
   "title": "Ruleset",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A static site tracing why sports rules changed, and where a change breaks a record series in two",
   "glance": {
     "for": "Myself, and anyone comparing why sports rules actually changed",
@@ -17,7 +23,6 @@
     "Knowledge Platform",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "D3",
@@ -28,21 +33,109 @@
     "js-yaml",
     "GitHub Actions"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/ruleset/",
+  "team": 1,
+  "dates": {
+    "start": "2026-09-05",
+    "end": "2026-09-27",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/ruleset",
-  "heroImage": "/images/projects/sports-codex/hero.webp",
-  "order": 50,
-  "featured": false,
-  "metrics": [
-    { "value": "350", "label": "rule changes documented across all sports" },
-    { "value": "75", "label": "sports researched at sourced depth" },
-    { "value": "102", "label": "comparability breaks identified in record series" },
-    { "value": "87", "label": "sources cited in the bibliography" }
+  "liveUrl": "https://andifathulms.github.io/ruleset/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/ruleset",
+      "public": true
+    }
   ],
+  "metrics": [
+    {
+      "value": "350",
+      "label": "rule changes documented across all sports"
+    },
+    {
+      "value": "75",
+      "label": "sports researched at sourced depth"
+    },
+    {
+      "value": "102",
+      "label": "comparability breaks identified in record series"
+    },
+    {
+      "value": "87",
+      "label": "sources cited in the bibliography"
+    }
+  ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 917,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "timeline.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 909,
+        "caption": {
+          "en": "Timeline",
+          "id": "Timeline"
+        }
+      },
+      {
+        "file": "sports.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Sports",
+          "id": "Sports"
+        }
+      },
+      {
+        "file": "sports-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Sports Detail",
+          "id": "Sports Detail"
+        }
+      },
+      {
+        "file": "how-to-play.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "How to Play",
+          "id": "How to Play"
+        }
+      },
+      {
+        "file": "programme.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Programme",
+          "id": "Programme"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Situs statis yang melacak kenapa aturan olahraga berubah, dan di mana perubahan itu memutus deret rekor jadi dua",
     "glance": {
@@ -56,10 +149,22 @@
       "Desain informasi"
     ],
     "metrics": [
-      { "value": "350", "label": "perubahan aturan terdokumentasi di semua olahraga" },
-      { "value": "75", "label": "olahraga diteliti hingga kedalaman bersumber" },
-      { "value": "102", "label": "titik putus keterbandingan pada deret rekor" },
-      { "value": "87", "label": "sumber dikutip di daftar pustaka" }
+      {
+        "value": "350",
+        "label": "perubahan aturan terdokumentasi di semua olahraga"
+      },
+      {
+        "value": "75",
+        "label": "olahraga diteliti hingga kedalaman bersumber"
+      },
+      {
+        "value": "102",
+        "label": "titik putus keterbandingan pada deret rekor"
+      },
+      {
+        "value": "87",
+        "label": "sumber dikutip di daftar pustaka"
+      }
     ]
   },
   "source": {

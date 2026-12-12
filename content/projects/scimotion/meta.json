@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "scimotion",
   "title": "Scimotion",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "An interactive science library of 86 articles, each explained next to animations the reader can control",
   "glance": {
     "for": "Students, self-learners and curious readers from nearby fields",
@@ -17,7 +23,6 @@
     "Content",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "TypeScript",
@@ -26,15 +31,17 @@
     "Framer Motion",
     "KaTeX"
   ],
-  "status": "active",
   "role": "Designer & Developer",
-  "timeframe": "Jun – Jul 2026",
-  "liveUrl": "https://andifathulms.github.io/scimotion/",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-07",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": null,
-  "heroImage": "/images/projects/scimotion/hero.webp",
-  "order": 10,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/scimotion/",
+  "stagingUrl": null,
+  "repos": [],
   "metrics": [
     {
       "value": "86",
@@ -53,6 +60,84 @@
       "label": "curated learning paths"
     }
   ],
+  "media": {
+    "hero": "explore.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "explore.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Explore",
+          "id": "Explore"
+        }
+      },
+      {
+        "file": "post-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Post Detail",
+          "id": "Post Detail"
+        }
+      },
+      {
+        "file": "post-animation.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Post Animation",
+          "id": "Post Animation"
+        }
+      },
+      {
+        "file": "learning-path.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Learning Path",
+          "id": "Learning Path"
+        }
+      },
+      {
+        "file": "learning-path-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Learning Path Detail",
+          "id": "Learning Path Detail"
+        }
+      },
+      {
+        "file": "field.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Field",
+          "id": "Field"
+        }
+      },
+      {
+        "file": "about.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "About",
+          "id": "About"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Perpustakaan sains interaktif berisi 86 artikel, masing-masing dijelaskan bersama animasi yang bisa dikendalikan pembaca",
     "glance": {

@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "jdih",
   "title": "JDIH OIKN",
+  "track": "government",
+  "problemShape": "workflow",
+  "topics": [],
   "tagline": "OIKN's public legal document portal, with a controlled publishing workflow and AI summaries that never leave the server",
   "glance": {
     "for": "OIKN's Directorate of Law and anyone looking up OIKN regulations",
@@ -17,7 +21,6 @@
     "Web App",
     "Internal Tool"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Django",
     "React",
@@ -28,18 +31,44 @@
     "Docker",
     "Keycloak"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Mar – Jun 2026",
-  "liveUrl": "https://jdih.ikn.go.id",
+  "dates": {
+    "start": "2026-03",
+    "end": "2026-06",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": [
-    "https://github.com/thdoikn/jdih-v2-backend.git",
-    "https://github.com/thdoikn/jdih-v2-frontend.git"
+  "liveUrl": "https://jdih.ikn.go.id",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/thdoikn/jdih-v2-backend",
+      "label": {
+        "en": "Backend",
+        "id": "Backend"
+      },
+      "public": false
+    },
+    {
+      "url": "https://github.com/thdoikn/jdih-v2-frontend",
+      "label": {
+        "en": "Frontend",
+        "id": "Frontend"
+      },
+      "public": false
+    }
   ],
-  "heroImage": "/images/projects/jdih/hero.webp",
-  "order": 5,
-  "featured": true,
+  "domain": {
+    "en": "Legal documents",
+    "id": "Dokumen hukum"
+  },
+  "problem": {
+    "en": "OIKN’s own regulations sat in email threads and on local drives, so the public had no way to find them.",
+    "id": "Peraturan OIKN tersimpan di utas email dan drive lokal, sehingga publik tidak punya cara untuk menemukannya."
+  },
+  "headline": 1,
+  "outcome": 1,
   "metrics": [
     {
       "value": "0",
@@ -58,6 +87,134 @@
       "label": "public and admin pages"
     }
   ],
+  "media": {
+    "hero": "home.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "home.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 918,
+        "caption": {
+          "en": "Public home page with document search",
+          "id": "Beranda publik dengan pencarian dokumen"
+        }
+      },
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-jenis-dokumen-hukum.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda Jenis Dokumen Hukum",
+          "id": "Beranda Jenis Dokumen Hukum"
+        }
+      },
+      {
+        "file": "beranda-dokumen-terbaru.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda Dokumen Terbaru",
+          "id": "Beranda Dokumen Terbaru"
+        }
+      },
+      {
+        "file": "beranda-user-feedback.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 917,
+        "caption": {
+          "en": "Beranda User Feedback",
+          "id": "Beranda User Feedback"
+        }
+      },
+      {
+        "file": "dokumen-hukum-list.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Dokumen Hukum List",
+          "id": "Dokumen Hukum List"
+        }
+      },
+      {
+        "file": "dokumen-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Dokumen Detail",
+          "id": "Dokumen Detail"
+        }
+      },
+      {
+        "file": "pohon-peraturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Pohon Peraturan",
+          "id": "Pohon Peraturan"
+        }
+      },
+      {
+        "file": "statistik-and-insight.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Statistik and Insight",
+          "id": "Statistik and Insight"
+        }
+      },
+      {
+        "file": "admin-dashboard.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Admin Dashboard",
+          "id": "Admin Dashboard"
+        }
+      },
+      {
+        "file": "admin-dokumen-hukum.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Admin Dokumen Hukum",
+          "id": "Admin Dokumen Hukum"
+        }
+      },
+      {
+        "file": "admin-statistik.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Admin Statistik",
+          "id": "Admin Statistik"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Portal dokumen hukum publik OIKN, dengan alur penerbitan terkendali dan ringkasan AI yang tidak pernah keluar dari server",
     "glance": {

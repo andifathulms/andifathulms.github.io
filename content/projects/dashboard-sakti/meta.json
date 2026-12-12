@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "dashboard-sakti",
   "title": "Dashboard SAKTI",
+  "track": "government",
+  "problemShape": "data",
+  "topics": [],
   "tagline": "A nightly pipeline and dashboard that replaces OIKN's manual budget downloads for all six of its budget units",
   "glance": {
     "for": "OIKN's planning bureau and data team",
@@ -17,7 +21,6 @@
     "Data Platform",
     "Internal Tool"
   ],
-  "problemShape": "data",
   "techStack": [
     "Django",
     "React",
@@ -26,15 +29,31 @@
     "Docker",
     "Recharts"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Jun 2026",
-  "liveUrl": "https://dataintegrator.ikn.go.id",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-06",
+    "launched": null
+  },
+  "release": "unreleased",
+  "statusNote": {
+    "en": "Awaiting Ministry credentials",
+    "id": "Menunggu kredensial Kemenkeu"
+  },
   "access": "internal",
-  "githubUrl": null,
-  "heroImage": "/images/projects/dashboard-sakti/hero.webp",
-  "order": 7,
-  "featured": false,
+  "liveUrl": "https://dataintegrator.ikn.go.id",
+  "stagingUrl": null,
+  "repos": [],
+  "domain": {
+    "en": "Budget data pipeline",
+    "id": "Pipeline data anggaran"
+  },
+  "problem": {
+    "en": "Figures for six budget units meant logging into SAKTI, downloading an Excel file per unit and stitching them by hand.",
+    "id": "Angka enam satker didapat dengan masuk ke SAKTI, mengunduh Excel per satker, lalu menggabungkannya manual."
+  },
+  "headline": 0,
+  "outcome": 0,
   "metrics": [
     {
       "value": "6",
@@ -53,6 +72,54 @@
       "label": "from empty repository to working pipeline"
     }
   ],
+  "media": {
+    "hero": "overview.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "login-page.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Login Page",
+          "id": "Login Page"
+        }
+      },
+      {
+        "file": "overview.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Overview",
+          "id": "Overview"
+        }
+      },
+      {
+        "file": "detail-satker.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 915,
+        "caption": {
+          "en": "Detail Satker",
+          "id": "Detail Satker"
+        }
+      },
+      {
+        "file": "kelola-satker.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kelola Satker",
+          "id": "Kelola Satker"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Pipeline malam dan dashboard yang menggantikan unduhan anggaran manual di keenam satker OIKN",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "stemmer-visualizer",
   "title": "Stemmer Visualizer",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "A step-by-step view of how Indonesian words are cut to their roots, dead ends and double roots included",
   "glance": {
     "for": "Students, lecturers and developers working with Indonesian text",
@@ -17,7 +23,6 @@
     "Language Tool",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/stemmer-visualizer/id/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/stemmer-visualizer",
-  "heroImage": "/images/projects/stemmer-visualizer/hero.webp",
-  "order": 21,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/stemmer-visualizer/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/stemmer-visualizer",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "~30,000",
@@ -53,6 +65,84 @@
       "label": "NLP libraries at runtime"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "kupas.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kupas",
+          "id": "Kupas"
+        }
+      },
+      {
+        "file": "kandidat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Kandidat",
+          "id": "Kandidat"
+        }
+      },
+      {
+        "file": "kamus.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kamus",
+          "id": "Kamus"
+        }
+      },
+      {
+        "file": "aturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Aturan",
+          "id": "Aturan"
+        }
+      },
+      {
+        "file": "galeri-kegagalan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Galeri Kegagalan",
+          "id": "Galeri Kegagalan"
+        }
+      },
+      {
+        "file": "dokumen.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Dokumen",
+          "id": "Dokumen"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Tampilan langkah demi langkah cara kata Indonesia dikupas ke kata dasarnya, termasuk jalan buntu dan akar ganda",
     "glance": {

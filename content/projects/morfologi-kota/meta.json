@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "morfologi-kota",
   "title": "Bentuk Kota",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "An atlas measuring 33 Indonesian neighbourhoods twice, by car and on foot, to show what car-only metrics miss",
   "glance": {
     "for": "Urbanists, planners, OpenStreetMap mappers and curious readers",
@@ -17,7 +23,6 @@
     "Data Platform",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -28,15 +33,23 @@
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/morfologi-kota/id/lempeng/",
+  "team": 1,
+  "dates": {
+    "start": "2026-08-20",
+    "end": "2026-09-27",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/morfologi-kota",
-  "heroImage": "/images/projects/morfologi-kota/hero.webp",
-  "order": 38,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/morfologi-kota/id/lempeng/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/morfologi-kota",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "33",
@@ -55,6 +68,54 @@
       "label": "network calls at runtime"
     }
   ],
+  "media": {
+    "hero": "lokasi.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 832,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "lokasi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 830,
+        "caption": {
+          "en": "Lokasi",
+          "id": "Lokasi"
+        }
+      },
+      {
+        "file": "asumsi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 831,
+        "caption": {
+          "en": "Asumsi",
+          "id": "Asumsi"
+        }
+      },
+      {
+        "file": "metode.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 831,
+        "caption": {
+          "en": "Metode",
+          "id": "Metode"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Atlas yang mengukur 33 lingkungan Indonesia dua kali, dengan mobil dan jalan kaki, untuk memperlihatkan celah metrik mobil",
     "glance": {

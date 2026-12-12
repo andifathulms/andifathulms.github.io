@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "pola-hujan",
   "title": "Pola Hujan",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "An atlas of Indonesia's three rainfall patterns, computed from raw satellite data so anyone can check it",
   "glance": {
     "for": "Indonesians curious why the rainy season differs by region",
@@ -17,7 +23,6 @@
     "Data Platform",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "TypeScript",
@@ -28,15 +33,23 @@
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/pola-hujan/",
+  "team": 1,
+  "dates": {
+    "start": "2026-08-17",
+    "end": "2026-09-29",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/pola-hujan",
-  "heroImage": "/images/projects/pola-hujan/hero.webp",
-  "order": 37,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/pola-hujan/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/pola-hujan",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "86",
@@ -55,6 +68,84 @@
       "label": "network calls at runtime"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda (2)",
+          "id": "Beranda (2)"
+        }
+      },
+      {
+        "file": "beranda-3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda (3)",
+          "id": "Beranda (3)"
+        }
+      },
+      {
+        "file": "peta-pola-hujan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Peta Pola Hujan",
+          "id": "Peta Pola Hujan"
+        }
+      },
+      {
+        "file": "semua-kota.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Semua Kota",
+          "id": "Semua Kota"
+        }
+      },
+      {
+        "file": "perbandingan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Perbandingan",
+          "id": "Perbandingan"
+        }
+      },
+      {
+        "file": "cara-kerja.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Cara Kerja",
+          "id": "Cara Kerja"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Atlas tiga pola curah hujan Indonesia, dihitung dari data satelit mentah sehingga siapa pun bisa memeriksanya",
     "glance": {

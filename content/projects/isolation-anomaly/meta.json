@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "isolation-anomaly",
   "title": "Isolation Anomaly",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "An interactive score of two clashing database transactions, checked against 220 recordings from four real databases",
   "glance": {
     "for": "Backend developers, database students and interview candidates",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/isolation-anomaly/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/isolation-anomaly",
-  "heroImage": "/images/projects/isolation-anomaly/hero.webp",
-  "order": 29,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/isolation-anomaly/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/isolation-anomaly",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "5",
@@ -53,6 +65,74 @@
       "label": "vendor documentation citations behind the rules"
     }
   ],
+  "media": {
+    "hero": "overview.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "overview.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Overview",
+          "id": "Overview"
+        }
+      },
+      {
+        "file": "schedule.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Schedule",
+          "id": "Schedule"
+        }
+      },
+      {
+        "file": "scenarios.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Scenarios",
+          "id": "Scenarios"
+        }
+      },
+      {
+        "file": "matrix.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Matrix",
+          "id": "Matrix"
+        }
+      },
+      {
+        "file": "conflict-graph.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Conflict Graph",
+          "id": "Conflict Graph"
+        }
+      },
+      {
+        "file": "engines.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Engines",
+          "id": "Engines"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Partitur interaktif dua transaksi database yang saling bentrok, dicek terhadap 220 rekaman dari empat database asli",
     "glance": {

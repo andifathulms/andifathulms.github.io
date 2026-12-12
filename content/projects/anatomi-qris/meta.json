@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "anatomi-qris",
   "title": "Anatomi QRIS",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "An explainer that builds QR codes step by step and lights up the squares behind each QRIS field",
   "glance": {
     "for": "Curious Indonesians and developers learning how QR codes work",
@@ -17,7 +23,6 @@
     "Finance Tool",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -25,15 +30,22 @@
     "Vitest",
     "SVG"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/anatomi-qris/",
+  "dates": {
+    "start": "2026-09",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/anatomi-qris",
-  "heroImage": "/images/projects/anatomi-qris/hero.webp",
-  "order": 43,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/anatomi-qris/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/anatomi-qris",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "9",
@@ -52,6 +64,104 @@
       "label": "to rebuild the largest code per keystroke"
     }
   ],
+  "media": {
+    "hero": "encode.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "masukan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Masukan",
+          "id": "Masukan"
+        }
+      },
+      {
+        "file": "encode.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Encode",
+          "id": "Encode"
+        }
+      },
+      {
+        "file": "codeword.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Codeword",
+          "id": "Codeword"
+        }
+      },
+      {
+        "file": "koreksi-galat.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Koreksi Galat",
+          "id": "Koreksi Galat"
+        }
+      },
+      {
+        "file": "interleave.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Interleave",
+          "id": "Interleave"
+        }
+      },
+      {
+        "file": "penempatan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Penempatan",
+          "id": "Penempatan"
+        }
+      },
+      {
+        "file": "mask.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Mask",
+          "id": "Mask"
+        }
+      },
+      {
+        "file": "final.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Final",
+          "id": "Final"
+        }
+      },
+      {
+        "file": "kerusakan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Kerusakan",
+          "id": "Kerusakan"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Penjelas interaktif yang membangun kode QR langkah demi langkah dan menyorot kotak di balik setiap isian QRIS",
     "glance": {

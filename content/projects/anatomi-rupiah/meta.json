@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "anatomi-rupiah",
   "title": "Anatomi Rupiah",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "Explains how to check the security features of Indonesian banknotes, drawn as diagrams marked SPESIMEN by law",
   "glance": {
     "for": "Anyone in Indonesia who wants to understand banknote security features",
@@ -17,7 +23,6 @@
     "Education",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -28,15 +33,23 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/anatomi-rupiah/id/",
+  "team": 1,
+  "dates": {
+    "start": "2026-08-13",
+    "end": "2026-09-26",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/anatomi-rupiah",
-  "heroImage": "/images/projects/anatomi-rupiah/hero.webp",
-  "order": 35,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/anatomi-rupiah/id/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/anatomi-rupiah",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "10",
@@ -55,6 +68,94 @@
       "label": "photos of banknotes anywhere on the site"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "lembar.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Lembar",
+          "id": "Lembar"
+        }
+      },
+      {
+        "file": "ciri-dan-kerja.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Ciri dan Kerja",
+          "id": "Ciri dan Kerja"
+        }
+      },
+      {
+        "file": "3d.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "3D",
+          "id": "3D"
+        }
+      },
+      {
+        "file": "kode-tuna-netra.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Kode Tuna Netra",
+          "id": "Kode Tuna Netra"
+        }
+      },
+      {
+        "file": "tokoh-dan-motif.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Tokoh dan Motif",
+          "id": "Tokoh dan Motif"
+        }
+      },
+      {
+        "file": "dasar-hukum-dan-metode.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Dasar Hukum dan Metode",
+          "id": "Dasar Hukum dan Metode"
+        }
+      },
+      {
+        "file": "sumber.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Sumber",
+          "id": "Sumber"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Penjelasan cara memeriksa fitur pengaman uang rupiah, digambar sebagai diagram bertanda SPESIMEN sesuai undang-undang",
     "glance": {

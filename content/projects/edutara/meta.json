@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "edutara",
   "title": "Edutara",
+  "track": "government",
+  "problemShape": "workflow",
+  "topics": [],
   "tagline": "A rebuilt learning platform for OIKN and partner institutions, with segmented quizzes and QR-verifiable certificates",
   "glance": {
     "for": "Civil servants, partner institutions, students and OIKN leadership",
@@ -17,7 +21,6 @@
     "Education",
     "Web App"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Django",
     "Next.js",
@@ -28,14 +31,31 @@
     "Keycloak",
     "MinIO"
   ],
-  "status": "private",
   "role": "Fullstack Developer",
-  "timeframe": "Jun – Jul 2026",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-07",
+    "launched": null
+  },
+  "release": "private",
+  "statusNote": {
+    "en": "Private, switch-over pending",
+    "id": "Privat, peralihan tertunda"
+  },
+  "access": "internal",
   "liveUrl": null,
-  "githubUrl": null,
-  "heroImage": "/images/projects/edutara/cover.svg",
-  "order": 13,
-  "featured": false,
+  "stagingUrl": null,
+  "repos": [],
+  "domain": {
+    "en": "Learning platform",
+    "id": "Platform pembelajaran"
+  },
+  "problem": {
+    "en": "The old training platform had no automated tests, so every change risked breaking mandatory training for its users.",
+    "id": "Platform pelatihan lama tidak punya tes otomatis, jadi setiap perubahan berisiko merusak pelatihan wajib penggunanya."
+  },
+  "headline": 0,
+  "outcome": 0,
   "metrics": [
     {
       "value": "266+",
@@ -54,6 +74,13 @@
       "label": "from start of build to deployment-ready"
     }
   ],
+  "media": {
+    "hero": null,
+    "focus": "50% 0%",
+    "screens": [],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Platform pembelajaran OIKN dan institusi mitra yang dibangun ulang, dengan kuis bersegmen dan sertifikat terverifikasi QR",
     "glance": {

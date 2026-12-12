@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "quranlytics",
   "title": "Quranlytics",
+  "track": "lab",
+  "problemShape": "data",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A Quran reader where anyone can check word counts and numerical claims across all 6,236 verses",
   "glance": {
     "for": "Quran readers, students and da'wah writers who want to check claims",
@@ -17,7 +23,6 @@
     "Web App",
     "ML / AI"
   ],
-  "problemShape": "data",
   "techStack": [
     "Django",
     "Next.js",
@@ -28,14 +33,26 @@
     "Celery",
     "PyTorch"
   ],
-  "status": "active",
   "role": "Fullstack Developer",
-  "timeframe": "Jun – Jul 2026",
+  "dates": {
+    "start": "2026-06",
+    "end": "2026-07",
+    "launched": null
+  },
+  "release": "unreleased",
+  "statusNote": {
+    "en": "Not online yet, source open",
+    "id": "Belum online, kode terbuka"
+  },
+  "access": "public",
   "liveUrl": null,
-  "githubUrl": "https://github.com/andifathulms/quranlytics",
-  "heroImage": "/images/projects/quranlytics/hero.webp",
-  "order": 16,
-  "featured": true,
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/quranlytics",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "6,236",
@@ -54,6 +71,174 @@
       "label": "claim statuses: verified, disputed, refuted"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "quran-read-mode.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 1000,
+        "caption": {
+          "en": "Quran Read Mode",
+          "id": "Quran Read Mode"
+        }
+      },
+      {
+        "file": "quran-tafseer.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Quran Tafseer",
+          "id": "Quran Tafseer"
+        }
+      },
+      {
+        "file": "analysis-word-frequency.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Analysis Word Frequency",
+          "id": "Analysis Word Frequency"
+        }
+      },
+      {
+        "file": "analysis-root-explorer.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Analysis Root Explorer",
+          "id": "Analysis Root Explorer"
+        }
+      },
+      {
+        "file": "analysis-word-co-occurence.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Analysis Word Co-occurence",
+          "id": "Analysis Word Co-occurence"
+        }
+      },
+      {
+        "file": "analysis-rare-word-finder.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Analysis Rare Word Finder",
+          "id": "Analysis Rare Word Finder"
+        }
+      },
+      {
+        "file": "analysis-refrains-and-repeated-verse.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Analysis Refrains and Repeated Verse",
+          "id": "Analysis Refrains and Repeated Verse"
+        }
+      },
+      {
+        "file": "analysis-structural-patterns.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Analysis Structural Patterns",
+          "id": "Analysis Structural Patterns"
+        }
+      },
+      {
+        "file": "analysis-paired-surahs.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Analysis Paired Surahs",
+          "id": "Analysis Paired Surahs"
+        }
+      },
+      {
+        "file": "analysis-morphology.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Analysis Morphology",
+          "id": "Analysis Morphology"
+        }
+      },
+      {
+        "file": "analysis-surah-statistics.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Analysis Surah Statistics",
+          "id": "Analysis Surah Statistics"
+        }
+      },
+      {
+        "file": "explore-prophet-of-the-quran.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Explore Prophet of the Quran",
+          "id": "Explore Prophet of the Quran"
+        }
+      },
+      {
+        "file": "explore-asma-al-husna.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 902,
+        "caption": {
+          "en": "Explore Asma al-Husna",
+          "id": "Explore Asma al-Husna"
+        }
+      },
+      {
+        "file": "explore-semantic-search.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Explore Semantic Search",
+          "id": "Explore Semantic Search"
+        }
+      },
+      {
+        "file": "explore-theme-clusters.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Explore Theme Clusters",
+          "id": "Explore Theme Clusters"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Pembaca Al-Qur'an tempat siapa pun bisa mengecek jumlah kata dan klaim angka di 6.236 ayat",
     "glance": {

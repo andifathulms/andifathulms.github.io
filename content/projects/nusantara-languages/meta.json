@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "nusantara-languages",
   "title": "Nusantara Languages",
+  "track": "lab",
+  "problemShape": "data",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "A map of Indonesia's 726 languages, linked to their family tree so each branch lights up its territory",
   "glance": {
     "for": "Students, linguists and anyone curious about Indonesia's languages",
@@ -17,7 +23,6 @@
     "Data Platform",
     "Web App"
   ],
-  "problemShape": "data",
   "techStack": [
     "Next.js",
     "React",
@@ -28,15 +33,23 @@
     "SVG",
     "pnpm"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/nusantara-languages/",
+  "team": 1,
+  "dates": {
+    "start": "2026-08-12",
+    "end": "2026-09-27",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/nusantara-languages",
-  "heroImage": "/images/projects/nusantara-languages/hero.webp",
-  "order": 33,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/nusantara-languages/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/nusantara-languages",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "726",
@@ -55,6 +68,74 @@
       "label": "confusable colour pairs fixed for colour-blind readers"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "maps.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Maps",
+          "id": "Maps"
+        }
+      },
+      {
+        "file": "fullscreen-maps.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 1002,
+        "caption": {
+          "en": "Fullscreen Maps",
+          "id": "Fullscreen Maps"
+        }
+      },
+      {
+        "file": "language-page.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Language Page",
+          "id": "Language Page"
+        }
+      },
+      {
+        "file": "guided-views.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Guided Views",
+          "id": "Guided Views"
+        }
+      },
+      {
+        "file": "method.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Method",
+          "id": "Method"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Peta 726 bahasa di Indonesia, terhubung ke pohon silsilahnya sehingga setiap cabang menyalakan wilayahnya",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "periodic-lens",
   "title": "Periodic Lens",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A periodic table that builds its own shape on screen and maps Indonesia's share of world mineral production",
   "glance": {
     "for": "Students and readers curious about chemistry",
@@ -17,7 +23,6 @@
     "Education",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -28,15 +33,23 @@
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/periodic-lens/",
+  "team": 1,
+  "dates": {
+    "start": "2026-08-20",
+    "end": "2026-09-29",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/periodic-lens",
-  "heroImage": "/images/projects/periodic-lens/hero.webp",
-  "order": 39,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/periodic-lens/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/periodic-lens",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "118",
@@ -51,6 +64,84 @@
       "label": "commodities checked to tell zero from unknown"
     }
   ],
+  "media": {
+    "hero": "explore-category.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "explore-category.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Explore - Category",
+          "id": "Explore - Category"
+        }
+      },
+      {
+        "file": "explore-origin.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Explore - Origin",
+          "id": "Explore - Origin"
+        }
+      },
+      {
+        "file": "explore-melting.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Explore - Melting",
+          "id": "Explore - Melting"
+        }
+      },
+      {
+        "file": "shape-of-the-table.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Shape of the Table",
+          "id": "Shape of the Table"
+        }
+      },
+      {
+        "file": "indonesian-production.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Indonesian Production",
+          "id": "Indonesian Production"
+        }
+      },
+      {
+        "file": "other-layout.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Other Layout",
+          "id": "Other Layout"
+        }
+      },
+      {
+        "file": "sources.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Sources",
+          "id": "Sources"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Tabel periodik interaktif yang menyusun bentuknya sendiri di layar dan memetakan porsi Indonesia di produksi mineral dunia",
     "glance": {

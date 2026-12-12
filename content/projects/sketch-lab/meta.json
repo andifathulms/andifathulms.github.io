@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "sketch-lab",
   "title": "Sketch Lab",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "An interactive lab for four probabilistic data structures, with the exact answer running alongside to expose every error",
   "glance": {
     "for": "Backend engineers sizing or evaluating approximate data structures",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Web Workers",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/sketch-lab/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/sketch-lab",
-  "heroImage": "/images/projects/sketch-lab/hero.webp",
-  "order": 28,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/sketch-lab/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/sketch-lab",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "4",
@@ -49,6 +61,84 @@
       "label": "runtime dependencies, no sketch libraries"
     }
   ],
+  "media": {
+    "hero": "hyperloglog.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "landing-page.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Landing Page",
+          "id": "Landing Page"
+        }
+      },
+      {
+        "file": "bloom-filter.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Bloom Filter",
+          "id": "Bloom Filter"
+        }
+      },
+      {
+        "file": "count-min-sketch.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Count-Min Sketch",
+          "id": "Count-Min Sketch"
+        }
+      },
+      {
+        "file": "hyperloglog.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "HyperLogLog",
+          "id": "HyperLogLog"
+        }
+      },
+      {
+        "file": "cuckoo-filter.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Cuckoo Filter",
+          "id": "Cuckoo Filter"
+        }
+      },
+      {
+        "file": "compare-and-merge.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Compare and Merge",
+          "id": "Compare and Merge"
+        }
+      },
+      {
+        "file": "calculator.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Calculator",
+          "id": "Calculator"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Lab interaktif untuk empat struktur data probabilistik, dengan jawaban pasti berjalan di sampingnya untuk menunjukkan setiap galat",
     "glance": {

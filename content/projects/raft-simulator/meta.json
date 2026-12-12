@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "raft-simulator",
   "title": "Raft Simulator",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "A Raft simulator that lets you switch off each safety rule and watch the guarantee it protects break",
   "glance": {
     "for": "Engineers and students learning distributed systems",
@@ -17,7 +23,6 @@
     "Developer Tool",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Web Workers",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/raft-simulator/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/raft-simulator",
-  "heroImage": "/images/projects/raft-simulator/hero.webp",
-  "order": 22,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/raft-simulator/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/raft-simulator",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "10,000",
@@ -53,6 +65,54 @@
       "label": "hand-built teaching scenarios"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "simulation.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Simulation",
+          "id": "Simulation"
+        }
+      },
+      {
+        "file": "scenarios.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Scenarios",
+          "id": "Scenarios"
+        }
+      },
+      {
+        "file": "ablation.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Ablation",
+          "id": "Ablation"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Simulator konsensus Raft yang membiarkan Anda mematikan tiap aturan keamanan dan melihat jaminannya rusak",
     "glance": {

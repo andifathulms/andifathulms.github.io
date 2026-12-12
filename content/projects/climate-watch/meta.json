@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "climate-watch",
   "title": "ClimateWatch",
+  "track": "lab",
+  "problemShape": "data",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "A climate history site for 94 Indonesian cities, with daily temperature and rainfall back to 1950",
   "glance": {
     "for": "Curious readers, students, journalists and farmers in Indonesia",
@@ -17,12 +23,11 @@
     "Data Platform",
     "Web App"
   ],
-  "problemShape": "data",
   "techStack": [
     "Next.js",
     "Django",
     "TypeScript",
-    "D3.js",
+    "D3",
     "PostgreSQL",
     "TimescaleDB",
     "Celery",
@@ -30,15 +35,23 @@
     "Recharts",
     "Docker"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jul – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/climatewatch/",
+  "team": 1,
+  "dates": {
+    "start": "2026-07-03",
+    "end": "2026-09-28",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/climatewatch",
-  "heroImage": "/images/projects/climate-watch/hero.webp",
-  "order": 14,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/climatewatch/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/climatewatch",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "94",
@@ -53,6 +66,134 @@
       "label": "El Niño and La Niña episodes tracked"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda (2)",
+          "id": "Beranda (2)"
+        }
+      },
+      {
+        "file": "beranda-3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Beranda (3)",
+          "id": "Beranda (3)"
+        }
+      },
+      {
+        "file": "city-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "City Detail",
+          "id": "City Detail"
+        }
+      },
+      {
+        "file": "city-detail-sidik-iklim.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "City Detail (Sidik Iklim)",
+          "id": "City Detail (Sidik Iklim)"
+        }
+      },
+      {
+        "file": "city-detail-forecast.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "City Detail (Forecast)",
+          "id": "City Detail (Forecast)"
+        }
+      },
+      {
+        "file": "compare-cities.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Compare Cities",
+          "id": "Compare Cities"
+        }
+      },
+      {
+        "file": "compare-cities-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Compare Cities (2)",
+          "id": "Compare Cities (2)"
+        }
+      },
+      {
+        "file": "rank-cities.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Rank Cities",
+          "id": "Rank Cities"
+        }
+      },
+      {
+        "file": "rank-cities-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Rank Cities (2)",
+          "id": "Rank Cities (2)"
+        }
+      },
+      {
+        "file": "stories.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Stories",
+          "id": "Stories"
+        }
+      },
+      {
+        "file": "indonesia-dalam-garis.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Indonesia Dalam Garis",
+          "id": "Indonesia Dalam Garis"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Situs riwayat iklim untuk 94 kota di Indonesia, dengan suhu dan curah hujan harian sejak 1950",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "faraid-visualizer",
   "title": "Faraid Visualizer",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "An Islamic inheritance calculator that traces every share to a cited source, comparing KHI and classical Syafi'i",
   "glance": {
     "for": "Indonesian families, ustadz, notaries and religious court staff",
@@ -17,7 +23,6 @@
     "Web App",
     "Islamic Law"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Python",
     "Next.js",
@@ -29,15 +34,23 @@
     "PostgreSQL",
     "GitHub Actions"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jul – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/faraid-visualizer/",
+  "team": 1,
+  "dates": {
+    "start": "2026-07-04",
+    "end": "2026-09-28",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/faraid-visualizer",
-  "heroImage": "/images/projects/faraid-visualizer/hero.webp",
-  "order": 15.5,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/faraid-visualizer/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/faraid-visualizer",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "35",
@@ -56,6 +69,74 @@
       "label": "inheritance data sent off the device"
     }
   ],
+  "media": {
+    "hero": "isi-data-harta.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "isi-data-keluarga.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Isi Data Keluarga",
+          "id": "Isi Data Keluarga"
+        }
+      },
+      {
+        "file": "isi-data-harta.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Isi Data Harta",
+          "id": "Isi Data Harta"
+        }
+      },
+      {
+        "file": "result.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Result",
+          "id": "Result"
+        }
+      },
+      {
+        "file": "pelajari.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Pelajari",
+          "id": "Pelajari"
+        }
+      },
+      {
+        "file": "rujukan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Rujukan",
+          "id": "Rujukan"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Kalkulator waris Islam yang menelusuri setiap bagian ke sumber rujukannya, membandingkan KHI dan Syafi'i klasik",
     "glance": {

@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "linkage",
   "title": "Linkage",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "how-software-works"
+  ],
   "tagline": "An interactive lab that re-identifies people in synthetic data, showing that removing names doesn't make a dataset anonymous",
   "glance": {
     "for": "Data stewards, open-data teams and privacy policy people",
@@ -17,7 +23,6 @@
     "Data Privacy",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -26,15 +31,22 @@
     "Canvas",
     "SVG"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/linkage/?seed=20260101&size=5000&provinsiCount=8&meanAge=38&ageSpread=16&correlation=0.35&targetK=5&epsilon=1&rollCoverage=0.7&rollError=0.1&releaseFraction=0.05&sensitiveSkew=0.5&v=0%2C0%2C0%2C0&v2=1%2C0%2C0%2C0",
+  "dates": {
+    "start": "2026-09",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/linkage",
-  "heroImage": "/images/projects/linkage/hero.webp",
-  "order": 46,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/linkage/?seed=20260101&size=5000&provinsiCount=8&meanAge=38&ageSpread=16&correlation=0.35&targetK=5&epsilon=1&rollCoverage=0.7&rollError=0.1&releaseFraction=0.05&sensitiveSkew=0.5&v=0%2C0%2C0%2C0&v2=1%2C0%2C0%2C0",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/linkage",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "6",
@@ -53,6 +65,44 @@
       "label": "ways to load a real dataset"
     }
   ],
+  "media": {
+    "hero": "linkage.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "linkage.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 919,
+        "caption": {
+          "en": "Linkage",
+          "id": "Linkage"
+        }
+      },
+      {
+        "file": "k-anonymity.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 920,
+        "caption": {
+          "en": "K-Anonymity",
+          "id": "K-Anonymity"
+        }
+      },
+      {
+        "file": "class-inspector.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 919,
+        "caption": {
+          "en": "Class Inspector",
+          "id": "Class Inspector"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Laboratorium interaktif yang mengenali ulang orang di data sintetis, bukti bahwa menghapus nama tidak membuat data anonim",
     "glance": {

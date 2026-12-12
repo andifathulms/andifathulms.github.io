@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "history-explorer",
   "title": "History Explorer",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "culture-faith-language"
+  ],
   "tagline": "A reference site ranking 419 historical states, where every figure cites a named source or shows a gap",
   "glance": {
     "for": "The author himself, and anyone comparing historical states",
@@ -17,7 +23,6 @@
     "Knowledge Platform",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "TypeScript",
@@ -28,21 +33,129 @@
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026 – present",
-  "liveUrl": "https://andifathulms.github.io/history-explorer/",
+  "team": 1,
+  "dates": {
+    "start": "2026-09-03",
+    "end": "ongoing",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/history-explorer",
-  "heroImage": "/images/projects/history-explorer/hero.webp",
-  "order": 49,
-  "featured": false,
-  "metrics": [
-    { "value": "419", "label": "historical states described and ranked" },
-    { "value": "678", "label": "historical sources cataloged and cited" },
-    { "value": "3,176", "label": "chapters published, each citing its source" },
-    { "value": "431", "label": "succession links traced between states" }
+  "liveUrl": "https://andifathulms.github.io/history-explorer/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/history-explorer",
+      "public": true
+    }
   ],
+  "metrics": [
+    {
+      "value": "419",
+      "label": "historical states described and ranked"
+    },
+    {
+      "value": "678",
+      "label": "historical sources cataloged and cited"
+    },
+    {
+      "value": "3,176",
+      "label": "chapters published, each citing its source"
+    },
+    {
+      "value": "431",
+      "label": "succession links traced between states"
+    }
+  ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda (2)",
+          "id": "Beranda (2)"
+        }
+      },
+      {
+        "file": "polities.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Polities",
+          "id": "Polities"
+        }
+      },
+      {
+        "file": "polities-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Polities (2)",
+          "id": "Polities (2)"
+        }
+      },
+      {
+        "file": "polities-3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 909,
+        "caption": {
+          "en": "Polities (3)",
+          "id": "Polities (3)"
+        }
+      },
+      {
+        "file": "polity-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 907,
+        "caption": {
+          "en": "Polity Detail",
+          "id": "Polity Detail"
+        }
+      },
+      {
+        "file": "polity-detail-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 908,
+        "caption": {
+          "en": "Polity Detail (2)",
+          "id": "Polity Detail (2)"
+        }
+      },
+      {
+        "file": "continuity.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Continuity",
+          "id": "Continuity"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Situs referensi yang meranking 419 kerajaan dan negara bersejarah, setiap angka mengutip sumber bernama atau menampilkan celah",
     "glance": {
@@ -56,10 +169,22 @@
       "Arsitektur situs statis"
     ],
     "metrics": [
-      { "value": "419", "label": "negara bersejarah dideskripsikan dan diranking" },
-      { "value": "678", "label": "sumber sejarah dikatalogkan dan dikutip" },
-      { "value": "3.176", "label": "bab diterbitkan, masing-masing mengutip sumbernya" },
-      { "value": "431", "label": "tautan suksesi dilacak antar negara" }
+      {
+        "value": "419",
+        "label": "negara bersejarah dideskripsikan dan diranking"
+      },
+      {
+        "value": "678",
+        "label": "sumber sejarah dikatalogkan dan dikutip"
+      },
+      {
+        "value": "3.176",
+        "label": "bab diterbitkan, masing-masing mengutip sumbernya"
+      },
+      {
+        "value": "431",
+        "label": "tautan suksesi dilacak antar negara"
+      }
     ]
   },
   "source": {

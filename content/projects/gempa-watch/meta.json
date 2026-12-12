@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "gempa-watch",
   "title": "GempaWatch",
+  "track": "lab",
+  "problemShape": "data",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "An earthquake risk site that tells anyone in Indonesia how active their area is, from 70,271 recorded quakes",
   "glance": {
     "for": "Indonesian residents, journalists and students checking local earthquake risk",
@@ -17,7 +23,6 @@
     "Data Platform",
     "Web App"
   ],
-  "problemShape": "data",
   "techStack": [
     "Django",
     "PostGIS",
@@ -29,15 +34,23 @@
     "Recharts",
     "Docker"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jul – Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/gempawatch/",
+  "team": 1,
+  "dates": {
+    "start": "2026-07-01",
+    "end": "2026-09-27",
+    "launched": "2026-08-04"
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/gempawatch",
-  "heroImage": "/images/projects/gempa-watch/hero.webp",
-  "order": 16,
-  "featured": true,
+  "liveUrl": "https://andifathulms.github.io/gempawatch/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/gempawatch",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "70,271",
@@ -56,6 +69,114 @@
       "label": "curated historical disasters, Aceh 2004 to Cianjur 2022"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "beranda-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda (2)",
+          "id": "Beranda (2)"
+        }
+      },
+      {
+        "file": "wilayah.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Wilayah",
+          "id": "Wilayah"
+        }
+      },
+      {
+        "file": "peta.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Peta",
+          "id": "Peta"
+        }
+      },
+      {
+        "file": "wilayah-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Wilayah Detail",
+          "id": "Wilayah Detail"
+        }
+      },
+      {
+        "file": "wilayah-detail-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Wilayah Detail (2)",
+          "id": "Wilayah Detail (2)"
+        }
+      },
+      {
+        "file": "wilayah-detail-3.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 922,
+        "caption": {
+          "en": "Wilayah Detail (3)",
+          "id": "Wilayah Detail (3)"
+        }
+      },
+      {
+        "file": "sejarah.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 920,
+        "caption": {
+          "en": "Sejarah",
+          "id": "Sejarah"
+        }
+      },
+      {
+        "file": "sejarah-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Sejarah (2)",
+          "id": "Sejarah (2)"
+        }
+      },
+      {
+        "file": "metodologi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Metodologi",
+          "id": "Metodologi"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Situs risiko gempa yang menunjukkan seberapa aktif daerah Anda, dari 70.271 gempa yang tercatat",
     "glance": {

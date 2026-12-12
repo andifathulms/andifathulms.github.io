@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "seat-allocation",
   "title": "Suara ke Kursi",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "indonesia-in-data"
+  ],
   "tagline": "An interactive model of Indonesia's 580-seat parliament where you change the 2024 election rules and watch seats move",
   "glance": {
     "for": "Journalists, students and staff following Indonesia's election law debate",
@@ -17,7 +23,6 @@
     "Civic Tech",
     "Data Visualization"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "React",
     "TypeScript",
@@ -26,15 +31,22 @@
     "Vitest",
     "SVG"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/seat-allocation/",
+  "dates": {
+    "start": "2026-09",
+    "end": "2026-09",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/seat-allocation",
-  "heroImage": "/images/projects/seat-allocation/hero.webp",
-  "order": 44,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/seat-allocation/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/seat-allocation",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "17,304,303",
@@ -53,6 +65,94 @@
       "label": "accessibility violations at three screen widths"
     }
   ],
+  "media": {
+    "hero": "ruang-sidang.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "ruang-sidang.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Ruang Sidang",
+          "id": "Ruang Sidang"
+        }
+      },
+      {
+        "file": "angka-ringkas.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Angka Ringkas",
+          "id": "Angka Ringkas"
+        }
+      },
+      {
+        "file": "ambang-batas.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Ambang Batas",
+          "id": "Ambang Batas"
+        }
+      },
+      {
+        "file": "aturan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Aturan",
+          "id": "Aturan"
+        }
+      },
+      {
+        "file": "suara-sah-nasional.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Suara Sah Nasional",
+          "id": "Suara Sah Nasional"
+        }
+      },
+      {
+        "file": "dapil.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Dapil",
+          "id": "Dapil"
+        }
+      },
+      {
+        "file": "pembagian-kursi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Pembagian Kursi",
+          "id": "Pembagian Kursi"
+        }
+      },
+      {
+        "file": "pangsa-suara.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Pangsa Suara",
+          "id": "Pangsa Suara"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Model interaktif DPR 580 kursi tempat Anda mengubah aturan Pemilu 2024 dan melihat kursi berpindah",
     "glance": {

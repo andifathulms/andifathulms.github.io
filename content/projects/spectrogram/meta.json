@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "spectrogram",
   "title": "Spectrogram",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A live spectrogram that draws the pitches in your voice, using a transform I wrote and proved correct",
   "glance": {
     "for": "Learners curious about sound, and reviewers checking numerical code",
@@ -17,7 +23,6 @@
     "Audio & DSP",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
@@ -27,15 +32,22 @@
     "Canvas",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/spectrogram/en/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/spectrogram",
-  "heroImage": "/images/projects/spectrogram/hero.webp",
-  "order": 25,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/spectrogram/en/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/spectrogram",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "0",
@@ -54,6 +66,54 @@
       "label": "audio samples generated in code"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "see-sound.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "See Sound",
+          "id": "See Sound"
+        }
+      },
+      {
+        "file": "build-a-sound.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Build a Sound",
+          "id": "Build a Sound"
+        }
+      },
+      {
+        "file": "check-the-maths.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 910,
+        "caption": {
+          "en": "Check the Maths",
+          "id": "Check the Maths"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Spektrogram langsung yang menggambar nada dalam suara Anda, memakai transformasi yang saya tulis dan buktikan sendiri",
     "glance": {

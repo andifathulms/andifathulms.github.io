@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "field-atlas",
   "title": "Field Atlas",
+  "track": "lab",
+  "problemShape": "explainer",
+  "topics": [
+    "science-and-play"
+  ],
   "tagline": "A map of how math, physics and biology branched into their fields, every turning point sourced",
   "glance": {
     "for": "Curious non-specialists who want a field's origin story",
@@ -17,34 +23,141 @@
     "Knowledge Platform",
     "Web App"
   ],
-  "problemShape": "explainer",
   "techStack": [
     "Next.js",
     "React",
     "TypeScript",
     "Tailwind CSS",
-    "D3 (d3-shape)",
+    "D3",
     "KaTeX",
     "react-markdown",
     "gray-matter",
     "GitHub Actions",
     "GitHub Pages"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Sep 2026",
-  "liveUrl": "https://andifathulms.github.io/field-atlas/",
+  "team": 1,
+  "dates": {
+    "start": "2026-09-23",
+    "end": "2026-09-27",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/field-atlas",
-  "heroImage": "/images/projects/field-atlas/hero.webp",
-  "order": 51,
-  "featured": false,
-  "metrics": [
-    { "value": "104", "label": "fields documented across math, physics and biology" },
-    { "value": "604", "label": "turning points, each with a cited source" },
-    { "value": "121", "label": "open problems tracked across all fields" },
-    { "value": "805", "label": "historical figures indexed by field" }
+  "liveUrl": "https://andifathulms.github.io/field-atlas/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/field-atlas",
+      "public": true
+    }
   ],
+  "metrics": [
+    {
+      "value": "104",
+      "label": "fields documented across math, physics and biology"
+    },
+    {
+      "value": "604",
+      "label": "turning points, each with a cited source"
+    },
+    {
+      "value": "121",
+      "label": "open problems tracked across all fields"
+    },
+    {
+      "value": "805",
+      "label": "historical figures indexed by field"
+    }
+  ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "field-atlas.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Field Atlas",
+          "id": "Field Atlas"
+        }
+      },
+      {
+        "file": "the-domains.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "The Domains",
+          "id": "The Domains"
+        }
+      },
+      {
+        "file": "domain-tree.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Domain Tree",
+          "id": "Domain Tree"
+        }
+      },
+      {
+        "file": "thread-details.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Thread Details",
+          "id": "Thread Details"
+        }
+      },
+      {
+        "file": "thread-details-2.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Thread Details (2)",
+          "id": "Thread Details (2)"
+        }
+      },
+      {
+        "file": "crossing.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Crossing",
+          "id": "Crossing"
+        }
+      },
+      {
+        "file": "people.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "People",
+          "id": "People"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Peta bagaimana matematika, fisika, dan biologi bercabang menjadi bidangnya masing-masing, tiap titik balik bersumber",
     "glance": {
@@ -58,10 +171,22 @@
       "Arsitektur situs statis"
     ],
     "metrics": [
-      { "value": "104", "label": "bidang ilmu didokumentasikan di matematika, fisika, dan biologi" },
-      { "value": "604", "label": "titik balik, masing-masing dengan sumber terkutip" },
-      { "value": "121", "label": "masalah terbuka dilacak di semua bidang" },
-      { "value": "805", "label": "tokoh sejarah terindeks per bidang" }
+      {
+        "value": "104",
+        "label": "bidang ilmu didokumentasikan di matematika, fisika, dan biologi"
+      },
+      {
+        "value": "604",
+        "label": "titik balik, masing-masing dengan sumber terkutip"
+      },
+      {
+        "value": "121",
+        "label": "masalah terbuka dilacak di semua bidang"
+      },
+      {
+        "value": "805",
+        "label": "tokoh sejarah terindeks per bidang"
+      }
     ]
   },
   "source": {

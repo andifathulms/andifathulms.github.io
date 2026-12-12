@@ -1,6 +1,12 @@
 {
+  "manifest": 2,
   "slug": "gizi-masakan",
   "title": "Gizi Masakan",
+  "track": "lab",
+  "problemShape": "tool",
+  "topics": [
+    "money-work-daily-life"
+  ],
   "tagline": "Nutrition facts for 40 Indonesian dishes, with the recipe behind every number shown so you can correct it",
   "glance": {
     "for": "Indonesian home cooks, students and public-health workers",
@@ -17,7 +23,6 @@
     "Nutrition Tool",
     "Web App"
   ],
-  "problemShape": "tool",
   "techStack": [
     "Next.js",
     "React",
@@ -26,15 +31,22 @@
     "Tailwind CSS",
     "Vitest"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Aug 2026",
-  "liveUrl": "https://andifathulms.github.io/gizi-masakan/id/masakan/",
+  "dates": {
+    "start": "2026-08",
+    "end": "2026-08",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": "https://github.com/andifathulms/gizi-masakan",
-  "heroImage": "/images/projects/gizi-masakan/hero.webp",
-  "order": 26,
-  "featured": false,
+  "liveUrl": "https://andifathulms.github.io/gizi-masakan/id/masakan/",
+  "stagingUrl": null,
+  "repos": [
+    {
+      "url": "https://github.com/andifathulms/gizi-masakan",
+      "public": true
+    }
+  ],
   "metrics": [
     {
       "value": "40",
@@ -53,6 +65,64 @@
       "label": "network requests after the page loads"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "masakan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Masakan",
+          "id": "Masakan"
+        }
+      },
+      {
+        "file": "detail-masakan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Detail Masakan",
+          "id": "Detail Masakan"
+        }
+      },
+      {
+        "file": "bahan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Bahan",
+          "id": "Bahan"
+        }
+      },
+      {
+        "file": "metode.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 911,
+        "caption": {
+          "en": "Metode",
+          "id": "Metode"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Kandungan gizi 40 masakan Indonesia, dengan resep di balik setiap angka yang bisa Anda koreksi",
     "glance": {

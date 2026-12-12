@@ -1,6 +1,10 @@
 {
+  "manifest": 2,
   "slug": "aksara",
   "title": "Aksara",
+  "track": "government",
+  "problemShape": "workflow",
+  "topics": [],
   "tagline": "A searchable library for Otorita IKN's knowledge, where the server checks every reader's access across three levels",
   "glance": {
     "for": "The public, OIKN staff, and the people who review knowledge",
@@ -17,7 +21,6 @@
     "Knowledge Platform",
     "Web App"
   ],
-  "problemShape": "workflow",
   "techStack": [
     "Django",
     "Django REST Framework",
@@ -30,15 +33,28 @@
     "Tailwind CSS",
     "Docker"
   ],
-  "status": "active",
   "role": "Solo Developer",
-  "timeframe": "Jul 2026 – present",
-  "liveUrl": "https://aksara.ikn.go.id",
+  "team": 1,
+  "dates": {
+    "start": "2026-07-06",
+    "end": "ongoing",
+    "launched": null
+  },
+  "release": "live",
   "access": "public",
-  "githubUrl": null,
-  "heroImage": "/images/projects/aksara/hero.webp",
-  "order": 1,
-  "featured": true,
+  "liveUrl": "https://aksara.ikn.go.id",
+  "stagingUrl": null,
+  "repos": [],
+  "domain": {
+    "en": "Knowledge library",
+    "id": "Perpustakaan pengetahuan"
+  },
+  "problem": {
+    "en": "Knowledge from ten Eselon-1 units sat in a system with no search, so staff asked colleagues for files over chat.",
+    "id": "Pengetahuan dari sepuluh unit Eselon-1 tersimpan di sistem tanpa pencarian, jadi staf meminta file ke rekan lewat chat."
+  },
+  "headline": "result",
+  "outcome": "result",
   "metrics": [
     {
       "value": "43",
@@ -57,6 +73,114 @@
       "label": "access levels checked on the server"
     }
   ],
+  "media": {
+    "hero": "beranda.webp",
+    "focus": "50% 0%",
+    "screens": [
+      {
+        "file": "beranda.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Beranda",
+          "id": "Beranda"
+        }
+      },
+      {
+        "file": "sorotan-pengetahuan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Sorotan Pengetahuan",
+          "id": "Sorotan Pengetahuan"
+        }
+      },
+      {
+        "file": "jelajahi-pengetahuan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Jelajahi Pengetahuan",
+          "id": "Jelajahi Pengetahuan"
+        }
+      },
+      {
+        "file": "jelajahi-pengetahuan-by-unit.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Jelajahi Pengetahuan by Unit",
+          "id": "Jelajahi Pengetahuan by Unit"
+        }
+      },
+      {
+        "file": "detail-pengetahuan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Detail Pengetahuan",
+          "id": "Detail Pengetahuan"
+        }
+      },
+      {
+        "file": "koleksi.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Koleksi",
+          "id": "Koleksi"
+        }
+      },
+      {
+        "file": "koleksi-detail.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Koleksi Detail",
+          "id": "Koleksi Detail"
+        }
+      },
+      {
+        "file": "pusat-bantuan.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 914,
+        "caption": {
+          "en": "Pusat Bantuan",
+          "id": "Pusat Bantuan"
+        }
+      },
+      {
+        "file": "portal-admin.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 913,
+        "caption": {
+          "en": "Portal Admin",
+          "id": "Portal Admin"
+        }
+      },
+      {
+        "file": "portal-kontributor.webp",
+        "device": "desktop",
+        "W": 1600,
+        "H": 912,
+        "caption": {
+          "en": "Portal Kontributor",
+          "id": "Portal Kontributor"
+        }
+      }
+    ],
+    "preview": null,
+    "privacyReviewed": null
+  },
   "id": {
     "tagline": "Perpustakaan pengetahuan Otorita IKN yang bisa dicari, dengan server memeriksa akses setiap pembaca di tiga tingkat",
     "glance": {
