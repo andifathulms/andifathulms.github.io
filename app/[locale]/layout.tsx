@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { mono, sans, serif, serifFallback } from '../fonts';
+import { preload } from 'react-dom';
+import '../fonts.css';
 import IntroGate from '@/components/IntroGate';
 import { INTRO_SCRIPT } from '@/lib/intro';
 import { NextIntlClientProvider } from 'next-intl';
@@ -60,6 +61,9 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
+  // Preload only the two Latin files the first screen paints with (app/fonts.css).
+  preload('/fonts/newsreader-normal-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
+  preload('/fonts/hanken-grotesk-normal-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
@@ -110,7 +114,6 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${serif.variable} ${sans.variable} ${mono.variable} ${serifFallback.variable}`}
       // The intro script below sets data-intro before hydration.
       suppressHydrationWarning
     >

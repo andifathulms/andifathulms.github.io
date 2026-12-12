@@ -64,7 +64,7 @@ These apply to every phase, whatever the phase file says.
 - Client files (`'use client'`) import only types from `lib/content.ts` (it imports `fs`). Never import `simple-icons`, `StackIcon` or `SocialLinks` into a client file.
 - `next/image` has no `srcset` under `images.unoptimized`: the file a component names is the file that ships.
 - `next/og`: PNG output only; image inputs PNG or JPEG only (never WebP).
-- `next/font`: only weights that `font-data.json` lists for the family.
+- Fonts are self-hosted in `public/fonts/` and declared in `app/fonts.css` (not `next/font/google`, whose Turbopack loader broke the deploy build). Add only weights the family ships.
 - No `sharp` in `prebuild` or CI. Thumbnails are generated locally (`npm run media -- <slug>`) and committed; `scripts/check-assets.mjs` enforces their budgets.
 - Validate with a real `npm run build`, never with `next dev` alone. Serve with `python3 -m http.server 4173 -d out`.
 

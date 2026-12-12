@@ -66,12 +66,14 @@ Also: `band-raised`, `line-strong`, `line-band`, `control-band`, `ink-hover`,
 ## Typography
 
 ```ts
-// app/fonts.ts (next/font/google); variables set on <html> in app/[locale]/layout.tsx
-serif         Newsreader 300 + 400 (static), roman     --nf-serif          → font-heading  preloaded
+// app/fonts.css: self-hosted woff2 in public/fonts/, @font-face + --nf-* on :root.
+// Not next/font/google: Turbopack's Google loader fails builds intermittently.
+// Preloads (latin files only) are react-dom preload() calls in app/[locale]/layout.tsx.
+serif         Newsreader 300 + 400, roman              --nf-serif          → font-heading  preloaded
 sans          Hanken Grotesk, variable (400/500/600)   --nf-sans           → font-sans     preloaded
 mono          IBM Plex Mono 400                        --nf-mono           → font-mono     lazy, code only
 serifFallback Source Serif 4 400 (Greek, ḥ, ẓ)         --nf-serif-fallback   inside font-heading, lazy
-serifItalic   Newsreader italic 400 (case studies)     --nf-serif-italic   app/[locale]/work/[slug]/fonts.ts, lazy
+serifItalic   Newsreader italic 400 (case studies)     --nf-serif-italic   lazy
 ```
 
 - The name, headings, standfirsts, figures and case-study prose use

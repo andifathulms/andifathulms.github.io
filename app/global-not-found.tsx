@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { sans, serif, serifFallback } from './fonts';
+import { preload } from 'react-dom';
+import './fonts.css';
 import NotFoundContent from '@/components/NotFoundContent';
 import { getAllProjects } from '@/lib/content';
 
@@ -20,6 +21,9 @@ export const viewport: Viewport = {
 };
 
 export default function GlobalNotFound() {
+  // Preload only the two Latin files the first screen paints with (app/fonts.css).
+  preload('/fonts/newsreader-normal-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
+  preload('/fonts/hanken-grotesk-normal-latin.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   // slug → title, for "Did you mean …?" (titles are the same in both languages).
   const titles = Object.fromEntries(getAllProjects('en').map((p) => [p.slug, p.title]));
 
@@ -27,7 +31,6 @@ export default function GlobalNotFound() {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${serif.variable} ${sans.variable} ${serifFallback.variable}`}
       suppressHydrationWarning
     >
       <body>

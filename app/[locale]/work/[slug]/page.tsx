@@ -42,7 +42,6 @@ import HoodOpener from '@/components/case/HoodOpener';
 import NextCard from '@/components/case/NextCard';
 import RunningHead from '@/components/case/RunningHead';
 import Lightbox from '@/components/case/Lightbox';
-import { serifItalic } from './fonts';
 
 const HOOD_ID = 'under-the-hood';
 
@@ -201,7 +200,7 @@ export default async function CaseStudyPage({
         exit={{ 'nav-forward': 'nav-forward', 'nav-back': 'nav-back', default: 'none' }}
         default="none"
       >
-        <article className={`cs-article ${serifItalic.variable}`}>
+        <article className="cs-article">
           <Container>
             {/* A div, not <header>: the masthead is page content, not site chrome. */}
             <div data-masthead className="pt-[clamp(1rem,0.6rem+1.4vw,1.75rem)]">
