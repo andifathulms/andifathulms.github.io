@@ -1,204 +1,147 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import Image from 'next/image';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import LocaleSwitcher from './LocaleSwitcher';
+import { cx } from '@/lib/cx';
+import BrandMark from './BrandMark';
 import CommandPalette from './CommandPalette';
-import { useEffect, useRef, useState } from 'react';
+import LocaleSwitcher from './LocaleSwitcher';
+import MobileMenu from './MobileMenu';
+import { buttonClasses } from './ui/Button';
+import { CloseIcon, MenuIcon } from './ui/icons';
 
-export default function Header({ projectCount, govSlugs }: { projectCount: number; govSlugs: string[] }) {
+/** mailto: and wa.me links with the prefilled subject/message (built in the layout). */
+export interface ContactLinks {
+  mailto: string;
+  whatsapp: string;
+}
+
+export type CurrentFor = (href: string) => 'page' | 'true' | undefined;
+
+export default function Header({
+  projectCount,
+  govSlugs,
+  links,
+  availability,
+}: {
+  projectCount: number;
+  govSlugs: string[];
+  links: ContactLinks;
+  availability: string;
+}) {
   const t = useTranslations('nav');
   const ta = useTranslations('a11y');
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const locale = useLocale();
 
-  const navLinks = [
-    { href: '/work', label: t('work') },
-    { href: '/lab', label: t('lab') },
-    { href: '/about', label: t('about') },
-    { href: '/cv', label: t('cv') },
-  ];
+  // The menu is open "at" one page. Navigating (or switching language)
+  // changes `here`, which closes it without an effect.
+  const here = `${locale}:${pathname}`;
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const menuOpen = openAt === here;
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setOpenAt(null), []);
+
+  // Close the sheet if the viewport grows past the nav breakpoint.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const mq = window.matchMedia('(min-width: 56.25rem)');
+    const onChange = () => {
+      if (mq.matches) setOpenAt(null);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [menuOpen]);
+
   // trailingSlash: true makes usePathname() return '/about/'. Compare without
-  // the slash, or nothing ever matches.
+  // the slash. Case studies of both tracks live at /work/<slug>: mark the
+  // index of the project's own track.
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  // Case studies of both tracks live at /work/<slug>. Mark the index of the
-  // project's own track: Work for government systems, Lab for the rest.
   const caseSlug = path.startsWith('/work/') ? path.slice('/work/'.length) : null;
   const caseTrack = caseSlug ? (govSlugs.includes(caseSlug) ? 'government' : 'lab') : undefined;
-  const currentFor = (href: string): 'page' | 'true' | undefined => {
+  const currentFor: CurrentFor = (href) => {
     if (path === href) return 'page';
     if (caseTrack === 'government' && href === '/work') return 'true';
     if (caseTrack === 'lab' && href === '/lab') return 'true';
     return undefined;
   };
-  const contactActive = path === '/contact';
-  const palettePages = [
-    { href: '/', label: 'AFM Studio' },
-    ...navLinks,
-    { href: '/contact', label: t('contact') },
+
+  const nav = [
+    { href: '/work', label: t('work') },
+    { href: '/lab', label: t('lab') },
+    { href: '/about', label: t('about') },
+    { href: '/cv', label: t('cv') },
   ];
-
-  // While the mobile menu is open it behaves as a modal surface: Escape
-  // closes it, Tab cycles inside it, the page underneath doesn't scroll, and
-  // focus returns to the toggle on close. (Nav links close it via onClick.)
-  useEffect(() => {
-    if (!menuOpen) return;
-
-    const focusables = () =>
-      Array.from(
-        menuRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])'
-        ) ?? []
-      );
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false);
-        toggleRef.current?.focus();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-
-      // The toggle sits outside the nav but is part of the modal surface, so
-      // the cycle runs toggle → nav items → toggle.
-      const items = [toggleRef.current, ...focusables()].filter(
-        (el): el is HTMLElement => el !== null
-      );
-      if (items.length === 0) return;
-
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-
-      if (e.shiftKey && active === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    focusables()[0]?.focus();
-
-    // Tab is trapped above, but without inert the page behind stays in the
-    // accessibility tree — a screen reader's virtual cursor could still read
-    // it while the menu claimed to be modal. `inert` is native and removes
-    // both focus and AT access in one attribute.
-    const behind = [document.getElementById('main'), document.querySelector('footer')];
-    behind.forEach((el) => el?.setAttribute('inert', ''));
-
-    const { overflow } = document.body.style;
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
-      behind.forEach((el) => el?.removeAttribute('inert'));
-    };
-  }, [menuOpen]);
+  const all = [...nav, { href: '/contact', label: t('contact') }];
+  const palettePages = [{ href: '/', label: t('home') }, ...all];
 
   return (
-    <header id="site-header" className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-navy/90 backdrop-blur-sm">
-      <div className="max-w-page mx-auto px-gutter h-16 flex items-center">
+    <header
+      id="site-header"
+      data-site-chrome
+      data-menu-open={menuOpen ? '' : undefined}
+      // Anchored during view transitions (globals.css): the page moves, the header doesn't.
+      className="site-header sticky top-0 z-50 bg-paper [view-transition-name:site-header]"
+    >
+      <div className="mx-auto flex h-header w-full max-w-page items-center gap-4 px-gutter">
         <Link
           href="/"
-          className="group flex min-h-touch items-center gap-2.5 font-heading text-lead font-normal text-ink transition-colors hover:text-ink"
-          aria-label="AFM Studio — Andi Fathul Mukminin"
+          className="-ml-1 inline-flex min-h-touch shrink-0 items-center gap-2.5 px-1 text-ink no-underline"
         >
-          <Image
-            src="/images/brand/logo-mark.svg"
-            alt=""
-            aria-hidden="true"
-            width={32}
-            height={32}
-            priority
-            className="h-8 w-8 rounded-[7px] transition-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-          AFM Studio
+          <BrandMark className="size-7" />
+          <span className="font-heading text-[1.1875rem] font-[450] leading-none">AFM Studio</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-7 ml-auto" aria-label={ta('main_nav')}>
-          {navLinks.map(({ href, label }) => {
-            const current = currentFor(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={current}
-                className={`nav-link inline-flex min-h-touch items-center text-sm transition-colors ${
-                  current ? 'text-ink' : 'text-muted hover:text-ink'
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
+        <nav aria-label={ta('main_nav')} className="ml-auto hidden items-center nav:flex">
+          {nav.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={currentFor(href)}
+              className="nav-item inline-flex min-h-touch items-center px-3 text-small font-medium text-ink no-underline"
+            >
+              {label}
+            </Link>
+          ))}
           <Link
             href="/contact"
-            aria-current={contactActive ? 'page' : undefined}
-            className="inline-flex min-h-touch items-center rounded-control bg-gold px-4 text-sm font-medium text-navy transition-colors hover:bg-gold/90"
+            aria-current={currentFor('/contact')}
+            className={cx(buttonClasses({ variant: 'secondary', size: 'sm' }), 'ml-2 aria-[current=page]:bg-sunk')}
           >
             {t('contact')}
           </Link>
-          <LocaleSwitcher />
         </nav>
 
-        {/* One palette instance for every width — two would each bind ⌘K.
-            On mobile it sits beside the menu button. */}
-        <div className="ml-auto flex items-center gap-3 md:ml-5">
-          <CommandPalette projectCount={projectCount} pages={palettePages} />
-        <button
-          ref={toggleRef}
-          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded text-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? ta('close_menu') : ta('open_menu')}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-        >
-          {menuOpen ? (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          )}
-        </button>
+        <div className="ml-auto flex items-center gap-1 nav:ml-2 nav:gap-2">
+          {/* One palette instance for every width: two would each bind ⌘K. */}
+          <CommandPalette projectCount={projectCount} pages={palettePages} links={links} />
+          <div className="hidden nav:block">
+            <LocaleSwitcher />
+          </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setOpenAt(menuOpen ? null : here)}
+            aria-label={menuOpen ? ta('close_menu') : ta('open_menu')}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            className="inline-flex size-11 items-center justify-center rounded-control text-ink transition-colors hover:bg-sunk nav:hidden"
+          >
+            {menuOpen ? <CloseIcon className="size-5.5" /> : <MenuIcon className="size-5.5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile nav */}
       {menuOpen && (
-        <nav
-          ref={menuRef}
-          id="mobile-nav"
-          aria-label={ta('main_nav')}
-          className="md:hidden border-t border-line bg-navy px-gutter py-4 flex flex-col gap-4"
-        >
-          {[...navLinks, { href: '/contact', label: t('contact') }].map(({ href, label }) => {
-            const current = href === '/contact' ? (contactActive ? 'page' : undefined) : currentFor(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={current}
-                className={`min-h-touch inline-flex items-center text-base transition-colors ${
-                  current ? 'text-ink' : 'text-muted'
-                }`}
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </Link>
-            );
-          })}
-          <LocaleSwitcher />
-        </nav>
+        <MobileMenu
+          items={all}
+          currentFor={currentFor}
+          links={links}
+          availability={availability}
+          onClose={closeMenu}
+          toggleRef={toggleRef}
+        />
       )}
     </header>
   );

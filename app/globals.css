@@ -136,8 +136,8 @@
   --spacing-touch: 2.75rem;       /* 44px: min-h-touch / min-w-touch on every control */
   --spacing-tagrow: 3.75rem;
   --spacing-header: var(--header-h);  /* h-header, top-header */
-  --spacing-page-top: 7rem;       /* clears today's fixed header; phase 3 sets 3rem when the header becomes sticky */
-  --spacing-hero-top: 8rem;       /* idem, phase 3 sets 4rem */
+  --spacing-page-top: 3rem;       /* first line of a page below the sticky header */
+  --spacing-hero-top: 4rem;
 
   /* Radii. Plates, covers, sheets and the band are square. */
   --radius-control: 2px;          /* buttons, inputs, chips, kbd */
@@ -513,24 +513,24 @@
     details[open] > .disclose-body { animation: var(--animate-rise); }
   }
 
-  /* ---------------------------------------------------- LEGACY, until phase 3
-     The current Header's nav underline (phase 0 version). Phase 3 replaces
-     the header and deletes this block. */
-  .nav-link { position: relative; }
-  .nav-link::after {
+  /* ---------------------------------------------------- header nav items
+     1px underline on hover; 2px on the current page (aria-current page or
+     true: a case study marks its track's index). */
+  .nav-item { position: relative; }
+  .nav-item::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 6px;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.625rem;
     height: 1px;
-    background-color: var(--color-ink);
+    background-color: currentColor;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur-hover) var(--ease-standard);
   }
-  .nav-link:hover::after,
-  .nav-link[aria-current]::after { transform: scaleX(1); }
+  .nav-item:hover::after { transform: scaleX(1); }
+  .nav-item[aria-current]::after { transform: scaleX(1); height: 2px; }
 }
 
 /* ------------------------------------------------------------ view transitions

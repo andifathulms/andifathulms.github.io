@@ -7,7 +7,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { SITE_URL, SITE_NAME, PERSON } from '@/lib/site';
+import { CONTACT, PERSON, SITE_NAME, SITE_URL } from '@/lib/site';
 import { getAllProjectSlugs, getTrackProjects } from '@/lib/content';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -85,6 +85,13 @@ export default async function LocaleLayout({
     CLIENT_NAMESPACES.filter((ns) => ns in allMessages).map((ns) => [ns, allMessages[ns]])
   );
   const t = await getTranslations({ locale, namespace: 'a11y' });
+  // Strings the header's client parts need from server-only namespaces.
+  const tc = await getTranslations({ locale, namespace: 'contact' });
+  const th = await getTranslations({ locale, namespace: 'home' });
+  const contactLinks = {
+    mailto: `mailto:${CONTACT.email}?subject=${encodeURIComponent(tc('email_subject'))}`,
+    whatsapp: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(tc('whatsapp_message'))}`,
+  };
 
   // The search palette's index: just enough to match and label a result.
   // The palette fetches /<locale>/search-index.json on first use. The header
@@ -132,7 +139,12 @@ export default async function LocaleLayout({
           >
             {t('skip_to_content')}
           </a>
-          <Header projectCount={projectCount} govSlugs={govSlugs} />
+          <Header
+            projectCount={projectCount}
+            govSlugs={govSlugs}
+            links={contactLinks}
+            availability={th('hero.availability')}
+          />
           {/* The skip link focuses this. It kept outline-none, so nothing
               confirmed the jump had happened. */}
           <main
