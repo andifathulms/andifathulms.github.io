@@ -84,18 +84,26 @@
         "W": 1600,
         "H": 917,
         "caption": {
-          "en": "Beranda",
-          "id": "Beranda"
+          "en": "The employee home screen on the web portal",
+          "id": "Beranda pegawai di portal web"
         },
+        "alt": {
+          "en": "Web portal home: a greeting, today’s progress, a banner pointing to the mobile app, and the five prayer windows at Masjid Negara IKN in WITA",
+          "id": "Beranda portal web: sapaan, progres hari ini, banner yang mengarahkan ke aplikasi mobile, dan lima jendela waktu salat di Masjid Negara IKN dalam WITA"
+        },
+        "decision": 1,
         "preview": {
           "x": 265,
           "y": 330,
           "w": 866
         },
-        "alt": {
-          "en": "Daily Taqwa web portal: the banner that sends check-ins to the mobile app, above the day’s prayer windows at Masjid Negara IKN in WITA",
-          "id": "Portal web Daily Taqwa: banner yang mengarahkan presensi ke aplikasi mobile, di atas jendela waktu salat hari itu di Masjid Negara IKN dalam WITA"
-        }
+        "detail": {
+          "x": 265,
+          "y": 330,
+          "w": 866,
+          "h": 360
+        },
+        "translation": "Attendance via the mobile app. Prayer attendance is done in the Daily Taqwa app on your phone."
       },
       {
         "file": "catatan-rilis.webp",
@@ -103,9 +111,11 @@
         "W": 1600,
         "H": 916,
         "caption": {
-          "en": "Catatan Rilis",
-          "id": "Catatan Rilis"
-        }
+          "en": "Release notes: a leaderboard by deputy office, added after launch",
+          "id": "Catatan rilis: peringkat per kedeputian, ditambahkan setelah peluncuran"
+        },
+        "decision": 5,
+        "translation": "Release notes. v2.2.0, deputy-office leaderboard and brand identity. The new leaderboard shows every directorate with its top scorer."
       },
       {
         "file": "dashboard-admin.webp",
@@ -113,8 +123,8 @@
         "W": 1600,
         "H": 914,
         "caption": {
-          "en": "Dashboard Admin",
-          "id": "Dashboard Admin"
+          "en": "Admin dashboard: users, today’s check-ins and system settings",
+          "id": "Dashboard admin: pengguna, presensi hari ini, dan konfigurasi sistem"
         }
       },
       {
@@ -123,9 +133,15 @@
         "W": 1600,
         "H": 915,
         "caption": {
-          "en": "Admin Pengaturan",
-          "id": "Admin Pengaturan"
-        }
+          "en": "Admin settings: GPS accuracy limit, prayer windows and the mosque geofence",
+          "id": "Pengaturan admin: batas akurasi GPS, jendela waktu salat, dan geofence masjid"
+        },
+        "alt": {
+          "en": "Admin settings: prayer-time method, a 500 m GPS accuracy limit, attendance windows per prayer, and a map of the Masjid Negara geofence, radius 336 m",
+          "id": "Pengaturan admin: metode waktu salat, batas akurasi GPS 500 m, jendela absen per salat, dan peta geofence Masjid Negara dengan radius 336 m"
+        },
+        "decision": 3,
+        "translation": "Settings. GPS accuracy limit (metres). Attendance time windows: minutes before and after each prayer. Mosque location (geofence)."
       }
     ],
     "preview": null,
