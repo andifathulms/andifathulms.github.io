@@ -13,7 +13,7 @@ export default function PrintButton({ label, variant = 'button' }: { label: stri
       onClick={() => window.print()}
       className={
         variant === 'quiet'
-          ? 'print-hide inline-flex min-h-touch items-center gap-1.5 text-xs text-subtle transition-colors hover:text-ink'
+          ? 'print-hide inline-flex min-h-touch items-center gap-1.5 text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
           : 'print-hide min-h-touch inline-flex items-center gap-2 rounded-control border border-control px-4 py-2 text-sm text-muted transition-colors hover:border-ink hover:text-ink'
       }
     >
