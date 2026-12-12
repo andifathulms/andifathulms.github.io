@@ -155,84 +155,16 @@ export interface Project
 }
 
 // ---------------------------------------------------------------------------
-// v1 → v2, in memory. Deleted in commit 7 of phase 2 (Task 17) once every
-// meta.json on disk is v2.
-
-interface ManifestV1 {
-  title: string;
-  tagline: string;
-  categoryTags: string[];
-  problemShape?: string;
-  techStack: string[];
-  status?: 'active' | 'private' | 'placeholder' | 'archived';
-  role?: string;
-  timeframe?: string;
-  liveUrl: string | null;
-  liveIsStaging?: boolean;
-  access?: Access;
-  githubUrl: string | string[] | null;
-  heroImage?: string;
-  metrics?: Metric[];
-  glance?: Glance;
-  skills?: string[];
-  id?: LocalizedBlock;
-  source?: { schema: string; generated: string; repo?: string };
-}
-
-/** v1 only: the loader still has to list screenshots/ itself. */
-export interface LegacyMedia {
-  heroImage: string | null;
-}
-
-const MONTHS: Record<string, string> = {
-  Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06',
-  Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12',
-};
-
-/** "May – Jul 2026", "Aug 2026", "Jul 2026 – present", "Dec 2025 – Feb 2026", "Aug–Sep 2026". */
-export function parseTimeframe(timeframe: string): ProjectDates {
-  const t = timeframe.replace(/\s*[–-]\s*/g, ' – ').trim();
-  const m = /^([A-Z][a-z]{2})(?: (\d{4}))?(?: – ([A-Z][a-z]{2}|present)(?: (\d{4}))?)?$/.exec(t);
-  if (!m || !MONTHS[m[1]]) throw new Error(`Unreadable timeframe "${timeframe}"`);
-  const [, m1, y1, m2, y2] = m;
-  if (!m2) return { start: `${y1}-${MONTHS[m1]}`, end: `${y1}-${MONTHS[m1]}`, launched: null };
-  if (m2 === 'present') return { start: `${y1}-${MONTHS[m1]}`, end: 'ongoing', launched: null };
-  return { start: `${y1 ?? y2}-${MONTHS[m1]}`, end: `${y2}-${MONTHS[m2]}`, launched: null };
-}
-
-export function releaseFromV1(raw: Pick<ManifestV1, 'status' | 'liveIsStaging' | 'liveUrl' | 'access'>): Release {
-  if (raw.status === 'private') return 'private';
-  if (raw.liveIsStaging) return 'staging';
-  if (raw.liveUrl && raw.access === 'internal') return 'internal';
-  if (raw.liveUrl && raw.access === 'registration') return 'registration';
-  if (raw.liveUrl) return 'live';
-  return 'unreleased';
-}
-
-export function reposFromV1(githubUrl: ManifestV1['githubUrl']): Repo[] {
-  const urls = githubUrl == null ? [] : Array.isArray(githubUrl) ? githubUrl : [githubUrl];
-  return urls.map((raw) => {
-    const url = raw.replace(/\.git$/, '');
-    const name = url.split('/').pop() ?? '';
-    const repo: Repo = { url, public: !/github\.com\/thdoikn\//.test(url) };
-    if (urls.length > 1) {
-      repo.label = /front/i.test(name) ? { en: 'Frontend', id: 'Frontend' } : { en: 'Backend', id: 'Backend' };
-    }
-    return repo;
-  });
-}
-
 function fail(slug: string, message: string): never {
   throw new Error(`content/projects/${slug}/meta.json: ${message}`);
 }
 
 /**
- * Accept a parsed meta.json of either schema and return a complete v2
- * manifest. v1 files also return `legacy`, which tells the loader to read
- * screenshots/ and heroImage the old way. Throws on values no component can
- * render, so a broken manifest fails the build instead of a page.
+ * Accept a parsed meta.json and return a complete v2 manifest with defaults
+ * filled in. Throws on anything that isn't manifest v2, and on values no
+ * component can render, so a broken manifest fails the build instead of a page.
  */
-export function normalizeManifest(raw: unknown, slug: string): { manifest: ManifestV2; legacy: LegacyMedia | null } {
+export function normalizeManifest(raw: unknown, slug: string): { manifest: ManifestV2 } {
   if (!raw || typeof raw !== 'object') fail(slug, 'not a JSON object');
   const r = raw as Record<string, unknown>;
 
@@ -253,36 +185,9 @@ export function normalizeManifest(raw: unknown, slug: string): { manifest: Manif
         media: { focus: '50% 0%', preview: null, privacyReviewed: null, ...m.media, screens: m.media?.screens ?? [] },
         id: m.id ?? {},
       },
-      legacy: null,
     };
   }
 
-  const v1 = r as unknown as ManifestV1;
-  const release = releaseFromV1(v1);
-  const manifest: ManifestV2 = {
-    manifest: 2,
-    slug,
-    title: v1.title,
-    track: v1.categoryTags.includes('Government') ? 'government' : 'lab',
-    problemShape: v1.problemShape && isProblemShape(v1.problemShape) ? v1.problemShape : 'tool',
-    topics: [],
-    tagline: v1.tagline,
-    glance: v1.glance ?? { for: '', result: '' },
-    skills: v1.skills ?? [],
-    categoryTags: v1.categoryTags,
-    techStack: v1.techStack,
-    role: v1.role ?? '',
-    dates: v1.timeframe ? parseTimeframe(v1.timeframe) : fail(slug, 'v1 manifest without timeframe'),
-    release,
-    statusNote: null,
-    access: v1.access ?? 'public',
-    liveUrl: release === 'staging' ? null : v1.liveUrl,
-    stagingUrl: release === 'staging' ? v1.liveUrl : null,
-    repos: reposFromV1(v1.githubUrl),
-    metrics: v1.metrics ?? [],
-    media: { hero: null, focus: '50% 0%', screens: [], preview: null, privacyReviewed: null },
-    id: v1.id ?? {},
-    source: v1.source,
-  };
-  return { manifest, legacy: { heroImage: v1.heroImage || null } };
+  fail(slug, 'not manifest v2 ("manifest": 2 is missing)');
 }
+

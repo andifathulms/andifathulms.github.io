@@ -4,7 +4,6 @@ import path from 'path';
 import { PROBLEM_SHAPES, type ProblemShape } from './shapes';
 import {
   normalizeManifest,
-  type LegacyMedia,
   type LocalizedBlock,
   type ManifestV2,
   type Project,
@@ -22,7 +21,6 @@ export type ProjectScreenshot = ResolvedScreen;
 const ROOT = process.cwd();
 const PROJECTS_DIR = path.join(ROOT, 'content', 'projects');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images', 'projects');
-const IMAGE_EXT = /\.(webp|png|jpe?g)$/i;
 
 // Static export reads each file many times per build; cache in production
 // only, so `next dev` still picks up edits.
@@ -84,14 +82,14 @@ export function getAllProjectSlugs(): string[] {
     .sort();
 }
 
-function readManifest(slug: string): { manifest: ManifestV2; legacy: LegacyMedia | null } | null {
+function readManifest(slug: string): { manifest: ManifestV2 } | null {
   return cached(`manifest:${slug}`, () => {
     const file = path.join(PROJECTS_DIR, slug, 'meta.json');
     if (!fs.existsSync(file)) return null;
-    const { manifest, legacy } = normalizeManifest(JSON.parse(fs.readFileSync(file, 'utf-8')), slug);
+    const { manifest } = normalizeManifest(JSON.parse(fs.readFileSync(file, 'utf-8')), slug);
     const seen = new Set<string>();
     manifest.techStack = manifest.techStack.map(canonicalTech).filter((t) => !seen.has(t) && seen.add(t));
-    return { manifest, legacy };
+    return { manifest };
   });
 }
 
@@ -109,29 +107,7 @@ function publicUrl(slug: string, rel: string): string | null {
 }
 
 /** Screens in display order, in the page's language. */
-function resolveGallery(m: ManifestV2, legacy: LegacyMedia | null, l: 'en' | 'id'): ResolvedScreen[] {
-  if (legacy) {
-    // v1 data: screenshots/ sorted by leading number, caption from filename.
-    const dir = path.join(IMAGES_DIR, m.slug, 'screenshots');
-    if (!fs.existsSync(dir)) return [];
-    return fs
-      .readdirSync(dir)
-      .filter((f) => IMAGE_EXT.test(f) && !f.startsWith('.'))
-      .sort((a, b) => (parseInt(a) || 0) - (parseInt(b) || 0) || a.localeCompare(b))
-      .map((f) => {
-        const caption = path.basename(f, path.extname(f)).replace(/^\d+[_\s-]+/, '');
-        return {
-          src: `/images/projects/${m.slug}/screenshots/${f}`,
-          thumb: null,
-          W: 1600,
-          H: 1000,
-          device: 'desktop' as const,
-          caption,
-          alt: caption,
-          data: 'real' as const,
-        };
-      });
-  }
+function resolveGallery(m: ManifestV2, l: 'en' | 'id'): ResolvedScreen[] {
   return m.media.screens.map((s) => ({
     src: `/images/projects/${m.slug}/screens/${s.file}`,
     thumb: publicUrl(m.slug, `screens/${s.file.replace(/\.(webp|png|jpe?g)$/i, '.thumb.webp')}`),
@@ -153,15 +129,11 @@ function resolveProject(slug: string, locale = 'en'): Project | null {
   return cached(`project:${slug}:${l}`, () => {
     const read = readManifest(slug);
     if (!read) return null;
-    const { manifest: m, legacy } = read;
+    const { manifest: m } = read;
     const { id, statusNote, domain, problem, surfaces, manifest: _schema, ...base } = m;
     void _schema;
     const copy: LocalizedBlock = l === 'id' ? id : {};
-    const hero = legacy
-      ? legacy.heroImage
-      : m.media.hero
-        ? `/images/projects/${slug}/screens/${m.media.hero}`
-        : null;
+    const hero = m.media.hero ? `/images/projects/${slug}/screens/${m.media.hero}` : null;
     return {
       ...base,
       tagline: copy.tagline ?? base.tagline,
@@ -176,12 +148,12 @@ function resolveProject(slug: string, locale = 'en'): Project | null {
       icon: getProjectIcon(slug),
       timeframe: formatTimeframe(m.dates, l),
       hero,
-      thumb: hero && !legacy ? publicUrl(slug, 'thumb.webp') : null,
-      thumbSm: hero && !legacy ? publicUrl(slug, 'thumb-sm.webp') : null,
-      thumbLg: hero && !legacy ? publicUrl(slug, 'thumb-lg.webp') : null,
+      thumb: hero ? publicUrl(slug, 'thumb.webp') : null,
+      thumbSm: hero ? publicUrl(slug, 'thumb-sm.webp') : null,
+      thumbLg: hero ? publicUrl(slug, 'thumb-lg.webp') : null,
       previewSrc: m.media.preview ? publicUrl(slug, m.media.preview) : null,
       poster: m.media.preview ? publicUrl(slug, 'preview.poster.webp') : null,
-      gallery: resolveGallery(m, legacy, l),
+      gallery: resolveGallery(m, l),
     } satisfies Project;
   });
 }

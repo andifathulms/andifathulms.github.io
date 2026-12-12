@@ -116,7 +116,7 @@ for (const file of files) {
   const b = BUDGET[kind];
   const kb = Math.round(statSync(file).size / 1024);
 
-  if (kind === 'legacy') warnings.push(`${rel}: ${b.what}`);
+  if (kind === 'legacy') problems.push(`${rel}\n    a ${b.what}: move it into screens/ with npm run media`);
   if (b.exact && dim && (dim[0] !== b.exact[0] || dim[1] !== b.exact[1])) {
     problems.push(`${rel}\n    ${dim[0]}×${dim[1]}; a ${b.what} must be exactly ${b.exact[0]}×${b.exact[1]}`);
   } else if (b.maxW && dim && (dim[0] > b.maxW || dim[1] > b.maxH)) {
