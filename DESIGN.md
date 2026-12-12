@@ -134,7 +134,8 @@ not a theme toggle.
 
 ## Typography
 
-- **Newsreader** (variable, optical sizing on) for the name, headings,
+- **Newsreader** (static 300 and 400; the variable optical-size file failed
+  the mobile performance gate) for the name, headings,
   standfirsts, figures and case-study prose. Weight 400; 300 only where the
   rendered size is 48px or more (`text-name`, `text-display` switch at their
   own breakpoints). Italic only in case studies, from a lazy file.

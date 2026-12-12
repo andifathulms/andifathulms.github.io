@@ -70,7 +70,7 @@ Also: `band-raised`, `line-strong`, `line-band`, `control-band`, `ink-hover`,
 
 ```ts
 // app/fonts.ts (next/font/google); variables set on <html> in app/[locale]/layout.tsx
-serif         Newsreader, variable (opsz axis), roman  --nf-serif          → font-heading  preloaded
+serif         Newsreader 300 + 400 (static), roman     --nf-serif          → font-heading  preloaded
 sans          Hanken Grotesk, variable (400/500/600)   --nf-sans           → font-sans     preloaded
 mono          IBM Plex Mono 400                        --nf-mono           → font-mono     lazy, code only
 serifFallback Source Serif 4 400 (Greek, ḥ, ẓ)         --nf-serif-fallback   inside font-heading, lazy
@@ -96,8 +96,9 @@ serifItalic   Newsreader italic 400 (case studies)     --nf-serif-italic   app/[
   headlines. `font-synthesis: none`: never fake bold or italic.
 - Tabular lining figures everywhere (set on `body`). Curly quotes are written
   in source.
-- Preload budget: ≤ 165 KiB of font files per route (measured 162.7). Don't
-  add preloaded fonts, weights or axes.
+- Preload budget: ≤ 165 KiB of font files per route (measured 90.6 with the
+  static Newsreader files the phase-1 Lighthouse gate chose). Don't add
+  preloaded fonts, weights or axes.
 
 ## Routing structure
 
