@@ -1,258 +1,233 @@
 import { existsSync } from 'fs';
 import path from 'path';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { CONTACT, PERSON, routeMetadata } from '@/lib/site';
-import { Link } from '@/i18n/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getPortfolioStats, getStackGroups, getTrackProjects } from '@/lib/content';
+import { statusOf } from '@/lib/project';
+import { PROFILE } from '@/lib/profile';
+import { getProfile } from '@/lib/profile.server';
+import { routeMetadata } from '@/lib/site';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import { Sheet } from '@/components/ui/Sheet';
+import { TextLink } from '@/components/ui/TextLink';
+import HoverPrefetchLink from '@/components/HoverPrefetchLink';
+import LocalTime from '@/components/LocalTime';
 import StackUsageList from '@/components/StackUsageList';
-import SocialLinks from '@/components/SocialLinks';
-import { getSelectedProjects, getPortfolioStats, getStackUsage } from '@/lib/content';
+import StatusMark from '@/components/StatusMark';
+import BioToggle from '@/components/about/BioToggle';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'about' });
-  return routeMetadata({
-    locale,
-    path: '/about',
-    title: t('title'),
-    description: t('intro'),
-  });
+  return routeMetadata({ locale, path: '/about', title: t('title'), description: t('intro') });
 }
 
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+const H2 = 'font-heading text-h2 font-normal text-ink text-balance';
+
+function Fact({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-3 py-3">
+      <dt className="text-label font-medium text-subtle">{term}</dt>
+      <dd className="text-small text-ink">{children}</dd>
+    </div>
+  );
+}
+
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'about' });
-  const ts = await getTranslations({ locale, namespace: 'home.stats' });
+  const tcv = await getTranslations({ locale, namespace: 'cv' });
+  const tk = await getTranslations({ locale, namespace: 'contact' });
 
-  const hasPhoto = existsSync(path.join(process.cwd(), 'public/images/about/photo.jpg'));
+  const profile = await getProfile(locale);
   const stats = getPortfolioStats();
-  const featured = getSelectedProjects(locale).slice(0, 4);
-
-  const statItems = [
-    { value: stats.total, label: ts('systems_shipped') },
-    { value: stats.government, label: ts('government') },
-    { value: stats.independent, label: ts('independent') },
-    { value: stats.live, label: ts('live') },
-  ];
-
-  // Everything used more than once gets a counted row; the long tail of
-  // one-offs is listed plainly rather than dropped, so the section stays a
-  // complete account of the portfolio instead of a flattering excerpt.
-  const stackUsage = getStackUsage();
-  const stackUsed = stackUsage.filter((tech) => tech.count > 1);
-  const stackOnce = stackUsage.filter((tech) => tech.count === 1);
-
-  // Already sorted by count (getStackUsage), so the first 8 rows carry the
-  // argument on their own; the rest stays available, just not first-paint
-  // weight, in front of "Selected work" — the section that should be the
-  // emotional high point before the CTA.
-  const STACK_VISIBLE = 8;
-  const stackTop = stackUsed.slice(0, STACK_VISIBLE);
-  const stackRest = stackUsed.slice(STACK_VISIBLE);
+  const government = getTrackProjects('government', locale);
+  const labLive = getTrackProjects('lab', locale).filter((p) => statusOf(p, locale).live).length;
+  const { groups, excluded } = getStackGroups(locale);
+  const hasPhoto = existsSync(path.join(process.cwd(), 'public', PROFILE.portrait));
+  const list = new Intl.ListFormat(locale === 'id' ? 'id' : 'en', { type: 'conjunction' });
 
   return (
-    <div className="pt-page-top pb-section px-gutter">
-      <div className="max-w-page mx-auto">
+    <Container className="pb-(--section) pt-[clamp(1.5rem,1rem+2vw,3rem)]">
+      <div className="grid grid-cols-12 gap-x-(--col-gap)">
+        {/* 1. Name and headline */}
+        <header className="col-span-12 lg:col-span-7 lg:row-start-1">
+          <h1 className="font-heading text-display text-ink">{PROFILE.name}</h1>
+          <p className="mt-4 font-heading text-standfirst text-prose">{profile.headline}</p>
+        </header>
 
-        {/* 1. Photo + name + role strip */}
-        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-10 md:gap-16 items-center mb-20">
-          {hasPhoto ? (
-            <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto md:mx-0 rounded-2xl overflow-hidden flex-shrink-0 border border-line">
-              <Image
-                src="/images/about/photo.jpg"
-                alt="Andi Fathul Mukminin"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 256px, 320px"
-              />
-            </div>
-          ) : (
-            <div className="w-64 h-64 md:w-80 md:h-80 mx-auto md:mx-0 rounded-2xl bg-deck border border-line flex items-center justify-center flex-shrink-0">
-              <span className="font-heading text-display text-ink select-none">AF</span>
-            </div>
-          )}
-
-          <div>
-            <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-4">
-              {t('title')}
-            </p>
-            <h1 className="font-heading text-h1 font-normal text-ink mb-3">
-              {PERSON.name}
-            </h1>
-            <p className="text-lead text-muted mb-8">{t('intro')}</p>
-            <div className="space-y-3">
-              {[
-                { label: t('role_label'), value: t('role_value') },
-                { label: t('directorate_label'), value: t('directorate_value') },
-                { label: t('location_label'), value: t('location_value') },
-              ].map(({ label, value }) => (
-                <div key={label} className="flex gap-4 items-baseline">
-                  <span className="font-mono text-xs text-subtle uppercase tracking-widest w-28 flex-shrink-0">
-                    {label}
+        {/* 2. Fact sheet: sticky on desktop, second on mobile */}
+        <aside
+          aria-label={t('fact_sheet')}
+          className="col-span-12 mt-8 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mt-0"
+        >
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+            <Sheet className="p-5">
+              <div className="relative aspect-[4/5] overflow-hidden border border-line bg-sunk">
+                {hasPhoto ? (
+                  <Image
+                    src={PROFILE.portrait}
+                    alt={PROFILE.name}
+                    fill
+                    loading="eager"
+                    sizes="(min-width: 1024px) 22rem, 100vw"
+                    className="origin-[52%_14%] scale-[1.6] object-cover"
+                  />
+                ) : (
+                  <span className="flex h-full items-center justify-center font-heading text-[4rem] text-ink">AF</span>
+                )}
+              </div>
+              <p className="mt-4 font-heading text-h4 text-ink">{PROFILE.name}</p>
+              <p className="text-small text-muted">{profile.headline}</p>
+              <dl className="mt-4 divide-y divide-line border-t border-ink">
+                <Fact term={t('fact_works_at')}>
+                  {PROFILE.employer.name}
+                  <span className="block text-muted">{profile.directorate}</span>
+                </Fact>
+                <Fact term={t('fact_based_in')}>
+                  {profile.location}
+                  {/* "WITA, UTC+8, 14:05 local time"; "WITA, UTC+8" until the time is known (globals.css .clock-line) */}
+                  <span className="clock-line block text-muted">
+                    {profile.timezoneLabel}
+                    <span className="clock-live">
+                      , {t.rich('local_time', { clock: () => <LocalTime locale={locale} /> })}
+                    </span>
                   </span>
-                  <span className="text-muted text-body">{value}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Social / professional channels */}
-            <div className="mt-8">
-              <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-3">
-                {t('connect_label')}
-              </p>
-              <SocialLinks />
-              <a
-                href={CONTACT.cvPdf}
-                download
-                className="mt-4 inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-4 py-2 text-sm text-ink transition-colors hover:border-ink"
-              >
-                {t('cta_cv')}
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+                </Fact>
+                <Fact term={tcv('languages_title')}>{profile.languages}</Fact>
+                <Fact term={t('availability_label')}>
+                  <span className="inline-flex items-baseline gap-2">
+                    <span aria-hidden="true" className="inline-block size-2 shrink-0 rounded-full bg-live" />
+                    {profile.availability}
+                  </span>
+                </Fact>
+                <Fact term={t('fact_links')}>
+                  <span className="flex flex-col">
+                    <TextLink href={`mailto:${PROFILE.email}`} className="inline-flex min-h-touch items-center [overflow-wrap:anywhere]">
+                      {PROFILE.email}
+                    </TextLink>
+                    <TextLink href={PROFILE.linkedin} className="inline-flex min-h-touch items-center">LinkedIn</TextLink>
+                    <TextLink href={PROFILE.github} className="inline-flex min-h-touch items-center">GitHub</TextLink>
+                  </span>
+                </Fact>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button href="/cv" variant="primary">{tk('cv_view')}</Button>
+                <Button href={PROFILE.cvPdf} variant="secondary" download>{tk('cv_pdf')}</Button>
+              </div>
+            </Sheet>
           </div>
-        </div>
+        </aside>
 
-        {/* Stats echo — instant credibility for direct landings */}
-        <div className="border-y border-line py-6 mb-16">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-            {statItems.map((s) => (
-              <div key={s.label}>
-                <p className="font-heading text-stat font-normal text-ink leading-none mb-1.5">
-                  {s.value}
-                </p>
-                <p className="text-meta text-subtle leading-snug">{s.label}</p>
+        {/* 3. The story */}
+        <div className="col-span-12 mt-12 lg:col-span-7 lg:row-start-2 lg:mt-10">
+          <section aria-labelledby="bio">
+            <h2 id="bio" className="sr-only">{t('bio_title')}</h2>
+            <BioToggle
+              short={[t('bio_short')]}
+              long={[t('bio_1'), t('bio_2'), t('bio_3'), t('bio_4')]}
+              labels={{
+                group: t('bio_versions'),
+                short: t('bio_short_label'),
+                long: t('bio_long_label'),
+                copy: t('bio_copy'),
+                copied: t('bio_copied'),
+                copiedAnnouncement: t('bio_copied_announcement'),
+                copyFailed: tk('copy_failed'),
+              }}
+            />
+          </section>
+
+          <section aria-labelledby="at-oikn" className="mt-16">
+            <h2 id="at-oikn" className={H2}>{t('h_oikn')}</h2>
+            <p className="mt-2 text-body text-muted">{t('oikn_note', { count: government.length })}</p>
+            <ul className="mt-5 grid border-t border-ink sm:grid-cols-2 sm:gap-x-(--col-gap)">
+              {government.map((p) => {
+                const s = statusOf(p, locale);
+                return (
+                  <li key={p.slug} className="border-b border-line">
+                    <HoverPrefetchLink
+                      href={`/work/${p.slug}`}
+                      className="group flex min-h-14 flex-col justify-center gap-0.5 py-2 no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+                    >
+                      <span className="font-heading text-h4 text-ink underline-offset-4 group-hover:underline">{p.title}</span>
+                      <StatusMark status={s.key} label={s.label} />
+                    </HoverPrefetchLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section aria-labelledby="career" className="mt-16">
+            <h2 id="career" className={H2}>{t('h_career')}</h2>
+            <ol className="mt-5 border-t border-ink">
+              {profile.career.map((r) => (
+                <li
+                  key={r.key}
+                  className="grid gap-x-(--col-gap) gap-y-1 border-b border-line py-5 sm:grid-cols-[10rem_minmax(0,1fr)]"
+                >
+                  <div className="text-label font-medium text-muted tabular-nums">
+                    {r.range}
+                    {r.current && (
+                      <span className="mt-1 flex items-center gap-1.5 text-ink">
+                        <span aria-hidden="true" className="size-2 rounded-full bg-live" />
+                        {t('current')}
+                      </span>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="text-body font-semibold text-ink">
+                      {r.role}, {r.org}
+                    </h3>
+                    <p className="text-small text-muted">{[r.place, r.mode, r.unit].filter(Boolean).join(' · ')}</p>
+                    {r.alongside && <p className="mt-1 text-label text-subtle">{t('alongside', { org: r.alongside })}</p>}
+                    <p className="mt-2 max-w-measure text-body text-prose">{r.body || r.points[0]}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section aria-labelledby="education" className="mt-16">
+            <h2 id="education" className={H2}>{tcv('education_title')}</h2>
+            <p className="mt-4 border-t border-ink pt-4 text-body text-prose">{profile.education}</p>
+          </section>
+
+          <section aria-labelledby="after-hours" className="mt-16">
+            <h2 id="after-hours" className={H2}>{t('h_after_hours')}</h2>
+            <p className="mt-4 text-body text-prose">
+              {t('after_hours_note', { count: stats.independent, live: labLive })}{' '}
+              <TextLink href="/lab">{t('lab_link')}</TextLink>
+            </p>
+          </section>
+
+          <section aria-labelledby="tools" className="mt-16">
+            <h2 id="tools" className={H2}>{t('stack_title')}</h2>
+            <p className="mt-2 max-w-measure text-body text-muted">{t('stack_note', { total: stats.total })}</p>
+            {groups.map((g) => (
+              <div key={g.key} className="mt-8">
+                <h3 className="border-b border-ink pb-2 text-label font-semibold text-ink">{g.label}</h3>
+                {g.tools.length > 0 && (
+                  <StackUsageList items={g.tools} countLabel={(count) => t('stack_systems', { count })} />
+                )}
+                {g.once.length > 0 && (
+                  <p className="mt-3 text-small text-muted">
+                    {t('stack_once', { list: list.format(g.once.map((u) => u.name)) })}
+                  </p>
+                )}
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Positioning statement */}
-        <figure className="max-w-doc mb-16 border-l-2 border-ink pl-6">
-          <blockquote className="font-heading text-h2 font-normal text-muted leading-snug">
-            {t('pull_quote')}
-          </blockquote>
-        </figure>
-
-        <div className="max-w-prose">
-          {/* 2. Bio paragraphs */}
-          <div className="space-y-6 text-lead text-prose leading-relaxed">
-            <p>{t('bio_1')}</p>
-            <p>{t('bio_2')}</p>
-            <p>{t('bio_3')}</p>
-            <p>{t('bio_4')}</p>
-          </div>
-
-          {/* 3. Availability */}
-          <div className="border-t border-line mt-14 pt-10">
-            <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-3">
-              {t('availability_label')}
-            </p>
-            <p className="text-muted leading-relaxed">{t('availability')}</p>
-          </div>
-
-          {/* 4. Tech stack — counted from the manifests, not asserted.
-              A logo says "I have heard of Keycloak"; "7 systems" is a claim
-              you can click. The old hand-maintained list gave Node.js (1
-              project) the same weight as Django (16) and omitted Vitest (16)
-              entirely — exactly the drift counting removes. */}
-          <div className="border-t border-line mt-14 pt-10">
-            <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-3">
-              {t('stack_title')}
-            </p>
-            <p className="text-body text-muted mb-8 max-w-xl">
-              {t('stack_note', { total: stats.total })}
-            </p>
-
-            <StackUsageList
-              items={stackTop}
-              countLabel={(count) => t('stack_systems', { count })}
-            />
-
-            {stackRest.length > 0 && (
-              <details className="mt-1 group/details">
-                <summary className="cursor-pointer list-none font-mono text-xs text-subtle uppercase tracking-widest pt-3 pb-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
-                  {t('stack_show_more', { count: stackRest.length })}
-                </summary>
-                <div className="mt-2">
-                  <StackUsageList
-                    items={stackRest}
-                    countLabel={(count) => t('stack_systems', { count })}
-                  />
-                </div>
-              </details>
+            {excluded.length > 0 && (
+              <p className="mt-6 text-small text-subtle">{t('stack_excluded', { list: list.format(excluded) })}</p>
             )}
-
-            {stackOnce.length > 0 && (
-              <p className="mt-6 text-sm text-subtle leading-relaxed">
-                <span className="text-muted">{t('stack_once_label')}:</span>{' '}
-                {stackOnce.map((tech) => tech.name).join(' · ')}
-              </p>
-            )}
-          </div>
-
-          {/* 5. Selected work — connect the narrative to real projects */}
-          {featured.length > 0 && (
-            <div className="border-t border-line mt-14 pt-10">
-              <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-5">
-                {t('selected_work_label')}
-              </p>
-              <div className="flex flex-wrap gap-2.5 mb-5">
-                {featured.map((project) => (
-                  <Link
-                    key={project.slug}
-                    href={`/work/${project.slug}`}
-                    className="group min-h-touch inline-flex items-center gap-1.5 rounded-control border border-control px-3.5 py-2 text-sm text-muted transition-colors hover:border-ink hover:text-ink"
-                  >
-                    {project.title}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href="/work"
-                className="inline-flex min-h-touch items-center text-sm font-medium text-ink hover:text-ink transition-colors"
-              >
-                {t('view_all_work')} →
-              </Link>
-            </div>
-          )}
-
-          {/* 6. CTA */}
-          <div className="border-t border-line mt-14 pt-10">
-            <h2 className="font-heading text-h2 font-normal text-ink mb-3">
-              {t('cta_title')}
-            </h2>
-            <p className="text-muted mb-6">{t('cta_body')}</p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-touch items-center rounded-control bg-gold px-5 py-3 text-sm font-medium text-navy transition-colors hover:bg-gold/90"
-              >
-                {t('cta_button')}
-              </Link>
-              <a
-                href={CONTACT.cvPdf}
-                download
-                className="inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
-              >
-                {t('cta_cv')}
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
+          </section>
         </div>
-
       </div>
-    </div>
+    </Container>
   );
 }

@@ -1043,3 +1043,12 @@
                                   --color-lab: #72BBAE;
                                   --color-live: #A9D677;
    ========================================================================= */
+
+/* ------------------------------------------------------------------------
+   Live time (phase 07). LocalTime renders an empty <time> until it hydrates:
+   show .clock-live only once the time is filled, .clock-static until then.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .clock-line:has(time:empty) .clock-live { display: none; }
+  .clock-line:not(:has(time:empty)) .clock-static { display: none; }
+}

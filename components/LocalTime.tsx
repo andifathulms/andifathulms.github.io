@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { PROFILE } from '@/lib/profile';
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
@@ -9,7 +10,7 @@ function now(locale: string): string {
   if (!f) {
     // en-GB gives 14:05, id-ID gives 14.05: each locale's own convention.
     f = new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-GB', {
-      timeZone: 'Asia/Makassar',
+      timeZone: PROFILE.timeZone,
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
