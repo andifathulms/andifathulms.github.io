@@ -27,6 +27,7 @@ import ReadingProgress from '@/components/ReadingProgress';
 import CaseStudyToc from '@/components/CaseStudyToc';
 import TechStackChips from '@/components/TechStackChips';
 import ScreenshotGallery from '@/components/ScreenshotGallery';
+import { serifItalic } from './fonts';
 
 // Flatten heading children to a string so the anchor id matches the TOC slug.
 function nodeText(node: ReactNode): string {
@@ -113,7 +114,7 @@ export default async function CaseStudyPage({
   const heroSrc = project.heroImage || screenshots[0]?.src;
 
   return (
-    <article className="pt-page-top pb-8">
+    <article className={`${serifItalic.variable} pt-page-top pb-8`}>
       <ReadingProgress />
       <div className="mx-auto max-w-page px-gutter">
         {/* Title block. The old banner put the screenshot behind an 80% navy

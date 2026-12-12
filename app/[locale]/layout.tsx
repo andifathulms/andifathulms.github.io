@@ -1,5 +1,7 @@
-import type { Metadata } from 'next';
-import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { mono, sans, serif, serifFallback } from '../fonts';
+import IntroGate from '@/components/IntroGate';
+import { INTRO_SCRIPT } from '@/lib/intro';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { hasLocale } from 'next-intl';
@@ -12,29 +14,10 @@ import Footer from '@/components/Footer';
 import Analytics from '@/components/Analytics';
 import '../globals.css';
 
-// Fraunces is loaded as a variable font so the optical-size and SOFT axes are
-// available: at display sizes, opsz 144 + SOFT is what makes it read as
-// editorial rather than as a heavy default serif.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-  axes: ['SOFT', 'opsz'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-});
-
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-geist',
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  weight: ['400', '500'],
-  display: 'swap',
-});
+export const viewport: Viewport = {
+  themeColor: '#F3F3F0',
+  colorScheme: 'light',
+};
 
 export async function generateMetadata({
   params,
@@ -132,9 +115,15 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${serif.variable} ${sans.variable} ${mono.variable} ${serifFallback.variable}`}
+      // The intro script below sets data-intro before hydration.
+      suppressHydrationWarning
     >
       <body>
+        {/* Runs before the body paints: if this tab has already seen the
+            intro, the folio marks must not replay (DESIGN-SPEC §7.1 rule 4). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <IntroGate />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -142,7 +131,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-navy"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-control focus:bg-ink focus:px-4 focus:py-3 focus:text-small focus:font-medium focus:text-on-ink"
           >
             {t('skip_to_content')}
           </a>

@@ -1,188 +1,547 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   AFM Studio, "Kertas": the paper dossier. DESIGN.md is the source of truth;
+   docs/redesign/DESIGN-SPEC.md §2 records the measured values.
+
+   Light-first. Paper is the page, white sheets carry a 1px line border, one
+   ink band is the back cover. Ink is the only action colour. Components use
+   these tokens only: never a hex value, never a Tailwind default colour.
+
+   Keep this @theme block FIRST in the file: scripts/check-content.mjs reads
+   the first `--color-<name>: #xxxxxx` it finds and compares it with
+   lib/brand-colors.ts (the next/og copy of the palette).
+   ========================================================================= */
+
 @theme {
-  /* ------------------------------------------------------------------
-     Brand palette — "the Bound Ledger, opened up" (DESIGN.md). Each colour
-     has one job:
-       navy    the page (archival ink)
-       deck    raised surface for featured rows, panels, cards
-       gold    act here: primary CTA, links, active state
-       clay    the government track marker
-       lagoon  the independent lab marker and "live" status
-       cream   text
-     `navy` keeps its name so existing bg-navy utilities follow the new ink.
-     ------------------------------------------------------------------ */
-  --color-navy: #0A1520;
-  --color-deck: #0F1D2B;
-  --color-deck-2: #14263A;
-  --color-clay: #E07A56;
-  --color-gold: #E0AE52;
-  --color-lagoon: #6FB8AB;
-  --color-cream: #EEE8DC;
+  /* Tailwind's default palette is switched off: only the colours below
+     exist, so a stray bg-white or text-blue-500 compiles to nothing.
+     (transparent, current and inherit keep working; they are not theme
+     colours.) */
+  --color-*: initial;
 
-  /* ------------------------------------------------------------------
-     Semantic text colours. Opaque, with WCAG contrast recorded against the
-     three surfaces (navy / deck / deck-2). 4.5:1 is the floor — prefer these
-     tokens over `text-cream/NN` opacity utilities, which silently fall under
-     it.
-     ------------------------------------------------------------------ */
-  --color-text: #EEE8DC;         /* 15.1 / 14.0 / 12.6 — headings, UI      */
-  --color-text-prose: #CBCCC6;   /* 11.4 / 10.6 /  9.5 — long-form reading */
-  --color-text-muted: #A2ABB0;   /*  7.9 /  7.3 /  6.6 — secondary copy    */
-  --color-text-subtle: #8A949B;  /*  6.0 /  5.5 /  5.0 — the dimmest text  */
-  --color-accent: #E0AE52;       /*  9.1 /  8.4 /  7.6 — gold: links, CTAs */
-  --color-accent-2: #E07A56;     /*  6.2 /  5.8 /  5.2 — clay: government  */
-  --color-accent-3: #6FB8AB;     /*  8.0 /  7.4 /  6.7 — lagoon: lab, live */
+  /* Surfaces */
+  --color-paper: #F3F3F0;        /* page ground                                    */
+  --color-sheet: #FFFFFF;        /* sheets, dialogs, plate ground; always + border  */
+  --color-sunk: #E7E8E4;         /* hover/active rows, chips, kbd, inline code      */
+  --color-band: #16191C;         /* the back cover band, private covers             */
+  --color-band-raised: #1F2327;  /* copy button and chips on the band               */
 
-  /* ------------------------------------------------------------------
-     Borders. Neutral blue-grey hairlines on the ink, so gold only appears
-     where something is actionable.
-       line          section dividers and resting edges
-       line-strong   hover / active / focus edges
-       line-muted    edges inside a raised surface
-       edge*         control borders (inputs, secondary buttons)
-       edge-accent   a gold edge that is doing deliberate work
-     ------------------------------------------------------------------ */
-  --color-line: #1D3045;
-  --color-line-strong: #2B425A;
-  --color-line-muted: #17283A;
-  --color-edge: #2B425A;
-  --color-edge-strong: #3E5873;
-  --color-edge-accent: rgba(224, 174, 82, 0.55);
+  /* Lines (decorative) and control borders (>= 3:1) */
+  --color-line: #D5D7D2;         /* hairlines, sheet borders, plate outlines        */
+  --color-line-strong: #AEB2AC;  /* chip borders, past-role bars, search button     */
+  --color-control: #7E847D;      /* inputs, selects, sheet hover: 3.44 paper / 3.83 sheet / 3.11 sunk */
+  --color-line-band: #343A3F;    /* hairlines on the band                           */
+  --color-control-band: #7D858B; /* control borders on the band: 4.71                */
 
-  /* ------------------------------------------------------------------
-     Type scale — one scale for the whole site. Body text never goes
-     below --text-body (16px); --text-meta (14px) is the floor for
-     functional chips and metadata only, never for prose.
-     ------------------------------------------------------------------ */
-  --text-display: clamp(2.5rem, 6vw, 4.5rem);      /* 40 → 72px  hero h1 */
-  --text-display--line-height: 1.02;
-  --text-h1: clamp(2.25rem, 4.6vw, 3.5rem);        /* 36 → 56px  page h1 */
-  --text-h1--line-height: 1.05;
-  --text-h2: clamp(1.875rem, 3.2vw, 2.375rem);     /* 30 → 38px  section */
-  --text-h2--line-height: 1.15;
-  --text-stat: clamp(2rem, 3.5vw, 2.75rem);        /* 32 → 44px  numerals*/
+  /* Ink and text. Contrast on paper / sheet / sunk (WCAG 2.2) */
+  --color-ink: #111416;          /* 16.64 / 18.49 / 15.03  headings, UI, links, primary fill, focus */
+  --color-ink-hover: #2A2F33;    /* primary button hover fill only                  */
+  --color-on-ink: #FFFFFF;       /* 18.49 on ink: label on the primary button       */
+  --color-prose: #2A2F33;        /* 12.16 / 13.52 / 10.99  long reading             */
+  --color-muted: #4D5458;        /*  6.93 /  7.71 /  6.26  secondary copy           */
+  --color-subtle: #5E666A;       /*  5.27 /  5.86 /  4.76  captions, dt, column heads (dimmest text) */
+  --color-band-text: #F3F3F0;    /* 15.87 on band */
+  --color-band-muted: #B4B9BB;   /*  8.91 on band */
+  --color-band-subtle: #9AA0A3;  /*  6.67 on band */
+
+  /* Markers: an 8px shape next to a word. Never a fill, link or text colour. */
+  --color-gov: #8E2A3B;          /* government: 8px square */
+  --color-lab: #0B6A61;          /* lab: 8px square        */
+  --color-live: #4F6410;         /* live: 8px circle       */
+
+  /* Families. next/font sets --nf-* on <html> (app/fonts.ts). The serif stack
+     order is deliberate, see docs/redesign/01-foundations.md Task 2. */
+  --font-heading: var(--nf-serif, Georgia), "Newsreader Fallback Latin", var(--nf-serif-fallback, Georgia), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--nf-sans, Arial), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--nf-mono, Menlo), ui-monospace, Menlo, monospace;
+
+  /* Type scale, 390 -> 1440px (DESIGN-SPEC §2.5.3). Newsreader sizes use
+     font-heading; Hanken sizes are the default body font. Weight 300 only
+     where the rendered size is >= 48px: name and display switch to 300 in the
+     :root media queries below. Never add font-light by hand. */
+  --text-name: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);          /* 44 -> 88  home h1 (the name) */
+  --text-name--line-height: 0.98;
+  --text-name--letter-spacing: -0.025em;
+  --text-name--font-weight: 400;
+  --text-display: clamp(2.375rem, 1.7rem + 2.75vw, 4rem);     /* 38 -> 64  page h1 */
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 400;
+  --text-claim: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);      /* 26 -> 40  home positioning line */
+  --text-claim--line-height: 1.15;
+  --text-claim--letter-spacing: -0.012em;
+  --text-part: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);      /* 30 -> 44  back-cover question */
+  --text-part--line-height: 1.08;
+  --text-part--letter-spacing: -0.015em;
+  --text-h2: clamp(1.625rem, 1.4rem + 0.95vw, 2.125rem);      /* 26 -> 34  section, chapter, shelf heads */
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.012em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);      /* 22 -> 30  dossier, next card, band links */
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);     /* 19 -> 22  register/list/card titles */
+  --text-h4--line-height: 1.2;
+  --text-h4--letter-spacing: -0.005em;
+  --text-standfirst: clamp(1.25rem, 1.13rem + 0.5vw, 1.5rem); /* 20 -> 24  case tagline */
+  --text-standfirst--line-height: 1.38;
+  --text-result: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);      /* 24 -> 34  at-a-glance result */
+  --text-result--line-height: 1.25;
+  --text-result--letter-spacing: -0.01em;
+  --text-figure: clamp(2rem, 1.7rem + 1.2vw, 2.75rem);        /* 32 -> 44  cover fact */
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.02em;
+  --text-metric: 1.875rem;                                    /* 30  "In numbers" values */
+  --text-metric--line-height: 1;
+  --text-metric--letter-spacing: -0.015em;
+  --text-reg: 1.375rem;                                       /* 22  register number column (18 below lg) */
+  --text-reg--line-height: 1.2;
+  --text-reg--letter-spacing: -0.01em;
+  --text-reading: clamp(1.1875rem, 1.15rem + 0.15vw, 1.25rem);/* 19 -> 20  case prose (DESIGN-SPEC calls it "prose") */
+  --text-reading--line-height: 1.66;
+  --text-decision: 1.25rem;                                   /* 20  ### decision heads (Hanken 600) */
+  --text-decision--line-height: 1.35;
+  --text-decision--font-weight: 600;
+  --text-lead: 1.125rem;                                      /* 18  home sub, back-cover sub */
+  --text-lead--line-height: 1.6;
+  --text-body: 1.0625rem;                                     /* 17  UI copy, decks */
+  --text-body--line-height: 1.6;
+  --text-ui: 1rem;                                            /* 16  buttons, inputs */
+  --text-ui--line-height: 1;
+  --text-ui--font-weight: 500;
+  --text-small: 0.9375rem;                                    /* 15  nav, captions, table cells */
+  --text-small--line-height: 1.45;
+  --text-label: 0.875rem;                                     /* 14  dt, column heads, status. The floor. */
+  --text-label--line-height: 1.35;
+  --text-label--font-weight: 500;
+  --text-code: 0.875rem;                                      /* 14  code (Plex Mono) */
+  --text-code--line-height: 1.6;
+
+  /* Breakpoints added to Tailwind's sm 40rem / md 48rem / lg 64rem / xl 80rem */
+  --breakpoint-nav: 56.25rem;     /*  900  full nav (below: menu)   */
+  --breakpoint-search: 68.75rem;  /* 1100  search label + kbd shown */
+  --breakpoint-claim: 75rem;      /* 1200  home claim on one line   */
+
+  /* Containers. max-w-page px-gutter = 1200px of content + gutters. */
+  --container-page: calc(75rem + 2 * var(--spacing-gutter));
+  --container-doc: 48rem;         /* 768  CV sheet, document pages */
+  --container-measure: 40rem;     /* 640  prose width; never max-w-prose for new code */
+
+  /* Spacing tokens (Tailwind's 4px scale stays: 1 2 3 4 6 8 12 16 24 32) */
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);     /* 20 -> 48 */
+  --spacing-col-gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);      /* 12-column gap: gap-x-col-gap */
+  --spacing-section: clamp(4rem, 2.8rem + 4.6vw, 6.5rem);     /* 64 -> 104 between sections */
+  --spacing-section-tight: clamp(3rem, 2.2rem + 3vw, 4.5rem); /* 48 -> 72 */
+  --spacing-stack: 3rem;
+  --spacing-touch: 2.75rem;       /* 44px: min-h-touch / min-w-touch on every control */
+  --spacing-tagrow: 3.75rem;
+  --spacing-header: var(--header-h);  /* h-header, top-header */
+  --spacing-page-top: 7rem;       /* clears today's fixed header; phase 3 sets 3rem when the header becomes sticky */
+  --spacing-hero-top: 8rem;       /* idem, phase 3 sets 4rem */
+
+  /* Radii. Plates, covers, sheets and the band are square. */
+  --radius-control: 2px;          /* buttons, inputs, chips, kbd */
+  --radius-dialog: 4px;           /* ⌘K, lightbox, filter sheet  */
+
+  /* Motion. Durations are plain :root variables below (no Tailwind namespace):
+     use duration-(--dur-hover) in markup. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);   /* state, hover, morph */
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1); /* arriving             */
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);  /* leaving              */
+  --default-transition-duration: 180ms;          /* retimes every transition-* utility */
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  --animate-rise: rise var(--dur-state) var(--ease-enter) both;
+}
+
+/* -------------------------------------------------------------------------
+   ALIASES, ONE RELEASE ONLY (DESIGN-SPEC §2.3). They keep every unmigrated
+   bg-navy / text-gold / border-edge / text-text-muted legible. Never write an
+   old name in new code. The last redesign phase deletes this block.
+   ------------------------------------------------------------------------- */
+@theme {
+  --color-navy: var(--color-paper);
+  --color-deck: var(--color-sheet);
+  --color-deck-2: var(--color-sunk);
+  --color-cream: var(--color-ink);
+  --color-gold: var(--color-ink);
+  --color-clay: var(--color-gov);
+  --color-lagoon: var(--color-lab);
+  --color-text: var(--color-ink);
+  --color-text-prose: var(--color-prose);
+  --color-text-muted: var(--color-muted);
+  --color-text-subtle: var(--color-subtle);
+  --color-accent: var(--color-ink);
+  --color-accent-2: var(--color-gov);
+  --color-accent-3: var(--color-lab);
+  --color-line-muted: var(--color-line);
+  --color-edge: var(--color-control);
+  --color-edge-strong: var(--color-ink);
+  --color-edge-accent: var(--color-ink);
+
+  --text-h1: var(--text-display);
+  --text-h1--line-height: 1.03;
+  --text-h1--letter-spacing: -0.02em;
+  --text-stat: var(--text-figure);
   --text-stat--line-height: 1;
-  --text-h3: 1.375rem;                             /* 22px  card / step  */
-  --text-h3--line-height: 1.3;
-  --text-lead: 1.125rem;                           /* 18px  hero sub     */
-  --text-lead--line-height: 1.65;
-  --text-body: 1rem;                               /* 16px  body floor   */
-  --text-body--line-height: 1.7;
-  --text-meta: 0.875rem;                           /* 14px  chips, labels*/
-  --text-meta--line-height: 1.45;
+  --text-meta: var(--text-label);
+  --text-meta--line-height: 1.35;
 
-  /* ------------------------------------------------------------------
-     Measures. Three, each with a job, so container width is a reading
-     decision rather than a per-page guess:
-       page   — shells and card grids
-       doc    — document-like pages that mix prose with tabular data
-       prose  — running prose; ~80 characters at the body size
-     ------------------------------------------------------------------ */
-  --container-page: 72rem;        /* 1152px */
-  --container-doc: 48rem;         /*  768px */
-  --container-prose: 42rem;       /*  672px */
-
-  /* ------------------------------------------------------------------
-     Spacing scale — vertical rhythm. `section` is the default band;
-     `section-tight` is for supporting sections that should read as
-     secondary to the primary ones.
-     Names here must not collide with a CSS display keyword: the `inline-*`
-     namespace maps to inline-size, so a token named `block` would generate an
-     `inline-block` width utility that overrides Tailwind's display one.
-     ------------------------------------------------------------------ */
-  --spacing-touch: 2.75rem;       /*  44px — minimum interactive target
-                                     (WCAG 2.5.5 AAA). Applied as min-height
-                                     on controls, so it enlarges the hit area
-                                     without changing type or padding scale. */
-  --spacing-tagrow: 3.75rem;      /*  60px — two chip rows + gap; keeps card
-                                     titles aligned when tags wrap        */
-  --spacing-page-top: 7rem;       /* 112px — clears the 64px fixed header  */
-  --spacing-hero-top: 8rem;       /* 128px — the home hero gets extra air  */
-  --spacing-section: 6rem;        /*  96px */
-  --spacing-section-tight: 4.5rem;/*  72px */
-  --spacing-stack: 3rem;          /*  48px — gap below a section heading */
-  --spacing-gutter: 1.5rem;       /*  24px */
-
-  /* Radii. Controls stay tight; media and panels are softer so screenshots
-     read as products rather than thumbnails. */
-  --radius-control: 0.5rem;       /*  8px — buttons, inputs, chips      */
-  --radius-media: 0.75rem;        /* 12px — screenshots, panels, cards  */
-
-  /* Typography — CSS vars injected by next/font on <html> */
-  --font-heading: var(--font-fraunces), Lora, Georgia, serif;
-  --font-sans: var(--font-geist), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
+  --container-prose: var(--container-measure);
+  --radius-media: 0px;            /* screenshots and panels are square now */
 }
 
-html {
-  background-color: var(--color-navy);
-  scroll-behavior: smooth;
+/* -------------------------------------------------------------------------
+   Runtime variables. The --dur-* names are what markup and later phases use
+   (duration-(--dur-state)). --gutter, --section… mirror the @theme spacing
+   so DESIGN-SPEC snippets like px-(--gutter) work unchanged.
+   ------------------------------------------------------------------------- */
+:root {
+  --header-h: 4rem;
+  --gutter: var(--spacing-gutter);
+  --col-gap: var(--spacing-col-gap);
+  --section: var(--spacing-section);
+  --measure: var(--container-measure);
+  --touch: var(--spacing-touch);
+
+  --dur-press: 120ms;     /* press feedback                          */
+  --dur-swap: 120ms;      /* preview plate: the incoming layer fades */
+  --dur-hover: 180ms;     /* hover colour/border, arrow, mark        */
+  --dur-state: 220ms;     /* dialogs in, tabs, toggles, rise         */
+  --dur-exit: 160ms;      /* anything leaving                        */
+  --dur-move: 320ms;      /* sheet, backdrop, reflow moves           */
+  --dur-morph: 460ms;     /* screenshot travels into its case study  */
+  --dur-register: 720ms;  /* folio marks settle (once per tab)       */
+  --dur-develop: 900ms;   /* below-the-fold screenshots develop      */
+  --swap-intent: 80ms;    /* hover-intent debounce, read by lib/use-swap.ts */
+}
+@media (max-width: 39.999rem) {
+  :root { --header-h: 3.75rem; }
+}
+/* Newsreader 300 only where it renders at >= 48px. */
+@media (min-width: 30rem) {
+  :root { --text-name--font-weight: 300; }
+}
+@media (min-width: 47.5rem) {
+  :root { --text-display--font-weight: 300; }
 }
 
-/* Visible keyboard focus ring across interactive elements */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+/* Metric-matched fallback for Newsreader while it loads (numbers from
+   next/font's capsize data for Newsreader on Times New Roman). Limited to the
+   Latin range on purpose: a glyph Newsreader lacks (Greek, ḥ, ẓ) must skip
+   this face and reach Source Serif 4 next in --font-heading. */
+@font-face {
+  font-family: "Newsreader Fallback Latin";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Scroll-driven entrance animation — progressive enhancement only.
-   Browsers without animation-timeline support show content normally;
-   users who prefer reduced motion get no animation at all. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 22%;
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-paper);
+    scroll-behavior: smooth; /* navigation jumps: <html data-scroll-behavior="smooth"> (phase 0) */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    font-synthesis: none;    /* never fake bold or italic */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+  /* One focus ring for everything. Layered, so a focus-visible:* utility can
+     still refine it. Never outline-none without a replacement (DESIGN-SPEC §10). */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  [data-tone="band"] :focus-visible {
+    outline-color: var(--color-band-text);
+  }
+  .font-heading {
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  kbd {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: 500;
+    color: var(--color-muted);
+    background-color: var(--color-sunk);
+    border-radius: var(--radius-control);
+    padding: 0.125rem 0.375rem;
+  }
+}
+
+/* ------------------------------------------------------------ keyframes
+   `from` only: each element's own style is the end state, so with motion
+   off, JS off or no support the page is complete. */
+@keyframes register { from { opacity: 0; translate: var(--rx) var(--ry); } }
+@keyframes rise     { from { opacity: 0; translate: 0 4px; } }
+@keyframes fade-in  { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes grow-x   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ------------------------------------------------------------ pattern
+   The folio marks tile (public/images/patterns/folio.svg, 240×240: four
+   120-unit cells, one with a registration target). Always on an aria-hidden,
+   empty element with an opacity-* and a text colour; never behind text,
+   metrics or screenshots; never animated; never background-attachment: fixed.
+   --tile sets the size of the 2×2 tile (default 12rem = 6rem cells);
+   --seed offsets it (PrivateCover derives it from the slug). */
+@utility pattern-folio {
+  position: absolute;
+  pointer-events: none;
+  background-color: currentColor;
+  -webkit-mask: url("/images/patterns/folio.svg") var(--seed, 0 0) / var(--tile, 12rem) var(--tile, 12rem) repeat;
+  mask: url("/images/patterns/folio.svg") var(--seed, 0 0) / var(--tile, 12rem) var(--tile, 12rem) repeat;
+}
+
+@layer components {
+  /* ---------------------------------------------------- folio marks
+     The four corner brackets of the logo, as printer's crop marks around a
+     plate. <FolioMarks> renders four empty spans; the parent is relative and
+     must not clip. */
+  .fm {
+    position: absolute;
+    width: 1.125rem;
+    height: 1.125rem;
+    pointer-events: none;
+    color: var(--color-ink);
+    border: 0 solid currentColor;
+  }
+  .fm-tl { left: -0.875rem; top: -0.875rem; border-top-width: 1.25px; border-left-width: 1.25px; --rx: -0.625rem; --ry: -0.625rem; }
+  .fm-tr { right: -0.875rem; top: -0.875rem; border-top-width: 1.25px; border-right-width: 1.25px; --rx: 0.625rem; --ry: -0.625rem; }
+  .fm-bl { left: -0.875rem; bottom: -0.875rem; border-bottom-width: 1.25px; border-left-width: 1.25px; --rx: -0.625rem; --ry: 0.625rem; }
+  .fm-br { right: -0.875rem; bottom: -0.875rem; border-bottom-width: 1.25px; border-right-width: 1.25px; --rx: 0.625rem; --ry: 0.625rem; }
+  .fm-band { color: var(--color-band-text); }
+
+  /* mark: on cards the brackets are hidden at rest, then fade in and step
+     4px inward on hover or keyboard focus of the .group card. */
+  .fm-hover {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0;
+    translate: calc(var(--rx) * 0.4) calc(var(--ry) * 0.4);
+    transition:
+      opacity var(--dur-hover) var(--ease-standard),
+      translate var(--dur-hover) var(--ease-standard);
+  }
+  .fm-hover.fm-tl, .fm-hover.fm-bl { left: -0.625rem; }
+  .fm-hover.fm-tr, .fm-hover.fm-br { right: -0.625rem; }
+  .fm-hover.fm-tl, .fm-hover.fm-tr { top: -0.625rem; }
+  .fm-hover.fm-bl, .fm-hover.fm-br { bottom: -0.625rem; }
+  .group:hover .fm-hover,
+  .group:focus-within .fm-hover { opacity: 1; translate: 0 0; }
+  @media (max-width: 39.999rem) {
+    .fm-hover, .fm-sm-hide { display: none; }
+  }
+
+  /* register: the four marks settle onto the plate, once per tab session
+     (<html data-intro="seen"> is set by lib/intro.ts + IntroGate). */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-intro="seen"]) .fm-register { animation: register var(--dur-register) var(--ease-enter) 140ms both; }
+    html:not([data-intro="seen"]) .fm-register.fm-tr { animation-delay: 190ms; }
+    html:not([data-intro="seen"]) .fm-register.fm-br { animation-delay: 240ms; }
+    html:not([data-intro="seen"]) .fm-register.fm-bl { animation-delay: 290ms; }
+  }
+
+  /* The brand mark's own brackets (components/BrandMark.tsx, register prop):
+     used once, on the 404. SVG user units, so the offsets are px. */
+  .bm-tl { --rx: -6px; --ry: -6px; }
+  .bm-tr { --rx: 6px; --ry: -6px; }
+  .bm-bl { --rx: -6px; --ry: 6px; }
+  .bm-br { --rx: 6px; --ry: 6px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bm-register .bm-b { animation: register var(--dur-register) var(--ease-enter) 140ms both; }
+    .bm-register .bm-tr { animation-delay: 190ms; }
+    .bm-register .bm-br { animation-delay: 240ms; }
+    .bm-register .bm-bl { animation-delay: 290ms; }
+  }
+
+  /* ---------------------------------------------------- develop
+     Below-the-fold screenshots develop once. components/Reveal.tsx arms only
+     elements whose top is below 88% of the viewport after hydration, so
+     nothing visible ever disappears. The frame stays; its one child (the
+     image) develops. NEVER on the h1, the LCP image or any button. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="armed"] > * { opacity: 0; scale: 1.025; }
+    [data-reveal="shown"] > * {
+      transition:
+        opacity var(--dur-develop) var(--ease-enter),
+        scale var(--dur-develop) var(--ease-enter);
     }
   }
-}
 
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
+  /* ---------------------------------------------------- arrows
+     Only on "Read the case study"-style text links, the next card (→) and
+     the back/previous link (←). Rows, tiles, buttons and maps have none. */
+  .arrow, .arrow-back {
+    display: inline-block;
+    transition: translate var(--dur-hover) var(--ease-standard);
   }
-  to {
+  .group:hover .arrow, .group:focus-visible .arrow { translate: 3px 0; }
+  .group:hover .arrow-back, .group:focus-visible .arrow-back { translate: -3px 0; }
+
+  /* ---------------------------------------------------- condense
+     Header hairline fades in over the first 96px of scroll (phase 3 puts
+     .site-header on the header). Height never changes. Without support the
+     hairline is simply always there. */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background-color: var(--color-line);
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::after {
+        animation: fade-in linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 96px;
+      }
+    }
+  }
+  .site-header[data-menu-open]::after { animation: none; opacity: 1; }
+
+  /* ---------------------------------------------------- swap + tick
+     Home preview plate and /work dossier (lib/use-swap.ts, a later phase):
+     only the incoming layer fades; the active row's 2px ink rule grows. */
+  .preview__layer { transition: opacity var(--dur-swap) var(--ease-standard); }
+  .preview__layer.is-entering { opacity: 0; }
+  .row-tick::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 2px;
+    background-color: var(--color-ink);
+    transform: scaleY(0);
+    transition: transform var(--dur-state) var(--ease-standard);
+  }
+  .row-tick[data-active]::before { transform: scaleY(1); }
+
+  /* ---------------------------------------------------- running head (case studies) */
+  .running {
+    translate: 0 -110%;
+    visibility: hidden;
+    transition: translate 240ms var(--ease-standard), visibility 0s linear 240ms;
+  }
+  .running[data-on] {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate 240ms var(--ease-standard), visibility 0s;
+  }
+  .running .progress { transform-origin: 0 50%; transform: scaleX(0); }
+  @supports (animation-timeline: scroll()) {
+    .running .progress { animation: grow-x linear both; animation-timeline: scroll(root block); }
+  }
+  @supports not (animation-timeline: scroll()) {
+    .running .progress { display: none; }
+  }
+
+  /* ---------------------------------------------------- pop: <dialog>s
+     Geometry pinned in BOTH states (Safari/Firefox drop a closing dialog out
+     of the top layer at once). data-instant: opened from the keyboard, so no
+     transition at all (DESIGN-SPEC §7.1 rule 7). */
+  .pop {
+    position: fixed;
+    inset: 12vh 0 auto 0;
+    margin-inline: auto;
     opacity: 1;
-    transform: none;
+    scale: 1;
+    transition:
+      opacity var(--dur-state) var(--ease-enter),
+      scale var(--dur-state) var(--ease-enter),
+      display var(--dur-state) allow-discrete,
+      overlay var(--dur-state) allow-discrete;
   }
-}
-
-/* Entrance animations — on-load for the hero (above the fold). Everything is
-   gated behind prefers-reduced-motion so opt-out users see the final state. */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  .anim-fade-up {
+  .pop:not([open]) {
     opacity: 0;
-    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    scale: 0.98;
+    pointer-events: none;
+    transition-duration: var(--dur-exit);
+    transition-timing-function: var(--ease-exit);
   }
-  .anim-delay-1 { animation-delay: 0.08s; }
-  .anim-delay-2 { animation-delay: 0.16s; }
-  .anim-delay-3 { animation-delay: 0.24s; }
+  @starting-style {
+    .pop[open] { opacity: 0; scale: 0.98; }
+  }
+  .pop::backdrop {
+    background-color: color-mix(in srgb, var(--color-paper) 0%, transparent);
+    transition:
+      background-color var(--dur-move) var(--ease-standard),
+      display var(--dur-move) allow-discrete,
+      overlay var(--dur-move) allow-discrete;
+  }
+  .pop[open]::backdrop { background-color: color-mix(in srgb, var(--color-paper) 80%, transparent); }
+  @starting-style {
+    .pop[open]::backdrop { background-color: color-mix(in srgb, var(--color-paper) 0%, transparent); }
+  }
+  .pop[data-instant], .pop[data-instant]::backdrop { transition: none; }
+
+  /* ---------------------------------------------------- sheet: mobile menu, enter only */
+  #mobile-nav {
+    transition:
+      opacity var(--dur-move) var(--ease-enter),
+      translate var(--dur-move) var(--ease-enter);
+  }
+  @starting-style {
+    #mobile-nav { opacity: 0; translate: 0 -8px; }
+  }
+
+  /* ---------------------------------------------------- disclose: Under the hood */
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] > .disclose-body { animation: var(--animate-rise); }
+  }
+
+  /* ---------------------------------------------------- LEGACY, until phase 3
+     The current Header's nav underline (phase 0 version). Phase 3 replaces
+     the header and deletes this block. */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background-color: var(--color-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-hover) var(--ease-standard);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after { transform: scaleX(1); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* View transitions: a project's screenshot morphs from its card (or feature
-   row) into the case study header. Everything else swaps instantly. */
+/* ------------------------------------------------------------ view transitions
+   React <ViewTransition name="shot-<slug>" share="morph" default="none">
+   (next.config experimental.viewTransition). Only the clicked screenshot
+   travels; the old page leaves in 160ms; the header never moves. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: var(--dur-exit) var(--ease-exit) both fade-out; }
 ::view-transition-group(.morph) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-duration: var(--dur-morph);
+  animation-timing-function: var(--ease-standard);
 }
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
@@ -190,76 +549,68 @@ button:focus-visible {
   object-fit: cover;
   object-position: top;
 }
+/* The header (phase 3 names it site-header) is the fixed reference point. */
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+/* Keyboard navigation (⌘K) passes transitionTypes: ['instant']: no fade. */
+:root:active-view-transition-type(instant)::view-transition-old(root) { animation: none; }
+/* reflow (/lab filters, a later phase) */
+::view-transition-group(.reflow-move) {
+  animation-duration: var(--dur-move);
+  animation-timing-function: var(--ease-standard);
+}
+::view-transition-old(.reflow-out) { animation: var(--dur-exit) var(--ease-exit) both fade-out; }
+::view-transition-new(.reflow-in) { animation: var(--dur-state) var(--ease-enter) 80ms both fade-in; }
+
+/* ------------------------------------------------------------ reduced motion
+   The final state at first paint. Durations stay a hair above zero so
+   transitionend/animationend still fire. Scroll-linked state (header
+   hairline, reading rule) keeps working: the user's own scroll drives it. */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
   }
+  .fm-hover { translate: 0 0; } /* marks appear in place, no step */
 }
 
-/* Fraunces at display sizes: optical sizing on, the soft cut, slightly tight
-   tracking. Weight comes from the utility class (400 by default). In the base
-   layer so a tracking-* utility can still override it. */
-@layer base {
-  .font-heading {
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 50;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-}
-
-body {
-  background-color: var(--color-navy);
-  color: var(--color-text);
-  font-family: var(--font-geist), "Inter", system-ui, sans-serif;
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Animated gold underline for header nav links (hover + active page). */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  height: 1px;
-  background-color: var(--color-gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-.nav-link:hover::after,
-.nav-link[aria-current]::after {
-  transform: scaleX(1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-link::after {
-    transition: none;
-  }
-}
-
-/* ------------------------------------------------------------------------
-   Print — for the prospect who likes what they read and forwards it to
-   someone who will never visit the site. Dark-on-paper is unreadable and
-   burns ink, so print inverts to black-on-white; this is a print sheet, not
-   a light theme, and it never applies on screen.
-   ------------------------------------------------------------------------ */
+/* ------------------------------------------------------------ print
+   For the reader who forwards a page to someone who will never visit. The
+   tokens flip to black on white, so every surface follows, including the
+   band. Never applies on screen. */
 @media print {
   :root {
-    --color-text: #000;
-    --color-text-muted: #333;
-    --color-text-subtle: #555;
-    --color-accent: #7a5a1c;
-    --color-accent-2: #8c3d1e;
+    --color-paper: #fff;
+    --color-sheet: #fff;
+    --color-sunk: #fff;
+    --color-band: #fff;
+    --color-band-raised: #fff;
     --color-line: #bbb;
     --color-line-strong: #888;
+    --color-control: #888;
+    --color-line-band: #bbb;
+    --color-control-band: #888;
+    --color-ink: #000;
+    --color-ink-hover: #000;
+    --color-on-ink: #000;
+    --color-prose: #111;
+    --color-muted: #333;
+    --color-subtle: #555;
+    --color-band-text: #000;
+    --color-band-muted: #333;
+    --color-band-subtle: #555;
   }
 
   html,
@@ -270,11 +621,13 @@ body {
   }
 
   /* The site's own chrome isn't useful on paper. Only the site header and
-     footer: a page's <header> (the CV's name and contacts, a case study's
-     title) must print. */
+     footer: a page's own <header> (the CV's name block, a case study's title)
+     must print. */
   #site-header,
   #site-footer,
-  .print-hide {
+  [data-site-chrome],
+  .print-hide,
+  .running {
     display: none !important;
   }
 
@@ -283,35 +636,34 @@ body {
     padding-top: 0 !important;
   }
 
-  /* Flatten dark surfaces and brand fills to ink. */
-  [class*='bg-navy'],
-  [class*='bg-deck'],
-  [class*='bg-gold'],
-  [class*='bg-cream'] {
+  /* A filled ink button would print as a black slab: print an outline. */
+  [class*='bg-ink'],
+  [class*='bg-gold'] {
     background: transparent !important;
     color: #000 !important;
+    border: 1px solid #000 !important;
+  }
+  [class*='bg-navy'],
+  [class*='bg-deck'],
+  [class*='bg-cream'],
+  [class*='bg-band'] {
+    background: transparent !important;
   }
 
-  [class*='text-cream'],
-  [class*='text-gold'],
-  [class*='text-accent'],
-  [class*='text-text-'] {
-    color: #000 !important;
-  }
-
-  [class*='border-'] {
-    border-color: #bbb !important;
-  }
-
-  /* Entrance animations would print mid-fade. */
-  .reveal,
-  .anim-fade-up {
+  /* Nothing mid-flight on paper; crop marks are screen furniture. */
+  [data-reveal],
+  [data-reveal] > * {
     animation: none !important;
+    transition: none !important;
     opacity: 1 !important;
-    transform: none !important;
+    scale: none !important;
+    translate: none !important;
+  }
+  .fm {
+    display: none !important;
   }
 
-  /* Spend the paper on content, not on editorial whitespace. */
+  /* Spend the paper on content, not on whitespace. */
   section,
   [class*='py-section'] {
     padding-top: 1rem !important;
@@ -338,93 +690,116 @@ body {
     color: #555;
     word-break: break-all;
   }
-
   .print-no-href a::after {
     content: none !important;
   }
 }
 
-/* MDX prose styles for case study content — tokens only, no literals, so
-   this block can never drift from the scale defined in @theme. */
+/* ------------------------------------------------------------ case-study prose
+   Structure unchanged until the case-study phase rebuilds it (Newsreader
+   reading size, hanging chapter heads). Tokens only. */
 .prose-case-study {
-  color: var(--color-text);
+  color: var(--color-ink);
   font-size: var(--text-body);
 }
-
 .prose-case-study > h2:first-child {
   margin-top: 0;
 }
-
 .prose-case-study h2 {
   font-family: var(--font-heading);
   font-size: var(--text-h2);
   line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
   font-weight: 400;
-  font-variation-settings: "SOFT" 50;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
+  color: var(--color-ink);
   margin-top: 3.5rem;
   margin-bottom: 1.25rem;
 }
-
-/* Anchor jumps (TOC) should clear the fixed header. */
 .prose-case-study h2,
 .prose-case-study h3 {
   scroll-margin-top: 6rem;
 }
-
-/* Lead-in: style the first body paragraph as an editorial lead. */
 .prose-case-study > h2:first-of-type + p {
   font-size: var(--text-lead);
   line-height: var(--text-lead--line-height);
-  color: var(--color-text);
+  color: var(--color-ink);
 }
-
 .prose-case-study h3 {
   font-family: var(--font-sans);
-  font-size: var(--text-lead);
+  font-size: var(--text-decision);
+  line-height: var(--text-decision--line-height);
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-ink);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
-
 .prose-case-study p {
   line-height: var(--text-body--line-height);
   margin-bottom: 1.25rem;
-  color: var(--color-text-prose);
+  color: var(--color-prose);
 }
-
 .prose-case-study ul {
   margin-bottom: 1.25rem;
   padding-left: 1.5rem;
   list-style-type: disc;
 }
-
 .prose-case-study ul li {
   line-height: var(--text-body--line-height);
-  color: var(--color-text-prose);
+  color: var(--color-prose);
   margin-bottom: 0.375rem;
 }
-
 .prose-case-study strong {
-  color: var(--color-text);
+  color: var(--color-ink);
   font-weight: 600;
 }
-
+/* Italic only inside case studies, from the lazy Newsreader italic file
+   (app/[locale]/work/[slug]/fonts.ts). Elsewhere font-synthesis: none keeps
+   an <em> upright rather than faking a slant. */
+.prose-case-study em,
+.prose-case-study i,
+.tr {
+  font-family: var(--nf-serif-italic, Georgia), var(--nf-serif-fallback, Georgia), Georgia, serif;
+  font-style: italic;
+}
 .prose-case-study code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background-color: var(--color-deck-2);
-  color: var(--color-text);
+  background-color: var(--color-sunk);
+  color: var(--color-ink);
   padding: 0.125rem 0.375rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
 }
-
 .prose-case-study blockquote {
-  border-left: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-ink);
   padding-left: 1rem;
-  color: var(--color-text-muted);
-  font-style: italic;
+  color: var(--color-muted);
   margin: 1.5rem 0;
 }
+
+/* =========================================================================
+   ALTERNATE PALETTE "Tinta" (ink & bone). A drop-in for the owner who wants
+   the site dark. NOT a theme toggle: one palette ships.
+
+   To switch: replace the 22 colour lines in the first @theme block (paper …
+   live) with the lines below, then
+   - in @layer base: html { color-scheme: dark; }  and
+     ::selection { background-color: #3A4048; color: #EEEBE5; }
+   - in app/[locale]/layout.tsx: viewport themeColor '#0E1114', colorScheme 'dark'
+   - folio-mark opacities: use the Tinta column of DESIGN-SPEC §4.3
+   - leave lib/brand-colors.ts alone (share images and print stay Kertas) and
+     add the 12 names it lists to scripts/check-content.mjs's skip list.
+   All pairings are checked in DESIGN-SPEC §2.2 (=== TINTA ===).
+
+   --color-paper: #0E1114;        --color-ink: #EEEBE5;
+   --color-sheet: #191D22;        --color-ink-hover: #FFFFFF;
+   --color-sunk: #23292F;         --color-on-ink: #0E1114;
+   --color-band: #07090B;         --color-prose: #C9CAC7;
+   --color-band-raised: #14181C;  --color-muted: #A3A7AA;
+   --color-line: #2A3036;         --color-subtle: #8F9498;
+   --color-line-strong: #3A4148;  --color-band-text: #EEEBE5;
+   --color-control: #6E7781;      --color-band-muted: #B4B9BB;
+   --color-line-band: #262B30;    --color-band-subtle: #9AA0A3;
+   --color-control-band: #6E7781; --color-gov: #E46A85;
+                                  --color-lab: #72BBAE;
+                                  --color-live: #A9D677;
+   ========================================================================= */
