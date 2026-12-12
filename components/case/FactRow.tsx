@@ -16,7 +16,7 @@ interface Action {
 /**
  * The case-study masthead facts (DESIGN-SPEC §5.11): Status · Primary users ·
  * My role · Built, then the actions. Every action leads somewhere real: no
- * button for a missing URL, no GitHub button for a private repo, no ↗ glyphs,
+ * button for a missing URL, no GitHub button for a private repo, no external-link glyphs,
  * and at most one filled button (only for a public live site).
  */
 export default async function FactRow({ project, locale }: { project: Project; locale: string }) {

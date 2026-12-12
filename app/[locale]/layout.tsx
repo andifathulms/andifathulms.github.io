@@ -76,7 +76,7 @@ export default async function LocaleLayout({
   // will throw MISSING_MESSAGE at runtime. Current readers:
   //   nav, a11y   Header, LocaleSwitcher      (every page)
   //   work        LabBrowser                  (/lab)
-  //   case_study  ScreenshotGallery           (case studies)
+  //   case_study  none since 06 (case-study client parts get strings as props)
   //   palette     CommandPalette              (every page)
   //   cover       PrivateCover (inside lab cards)
   //   lab         LabBrowser                  (/lab)
