@@ -41,9 +41,9 @@ export default function Footer() {
             <p className="mb-4 font-mono text-xs uppercase tracking-widest text-text-subtle">
               {t('links_title')}
             </p>
-            <nav className="flex flex-col gap-2.5">
+            <nav aria-label={t('links_title')} className="flex flex-col">
               {pages.map(({ href, label }) => (
-                <Link key={href} href={href} className="w-fit text-sm text-text-muted transition-colors hover:text-cream">
+                <Link key={href} href={href} className="inline-flex min-h-touch w-fit items-center text-sm text-text-muted transition-colors hover:text-cream">
                   {label}
                 </Link>
               ))}
@@ -54,14 +54,14 @@ export default function Footer() {
             <p className="mb-4 font-mono text-xs uppercase tracking-widest text-text-subtle">
               {t('social_title')}
             </p>
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col">
               {SOCIALS.map(({ href, label }) => (
                 <a
                   key={href}
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="w-fit text-sm text-text-muted transition-colors hover:text-cream"
+                  className="inline-flex min-h-touch w-fit items-center text-sm text-text-muted transition-colors hover:text-cream"
                 >
                   {label}
                 </a>

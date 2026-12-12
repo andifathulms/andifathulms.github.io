@@ -106,7 +106,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
       <div className="max-w-page mx-auto px-gutter h-16 flex items-center">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 font-heading text-lead font-normal text-cream transition-colors hover:text-gold"
+          className="group flex min-h-touch items-center gap-2.5 font-heading text-lead font-normal text-cream transition-colors hover:text-gold"
           aria-label="AFM Studio — Andi Fathul Mukminin"
         >
           <Image
@@ -141,7 +141,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
           <Link
             href="/contact"
             aria-current={contactActive ? 'page' : undefined}
-            className="inline-flex h-9 items-center rounded-control bg-gold px-4 text-sm font-medium text-navy transition-colors hover:bg-gold/90"
+            className="inline-flex min-h-touch items-center rounded-control bg-gold px-4 text-sm font-medium text-navy transition-colors hover:bg-gold/90"
           >
             {t('contact')}
           </Link>
@@ -154,7 +154,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
           <CommandPalette projects={projects} pages={palettePages} />
         <button
           ref={toggleRef}
-          className="md:hidden rounded text-text-muted hover:text-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded text-text-muted hover:text-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? ta('close_menu') : ta('open_menu')}
           aria-expanded={menuOpen}

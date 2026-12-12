@@ -139,7 +139,7 @@ export default function CommandPalette({
         type="button"
         onClick={open}
         aria-label={t('open')}
-        className="inline-flex h-9 items-center gap-2 rounded-control border border-line-strong px-2.5 text-sm text-text-muted transition-colors hover:border-edge-strong hover:text-cream"
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-line-strong px-2.5 text-sm text-text-muted transition-colors hover:border-edge-strong hover:text-cream"
       >
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.4" />

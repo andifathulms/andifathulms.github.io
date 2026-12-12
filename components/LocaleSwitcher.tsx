@@ -41,8 +41,8 @@ export default function LocaleSwitcher() {
               aria-label={current ? language : ta('switch_to', { language })}
               className={
                 current
-                  ? 'min-h-touch inline-flex items-center px-1 text-gold font-medium'
-                  : 'min-h-touch inline-flex items-center px-1 text-text-subtle hover:text-cream transition-colors'
+                  ? 'min-h-touch min-w-touch inline-flex items-center justify-center px-1 text-gold font-medium'
+                  : 'min-h-touch min-w-touch inline-flex items-center justify-center px-1 text-text-subtle hover:text-cream transition-colors'
               }
             >
               {l.toUpperCase()}
