@@ -257,7 +257,7 @@
     "title": "CV",
     "meta_description": "Curriculum vitae of Andi Fathul Mukminin, fullstack developer at Otorita IKN.",
     "summary_title": "Summary",
-    "summary": "Fullstack developer and civil servant at Otorita IKN, building government systems for Indonesia's new capital. I take projects from a written spec to production: requirements, architecture, backend, frontend and deployment. {government} government systems and {lab} independent projects, {live} of them live.",
+    "summary": "Fullstack developer and civil servant at Otorita IKN, building government systems for Indonesia's new capital. I take projects from a written spec to production: requirements, architecture, backend, frontend and deployment. I’ve built {total} projects: {government} government systems and {lab} independent ones. {live} of the {total} are live.",
     "experience_title": "Experience",
     "lab_title": "Selected independent projects",
     "lab_more": "{count} more in the lab",

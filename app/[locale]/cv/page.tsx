@@ -81,7 +81,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
         </header>
 
         <CvSection title={t('summary_title')}>
-          <p>{t('summary', { government: stats.government, lab: stats.independent, live: stats.live })}</p>
+          <p>{t('summary', { total: stats.total, government: stats.government, lab: stats.independent, live: stats.live })}</p>
         </CvSection>
 
         <CvSection title={t('experience_title')}>
