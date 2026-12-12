@@ -24,12 +24,12 @@ export default function StackUsageList({
         >
           <StackIcon
             name={tech.name}
-            className="h-5 w-5 flex-shrink-0 text-text-subtle transition-colors group-hover:text-gold"
+            className="h-5 w-5 flex-shrink-0 text-subtle transition-colors group-hover:text-ink"
           />
-          <span className="text-body text-text-muted transition-colors group-hover:text-cream">
+          <span className="text-body text-muted transition-colors group-hover:text-ink">
             {tech.name}
           </span>
-          <span className="ml-auto font-mono text-meta text-text-subtle">{countLabel(tech.count)}</span>
+          <span className="ml-auto font-mono text-meta text-subtle">{countLabel(tech.count)}</span>
         </Link>
       ))}
     </div>

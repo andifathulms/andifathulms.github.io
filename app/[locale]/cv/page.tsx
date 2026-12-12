@@ -28,7 +28,7 @@ export async function generateMetadata({
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-5 border-b border-line pb-2 font-mono text-xs uppercase tracking-widest text-text-subtle">
+    <h2 className="mb-5 border-b border-line pb-2 font-mono text-xs uppercase tracking-widest text-subtle">
       {children}
     </h2>
   );
@@ -38,13 +38,13 @@ function ProjectLine({ project }: { project: ProjectMeta }) {
   return (
     <li className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
       <div>
-        <Link href={`/work/${project.slug}`} className="font-medium text-cream hover:text-gold">
+        <Link href={`/work/${project.slug}`} className="font-medium text-ink hover:text-ink">
           {project.title}
         </Link>
-        <p className="text-text-muted">{project.tagline}</p>
-        <p className="mt-1 text-sm text-text-subtle">{project.techStack.slice(0, 5).join(' · ')}</p>
+        <p className="text-muted">{project.tagline}</p>
+        <p className="mt-1 text-sm text-subtle">{project.techStack.slice(0, 5).join(' · ')}</p>
       </div>
-      <p className="font-mono text-xs text-text-subtle sm:text-right">{project.timeframe}</p>
+      <p className="font-mono text-xs text-subtle sm:text-right">{project.timeframe}</p>
     </li>
   );
 }
@@ -100,8 +100,8 @@ export default async function CvPage({
       <article className="mx-auto max-w-doc">
         <header className="mb-12 flex flex-wrap items-start justify-between gap-6 border-b border-line pb-10 print:mb-6 print:pb-6">
           <div>
-            <h1 className="mb-2 font-heading text-h1 font-normal text-cream">{t('name')}</h1>
-            <p className="text-lead text-text-muted">
+            <h1 className="mb-2 font-heading text-h1 font-normal text-ink">{t('name')}</h1>
+            <p className="text-lead text-muted">
               {t('headline')} · {t('location')}
             </p>
             <ul className="print-no-href mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
@@ -111,7 +111,7 @@ export default async function CvPage({
                     href={c.href}
                     target={c.href.startsWith('http') ? '_blank' : undefined}
                     rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="text-text-muted hover:text-gold"
+                    className="text-muted hover:text-ink"
                   >
                     {c.label}
                   </a>
@@ -134,7 +134,7 @@ export default async function CvPage({
 
         <section className="mb-12 print:mb-0">
           <SectionTitle>{t('summary_title')}</SectionTitle>
-          <p className="text-lead leading-relaxed text-text-prose">
+          <p className="text-lead leading-relaxed text-prose">
             {t('summary', { government: stats.government, lab: stats.independent, live: stats.live })}
           </p>
         </section>
@@ -144,12 +144,12 @@ export default async function CvPage({
           <ol className="flex flex-col gap-8 print:gap-5">
             {experience.map((job) => (
               <li key={job.org}>
-                <p className="font-medium text-cream">
+                <p className="font-medium text-ink">
                   {job.role} · {job.org}
                 </p>
-                <p className="mb-2 font-mono text-xs text-text-subtle">{job.meta}</p>
-                {job.body && <p className="mb-2 text-text-prose">{job.body}</p>}
-                <ul className="list-disc space-y-1 pl-5 text-text-prose marker:text-text-subtle">
+                <p className="mb-2 font-mono text-xs text-subtle">{job.meta}</p>
+                {job.body && <p className="mb-2 text-prose">{job.body}</p>}
+                <ul className="list-disc space-y-1 pl-5 text-prose marker:text-subtle">
                   {job.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
@@ -186,7 +186,7 @@ export default async function CvPage({
             ))}
           </ul>
           {lab.length > selectedLab.length && (
-            <Link href="/lab" className="mt-3 inline-flex min-h-touch items-center text-sm text-gold hover:text-cream">
+            <Link href="/lab" className="mt-3 inline-flex min-h-touch items-center text-sm text-ink hover:text-ink">
               {t('lab_more', { count: lab.length - selectedLab.length })} →
             </Link>
           )}
@@ -198,7 +198,7 @@ export default async function CvPage({
               <SectionTitle>{t('skills_title')}</SectionTitle>
               <ul className="flex flex-wrap gap-2">
                 {skills.map((s) => (
-                  <li key={s} className="rounded bg-deck-2 px-2.5 py-1 text-sm text-cream">
+                  <li key={s} className="rounded bg-sunk px-2.5 py-1 text-sm text-ink">
                     {s}
                   </li>
                 ))}
@@ -209,9 +209,9 @@ export default async function CvPage({
             <SectionTitle>{t('stack_title')}</SectionTitle>
             <ul className="columns-2 gap-6 text-sm">
               {stack.map((s) => (
-                <li key={s.name} className="flex justify-between gap-3 py-0.5 text-text-muted">
+                <li key={s.name} className="flex justify-between gap-3 py-0.5 text-muted">
                   <span>{s.name}</span>
-                  <span className="font-mono text-text-subtle">{s.count}</span>
+                  <span className="font-mono text-subtle">{s.count}</span>
                 </li>
               ))}
             </ul>
@@ -221,15 +221,15 @@ export default async function CvPage({
         <section className="mb-12 print:mb-0 grid gap-10 sm:grid-cols-2">
           <div>
             <SectionTitle>{t('education_title')}</SectionTitle>
-            <p className="text-text-prose">{t('education')}</p>
+            <p className="text-prose">{t('education')}</p>
           </div>
           <div>
             <SectionTitle>{t('languages_title')}</SectionTitle>
-            <p className="text-text-prose">{t('languages')}</p>
+            <p className="text-prose">{t('languages')}</p>
           </div>
         </section>
 
-        <p className="border-t border-line pt-6 text-sm text-text-subtle print:pt-3">
+        <p className="border-t border-line pt-6 text-sm text-subtle print:pt-3">
           {t('generated_note')}
         </p>
       </article>

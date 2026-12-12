@@ -123,25 +123,25 @@ export default async function CaseStudyPage({
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-between gap-4 text-sm">
           <Link
             href={indexHref}
-            className="group inline-flex min-h-touch items-center gap-2 text-text-muted transition-colors hover:text-cream"
+            className="group inline-flex min-h-touch items-center gap-2 text-muted transition-colors hover:text-ink"
           >
             <span aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5">←</span>
             <TrackMark track={track} />
             {track === 'government' ? tn('work') : tn('lab')}
             {project.problemShape && (
-              <span className="text-text-subtle">/ {tw(`type_${project.problemShape}`)}</span>
+              <span className="text-subtle">/ {tw(`type_${project.problemShape}`)}</span>
             )}
           </Link>
           {/* Print sits here, out of the way: it's for the reader who forwards
               a case study, not a call to action. */}
           <span className="flex items-center gap-4">
-            <span className="font-mono text-xs text-text-subtle">{t('min_read', { min: readingMinutes })}</span>
+            <span className="font-mono text-xs text-subtle">{t('min_read', { min: readingMinutes })}</span>
             <PrintButton label={ta('print')} variant="quiet" />
           </span>
         </nav>
 
         <header className="mb-10 max-w-4xl">
-          <h1 className="mb-4 flex items-center gap-4 font-heading text-h1 font-normal tracking-[-0.025em] text-cream">
+          <h1 className="mb-4 flex items-center gap-4 font-heading text-h1 font-normal tracking-[-0.025em] text-ink">
             {project.icon && (
               <Image
                 src={project.icon}
@@ -154,7 +154,7 @@ export default async function CaseStudyPage({
             )}
             {project.title}
           </h1>
-          <p className="max-w-3xl text-lead text-text-muted">{project.tagline}</p>
+          <p className="max-w-3xl text-lead text-muted">{project.tagline}</p>
         </header>
 
         <div className="mb-6 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
@@ -188,8 +188,8 @@ export default async function CaseStudyPage({
             action above). No scroll-spy needed here: it's a one-time jump
             list, not a persistent sidebar. */}
         {toc.length > 1 && (
-          <details className="lg:hidden mb-8 border border-edge rounded px-4 py-3">
-            <summary className="font-mono text-meta text-accent uppercase tracking-wider cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+          <details className="lg:hidden mb-8 border border-control rounded px-4 py-3">
+            <summary className="font-mono text-meta text-ink uppercase tracking-wider cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               {t('on_this_page')}
             </summary>
             <ul className="mt-3 border-l border-line">
@@ -197,7 +197,7 @@ export default async function CaseStudyPage({
                 <li key={item.slug}>
                   <a
                     href={`#${item.slug}`}
-                    className={`-ml-px block border-l border-transparent py-1 text-sm text-text-muted hover:text-cream transition-colors ${
+                    className={`-ml-px block border-l border-transparent py-1 text-sm text-muted hover:text-ink transition-colors ${
                       item.level === 3 ? 'pl-6' : 'pl-3'
                     }`}
                   >
@@ -220,14 +220,14 @@ export default async function CaseStudyPage({
                 reads in three minutes for everyone else (VOICE.md rule 6). */}
             {hood && (
               <details id={HOOD_ID} className="group mt-14 scroll-mt-24 rounded-media border border-line bg-deck">
-                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 rounded-media px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-4 rounded-media px-5 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
                   <span>
-                    <span className="block font-heading text-h3 text-cream">{t('under_the_hood')}</span>
-                    <span className="text-sm text-text-muted">{t('under_the_hood_hint')}</span>
+                    <span className="block font-heading text-h3 text-ink">{t('under_the_hood')}</span>
+                    <span className="text-sm text-muted">{t('under_the_hood_hint')}</span>
                   </span>
                   <span
                     aria-hidden="true"
-                    className="text-xl text-gold transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                    className="text-xl text-ink transition-transform group-open:rotate-45 motion-reduce:transition-none"
                   >
                     +
                   </span>
@@ -254,7 +254,7 @@ export default async function CaseStudyPage({
 
         {/* Full tech stack */}
         <div className="border-t border-line mt-16 pt-8">
-          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-text-subtle">
+          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-subtle">
             {t('stack')}
           </p>
           <TechStackChips stack={project.techStack} maxVisible={20} size="md" linked />
@@ -263,8 +263,8 @@ export default async function CaseStudyPage({
         {/* Conversion CTA — for a recruiter as much as a client. */}
         <section className="mt-16 flex flex-col items-start gap-6 rounded-media border border-line bg-deck p-8 sm:p-10 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="mb-2 font-heading text-h2 font-normal text-cream">{t('cta_title')}</h2>
-            <p className="text-text-muted">{t('cta_body')}</p>
+            <h2 className="mb-2 font-heading text-h2 font-normal text-ink">{t('cta_title')}</h2>
+            <p className="text-muted">{t('cta_body')}</p>
           </div>
           <div className="flex flex-shrink-0 flex-wrap gap-3">
             <Link
@@ -276,7 +276,7 @@ export default async function CaseStudyPage({
             <a
               href={CONTACT.cvPdf}
               download
-              className="inline-flex min-h-touch items-center gap-2 rounded-control border border-edge px-5 py-3 text-sm font-medium text-cream transition-colors hover:border-edge-strong"
+              className="inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
             >
               {t('cta_cv')}
               <span aria-hidden="true">↓</span>
@@ -292,8 +292,8 @@ export default async function CaseStudyPage({
                 href={`/work/${prev.slug}`}
                 className="group flex flex-col gap-1 max-w-xs"
               >
-                <span className="font-mono text-meta text-text-subtle">{t('prev_project')}</span>
-                <span className="font-heading text-lead text-cream group-hover:text-gold transition-colors inline-flex items-center gap-2">
+                <span className="font-mono text-meta text-subtle">{t('prev_project')}</span>
+                <span className="font-heading text-lead text-ink group-hover:text-ink transition-colors inline-flex items-center gap-2">
                   <span className="transition-transform group-hover:-translate-x-0.5">←</span>
                   {prev.icon && (
                     <Image
@@ -302,7 +302,7 @@ export default async function CaseStudyPage({
                       aria-hidden="true"
                       width={24}
                       height={24}
-                      className="h-6 w-6 rounded-lg border border-edge object-cover"
+                      className="h-6 w-6 rounded-lg border border-control object-cover"
                     />
                   )}
                   {prev.title}
@@ -316,8 +316,8 @@ export default async function CaseStudyPage({
                 href={`/work/${next.slug}`}
                 className="group flex flex-col gap-1 max-w-xs text-right ml-auto"
               >
-                <span className="font-mono text-meta text-text-subtle">{t('next_project')}</span>
-                <span className="font-heading text-lead text-cream group-hover:text-gold transition-colors inline-flex items-center gap-2 justify-end">
+                <span className="font-mono text-meta text-subtle">{t('next_project')}</span>
+                <span className="font-heading text-lead text-ink group-hover:text-ink transition-colors inline-flex items-center gap-2 justify-end">
                   {next.icon && (
                     <Image
                       src={next.icon}
@@ -325,7 +325,7 @@ export default async function CaseStudyPage({
                       aria-hidden="true"
                       width={24}
                       height={24}
-                      className="h-6 w-6 rounded-lg border border-edge object-cover"
+                      className="h-6 w-6 rounded-lg border border-control object-cover"
                     />
                   )}
                   {next.title}

@@ -27,7 +27,7 @@ export default function LocaleSwitcher() {
         return (
           <span key={l} className="flex items-center gap-1">
             {i > 0 && (
-              <span className="text-text-subtle" aria-hidden="true">
+              <span className="text-subtle" aria-hidden="true">
                 /
               </span>
             )}
@@ -41,8 +41,8 @@ export default function LocaleSwitcher() {
               aria-label={current ? language : ta('switch_to', { language })}
               className={
                 current
-                  ? 'min-h-touch min-w-touch inline-flex items-center justify-center px-1 text-gold font-medium'
-                  : 'min-h-touch min-w-touch inline-flex items-center justify-center px-1 text-text-subtle hover:text-cream transition-colors'
+                  ? 'min-h-touch min-w-touch inline-flex items-center justify-center px-1 text-ink font-medium'
+                  : 'min-h-touch min-w-touch inline-flex items-center justify-center px-1 text-subtle hover:text-ink transition-colors'
               }
             >
               {l.toUpperCase()}

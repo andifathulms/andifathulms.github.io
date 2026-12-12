@@ -65,7 +65,7 @@ export default function CardPreview({ hero, images, alt, sizes }: CardPreviewPro
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-mono text-meta text-text-subtle">{t('no_image')}</span>
+          <span className="font-mono text-meta text-subtle">{t('no_image')}</span>
         </div>
       )}
 

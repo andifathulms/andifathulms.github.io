@@ -66,12 +66,12 @@ export default function LabShelf({
               onClick={() => setActive(i)}
               className={`inline-flex min-h-touch items-center gap-2 rounded-control border px-4 text-sm transition-colors ${
                 selected
-                  ? 'border-cream bg-cream text-navy'
-                  : 'border-line-strong text-text-muted hover:border-edge-strong hover:text-cream'
+                  ? 'border-ink bg-ink text-navy'
+                  : 'border-line-strong text-muted hover:border-ink hover:text-ink'
               }`}
             >
               {g.label}
-              <span className={`font-mono text-xs ${selected ? 'text-navy/70' : 'text-text-subtle'}`}>
+              <span className={`font-mono text-xs ${selected ? 'text-navy/70' : 'text-subtle'}`}>
                 {g.projects.length}
               </span>
             </button>

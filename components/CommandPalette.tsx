@@ -139,13 +139,13 @@ export default function CommandPalette({
         type="button"
         onClick={open}
         aria-label={t('open')}
-        className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-line-strong px-2.5 text-sm text-text-muted transition-colors hover:border-edge-strong hover:text-cream"
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-line-strong px-2.5 text-sm text-muted transition-colors hover:border-ink hover:text-ink"
       >
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.4" />
           <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
-        <kbd className="hidden font-mono text-xs text-text-subtle lg:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+        <kbd className="hidden font-mono text-xs text-subtle lg:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
 
       <dialog
@@ -155,10 +155,10 @@ export default function CommandPalette({
           // A click on the backdrop lands on the dialog element itself.
           if (e.target === dialog.current) dialog.current.close();
         }}
-        className="m-0 mx-auto mt-[12vh] w-[min(40rem,calc(100vw-2rem))] max-w-none rounded-media border border-line-strong bg-deck p-0 text-cream backdrop:bg-navy/80 backdrop:backdrop-blur-sm"
+        className="m-0 mx-auto mt-[12vh] w-[min(40rem,calc(100vw-2rem))] max-w-none rounded-media border border-line-strong bg-deck p-0 text-ink backdrop:bg-navy/80 backdrop:backdrop-blur-sm"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="flex-shrink-0 text-text-subtle">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="flex-shrink-0 text-subtle">
             <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.4" />
             <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
           </svg>
@@ -178,19 +178,19 @@ export default function CommandPalette({
             onKeyDown={onKeyDown}
             placeholder={t('placeholder', { count: projects.length })}
             autoComplete="off"
-            className="h-14 w-full bg-transparent text-body text-cream placeholder:text-text-subtle focus:outline-none"
+            className="h-14 w-full bg-transparent text-body text-ink placeholder:text-subtle focus:outline-none"
           />
         </div>
 
         <ul id="palette-list" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
-          {items.length === 0 && <li className="px-3 py-6 text-center text-text-muted">{t('no_results')}</li>}
+          {items.length === 0 && <li className="px-3 py-6 text-center text-muted">{t('no_results')}</li>}
           {items.map((item, i) => {
             const header = item.group !== lastGroup;
             lastGroup = item.group;
             return (
               <li key={item.key} role="presentation">
                 {header && (
-                  <p className="px-3 pb-1.5 pt-3 font-mono text-xs uppercase tracking-widest text-text-subtle">
+                  <p className="px-3 pb-1.5 pt-3 font-mono text-xs uppercase tracking-widest text-subtle">
                     {t(item.group)}
                   </p>
                 )}
@@ -201,16 +201,16 @@ export default function CommandPalette({
                   onMouseMove={() => setActive(i)}
                   onClick={() => go(item)}
                   className={`flex cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 ${
-                    i === active ? 'bg-deck-2' : ''
+                    i === active ? 'bg-sunk' : ''
                   }`}
                 >
                   {item.track && <TrackMark track={item.track} />}
                   <span className="min-w-0 flex-1">
-                    <span className={`block ${i === active ? 'text-gold' : 'text-cream'}`}>{item.title}</span>
-                    {item.subtitle && <span className="block truncate text-sm text-text-muted">{item.subtitle}</span>}
+                    <span className={`block ${i === active ? 'text-ink' : 'text-ink'}`}>{item.title}</span>
+                    {item.subtitle && <span className="block truncate text-sm text-muted">{item.subtitle}</span>}
                   </span>
                   {i === active && (
-                    <span aria-hidden="true" className="text-gold">
+                    <span aria-hidden="true" className="text-ink">
                       ↵
                     </span>
                   )}
@@ -220,7 +220,7 @@ export default function CommandPalette({
           })}
         </ul>
 
-        <p className="border-t border-line px-4 py-2.5 text-xs text-text-subtle">{t('hint')}</p>
+        <p className="border-t border-line px-4 py-2.5 text-xs text-subtle">{t('hint')}</p>
       </dialog>
     </>
   );

@@ -41,12 +41,12 @@ export default async function LabPage({
     <div className="px-gutter pb-section pt-page-top">
       <div className="mx-auto max-w-page">
         <header className="mb-12 max-w-3xl">
-          <p className="mb-5 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-text-subtle">
+          <p className="mb-5 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-subtle">
             <TrackMark track="lab" />
             {t('lab_title')} · {labCount}
           </p>
-          <h1 className="mb-5 font-heading text-h1 font-normal text-cream">{t('lab_title')}</h1>
-          <p className="text-lead text-text-muted">{t('lab_subtitle', { count: labCount })}</p>
+          <h1 className="mb-5 font-heading text-h1 font-normal text-ink">{t('lab_title')}</h1>
+          <p className="text-lead text-muted">{t('lab_subtitle', { count: labCount })}</p>
         </header>
 
         <WorkGallery projects={projects} />

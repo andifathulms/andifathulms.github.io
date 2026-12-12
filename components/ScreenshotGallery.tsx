@@ -60,7 +60,7 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
 
   return (
     <div className="border-t border-line mt-16 pt-10">
-      <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-6">{label}</p>
+      <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-6">{label}</p>
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -71,7 +71,7 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
               className="block w-full text-left group cursor-zoom-in"
               aria-label={t('gallery_enlarge', { caption: shot.caption })}
             >
-              <div className="relative overflow-hidden rounded border border-edge bg-navy/60">
+              <div className="relative overflow-hidden rounded border border-control bg-navy/60">
                 {/* alt is empty: the figcaption below already names this image,
                     and the button carries the action. Three copies of the same
                     caption is noise, not description. */}
@@ -83,14 +83,14 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
                   className="w-full h-auto object-cover transition-opacity group-hover:opacity-90"
                 />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="bg-navy/80 text-text-muted font-mono text-meta px-2 py-1 rounded">
+                  <span className="bg-navy/80 text-muted font-mono text-meta px-2 py-1 rounded">
                     {t('gallery_enlarge_hint')}
                   </span>
                 </div>
               </div>
             </button>
             {shot.caption && (
-              <figcaption className="mt-2.5 px-0.5 text-sm text-text-muted">
+              <figcaption className="mt-2.5 px-0.5 text-sm text-muted">
                 {shot.caption}
               </figcaption>
             )}
@@ -103,7 +103,7 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
         <button
           onClick={() => setShowAll((v) => !v)}
           aria-expanded={showAll}
-          className="mt-6 inline-flex min-h-touch items-center gap-2 rounded-control border border-edge px-4 py-2 text-sm text-cream transition-colors hover:border-edge-strong"
+          className="mt-6 inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-4 py-2 text-sm text-ink transition-colors hover:border-ink"
         >
           {showAll
             ? `${t('gallery_show_less')} ↑`
@@ -126,7 +126,7 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
         {activeIndex !== null && (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-meta text-text-subtle">
+              <span className="font-mono text-meta text-subtle">
                 {t('gallery_counter', {
                   current: activeIndex + 1,
                   total: screenshots.length,
@@ -134,13 +134,13 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
               </span>
               <button
                 onClick={close}
-                className="min-h-touch flex items-center gap-1.5 font-mono text-meta text-text-subtle hover:text-cream border border-edge hover:border-edge-strong px-3 py-1.5 rounded transition-colors"
+                className="min-h-touch flex items-center gap-1.5 font-mono text-meta text-subtle hover:text-ink border border-control hover:border-ink px-3 py-1.5 rounded transition-colors"
               >
                 {t('gallery_close')} ✕
               </button>
             </div>
 
-            <div className="rounded border border-edge overflow-hidden bg-navy/60">
+            <div className="rounded border border-control overflow-hidden bg-navy/60">
               <Image
                 src={screenshots[activeIndex].src}
                 alt={screenshots[activeIndex].caption}
@@ -159,24 +159,24 @@ export default function ScreenshotGallery({ screenshots, label }: Props) {
             <div className="flex items-center justify-between gap-4">
               <button
                 onClick={prev}
-                className="min-h-touch font-mono text-meta text-text-subtle hover:text-cream border border-edge hover:border-edge-strong px-3 py-1.5 rounded transition-colors"
+                className="min-h-touch font-mono text-meta text-subtle hover:text-ink border border-control hover:border-ink px-3 py-1.5 rounded transition-colors"
               >
                 ← {t('gallery_prev')}
               </button>
 
-              <span className="font-mono text-meta text-text-subtle text-center">
+              <span className="font-mono text-meta text-subtle text-center">
                 {screenshots[activeIndex].caption}
               </span>
 
               <button
                 onClick={next}
-                className="min-h-touch font-mono text-meta text-text-subtle hover:text-cream border border-edge hover:border-edge-strong px-3 py-1.5 rounded transition-colors"
+                className="min-h-touch font-mono text-meta text-subtle hover:text-ink border border-control hover:border-ink px-3 py-1.5 rounded transition-colors"
               >
                 {t('gallery_next')} →
               </button>
             </div>
 
-            <p className="font-mono text-meta text-text-subtle text-center -mt-1">
+            <p className="font-mono text-meta text-subtle text-center -mt-1">
               {t('gallery_hint')}
             </p>
           </div>

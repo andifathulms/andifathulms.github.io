@@ -38,24 +38,24 @@ export default function Hero({
     <section className="px-gutter pb-section pt-hero-top">
       <div className="mx-auto grid max-w-page gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
         <div>
-          <p className="anim-fade-up mb-7 inline-flex items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-text-muted">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-lagoon" />
+          <p className="anim-fade-up mb-7 inline-flex items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-muted">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-lab" />
             {t('availability')}
           </p>
-          <h1 className="anim-fade-up mb-7 font-heading text-display font-normal tracking-[-0.025em] text-cream">
+          <h1 className="anim-fade-up mb-7 font-heading text-display font-normal tracking-[-0.025em] text-ink">
             {t.rich('headline', {
-              em: (chunks) => <em className="italic text-gold">{chunks}</em>,
+              em: (chunks) => <em className="italic text-ink">{chunks}</em>,
             })}
           </h1>
-          <p className="anim-fade-up anim-delay-1 mb-9 max-w-xl text-lead text-text-muted">
+          <p className="anim-fade-up anim-delay-1 mb-9 max-w-xl text-lead text-muted">
             {t('subheadline')}
           </p>
 
           <dl className="anim-fade-up anim-delay-1 mb-10 flex flex-wrap gap-x-10 gap-y-4">
             {facts.map((f) => (
               <div key={f.label} className="flex flex-col-reverse">
-                <dt className="text-sm text-text-muted">{f.label}</dt>
-                <dd className="font-heading text-stat leading-none text-cream">{f.value}</dd>
+                <dt className="text-sm text-muted">{f.label}</dt>
+                <dd className="font-heading text-stat leading-none text-ink">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -70,7 +70,7 @@ export default function Hero({
             <a
               href={CONTACT.cvPdf}
               download
-              className="inline-flex min-h-touch items-center gap-2 rounded-control border border-edge px-5 py-3 text-sm font-medium text-cream transition-colors hover:border-edge-strong"
+              className="inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
             >
               {t('cta_cv')}
               <span aria-hidden="true">↓</span>
@@ -99,8 +99,8 @@ export default function Hero({
                     className="object-cover object-top"
                   />
                 )}
-                <figcaption className={`absolute ${captions[i]} inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-navy px-2 py-1 font-mono text-xs text-cream`}>
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-clay" />
+                <figcaption className={`absolute ${captions[i]} inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-navy px-2 py-1 font-mono text-xs text-ink`}>
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-gov" />
                   {p.title}
                 </figcaption>
               </figure>

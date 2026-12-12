@@ -49,12 +49,12 @@ function SectionIntro({
   return (
     <div className="mb-stack flex flex-wrap items-end justify-between gap-6">
       <div className="max-w-2xl">
-        <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-text-subtle">
+        <p className="mb-4 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-subtle">
           {track && <TrackMark track={track} />}
           {kicker}
         </p>
-        <h2 className="mb-3 font-heading text-h2 font-normal text-cream">{title}</h2>
-        <p className="text-lead text-text-muted">{subtitle}</p>
+        <h2 className="mb-3 font-heading text-h2 font-normal text-ink">{title}</h2>
+        <p className="text-lead text-muted">{subtitle}</p>
       </div>
       {action}
     </div>
@@ -65,7 +65,7 @@ function ArrowLink({ href, children }: { href: string; children: React.ReactNode
   return (
     <Link
       href={href}
-      className="group inline-flex min-h-touch items-center gap-1.5 text-sm font-medium text-gold transition-colors hover:text-cream"
+      className="group inline-flex min-h-touch items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-ink"
     >
       {children}
       <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
@@ -174,8 +174,8 @@ export default async function HomePage({
           <div className="mx-auto max-w-page">
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
               <div>
-                <h2 className="mb-3 font-heading text-h2 font-normal text-cream">{t('stack.title')}</h2>
-                <p className="mb-6 text-text-muted">{t('stack.subtitle', { total: stats.total })}</p>
+                <h2 className="mb-3 font-heading text-h2 font-normal text-ink">{t('stack.title')}</h2>
+                <p className="mb-6 text-muted">{t('stack.subtitle', { total: stats.total })}</p>
                 <ArrowLink href="/about">{t('stack.view_all')}</ArrowLink>
               </div>
               <StackUsageList
@@ -199,8 +199,8 @@ export default async function HomePage({
             />
           )}
           <div className="flex-1">
-            <h2 className="mb-3 font-heading text-h2 font-normal text-cream">{t('cta.title')}</h2>
-            <p className="max-w-xl text-text-muted">{t('cta.subtitle')}</p>
+            <h2 className="mb-3 font-heading text-h2 font-normal text-ink">{t('cta.title')}</h2>
+            <p className="max-w-xl text-muted">{t('cta.subtitle')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -212,7 +212,7 @@ export default async function HomePage({
             <a
               href={CONTACT.cvPdf}
               download
-              className="inline-flex min-h-touch items-center gap-2 rounded-control border border-edge px-5 py-3 text-sm font-medium text-cream transition-colors hover:border-edge-strong"
+              className="inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
             >
               {t('cta.cv')}
               <span aria-hidden="true">↓</span>

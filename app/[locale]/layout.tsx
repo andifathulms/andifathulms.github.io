@@ -141,7 +141,7 @@ export default async function LocaleLayout({
           <main
             id="main"
             tabIndex={-1}
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             {children}
           </main>

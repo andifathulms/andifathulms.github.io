@@ -49,8 +49,8 @@ const chipClass = (active: boolean, empty: boolean) =>
     empty ? 'opacity-40 cursor-not-allowed' : ''
   } ${
     active
-      ? 'border-edge-accent bg-gold/10 text-gold'
-      : 'border-line-strong text-text-muted hover:border-edge-strong hover:text-cream'
+      ? 'border-ink bg-gold/10 text-ink'
+      : 'border-line-strong text-muted hover:border-ink hover:text-ink'
   }`;
 
 /**
@@ -73,7 +73,7 @@ function RadioChip({
 }) {
   const empty = count === 0;
   return (
-    <label className={`${chipClass(active, empty)} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold`}>
+    <label className={`${chipClass(active, empty)} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink`}>
       <input
         type="radio"
         name={name}
@@ -83,7 +83,7 @@ function RadioChip({
         className="sr-only"
       />
       {children}
-      <span className="ml-1.5 font-mono text-xs text-text-subtle">{count}</span>
+      <span className="ml-1.5 font-mono text-xs text-subtle">{count}</span>
     </label>
   );
 }
@@ -114,14 +114,14 @@ function ToggleChip({
       className={chipClass(active, empty)}
     >
       {children}
-      <span className="ml-1.5 font-mono text-xs text-text-subtle">{count}</span>
+      <span className="ml-1.5 font-mono text-xs text-subtle">{count}</span>
     </button>
   );
 }
 
 function AxisLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-2.5 font-mono text-xs uppercase tracking-widest text-text-subtle">{children}</p>
+    <p className="mb-2.5 font-mono text-xs uppercase tracking-widest text-subtle">{children}</p>
   );
 }
 
@@ -282,20 +282,20 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
                 onChange={(e) => updateQuery(e.target.value)}
                 placeholder={t('search_placeholder')}
                 autoComplete="off"
-                className="min-h-touch w-full rounded-control border border-edge bg-navy px-4 py-2.5 pr-10 text-body text-cream placeholder:text-text-subtle transition-colors hover:border-edge-strong focus:border-edge-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="min-h-touch w-full rounded-control border border-control bg-navy px-4 py-2.5 pr-10 text-body text-ink placeholder:text-subtle transition-colors hover:border-ink focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => updateQuery('')}
                   aria-label={t('search_clear')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-sm text-text-subtle transition-colors hover:text-cream"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-sm text-subtle transition-colors hover:text-ink"
                 >
                   ✕
                 </button>
               )}
             </div>
-            <p className="mt-2 font-mono text-xs text-text-subtle" aria-hidden="true">
+            <p className="mt-2 font-mono text-xs text-subtle" aria-hidden="true">
               {summary}
             </p>
           </div>
@@ -308,7 +308,7 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
                 aria-pressed={view === v}
                 onClick={() => selectView(v)}
                 className={`min-h-touch px-4 text-sm transition-colors ${
-                  view === v ? 'bg-deck-2 text-cream' : 'text-text-muted hover:text-cream'
+                  view === v ? 'bg-sunk text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {t(`view_${v}`)}
@@ -369,8 +369,8 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
 
       {visible.length === 0 && (
         <div className="border-t border-line pt-8">
-          <p className="mb-2 text-lead text-cream">{t('no_results')}</p>
-          <p className="text-body text-text-muted">{t('no_results_hint')}</p>
+          <p className="mb-2 text-lead text-ink">{t('no_results')}</p>
+          <p className="text-body text-muted">{t('no_results_hint')}</p>
         </div>
       )}
 
@@ -381,8 +381,8 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
             <section key={section.key} aria-label={section.label || summary}>
               {section.label && (
                 <div className="mb-8 flex items-baseline gap-3 border-b border-line pb-3">
-                  <h2 className="font-heading text-h3 font-normal text-cream">{section.label}</h2>
-                  <span className="font-mono text-xs text-text-subtle">
+                  <h2 className="font-heading text-h3 font-normal text-ink">{section.label}</h2>
+                  <span className="font-mono text-xs text-subtle">
                     {section.items.length} {t('count_label')}
                   </span>
                 </div>
@@ -402,7 +402,7 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[40rem] border-collapse text-sm">
                     <thead>
-                      <tr className="border-b border-line-strong text-left font-mono text-xs uppercase tracking-wider text-text-subtle">
+                      <tr className="border-b border-line-strong text-left font-mono text-xs uppercase tracking-wider text-subtle">
                         <th className="py-2.5 pr-4 font-normal">{t('col_project')}</th>
                         <th className="py-2.5 pr-4 font-normal">{t('col_type')}</th>
                         <th className="py-2.5 pr-4 font-normal">{t('col_built')}</th>
@@ -422,29 +422,29 @@ function GalleryView({ projects, params }: { projects: ProjectMeta[]; params: Re
                                   )}
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block font-heading text-[1.0625rem] leading-tight text-cream transition-colors group-hover:text-gold">
+                                  <span className="block font-heading text-[1.0625rem] leading-tight text-ink transition-colors group-hover:text-ink">
                                     {p.title}
                                   </span>
-                                  <span className="line-clamp-1 block text-text-muted">{p.tagline}</span>
+                                  <span className="line-clamp-1 block text-muted">{p.tagline}</span>
                                 </span>
                               </Link>
                             </td>
-                            <td className="whitespace-nowrap py-3 pr-4 text-text-muted">
+                            <td className="whitespace-nowrap py-3 pr-4 text-muted">
                               <span className="inline-flex items-center gap-2">
                                 <TrackMark track={trackOf(p)} />
                                 {typeLabel(p)}
                               </span>
                             </td>
-                            <td className="whitespace-nowrap py-3 pr-4 font-mono text-xs text-text-muted">{p.timeframe}</td>
+                            <td className="whitespace-nowrap py-3 pr-4 font-mono text-xs text-muted">{p.timeframe}</td>
                             <td className="whitespace-nowrap py-3">
                               {status && (
                                 <span
                                   className={`inline-flex items-center gap-1.5 ${
-                                    status.tone === 'live' ? 'text-accent-3' : 'text-text-subtle'
+                                    status.tone === 'live' ? 'text-lab' : 'text-subtle'
                                   }`}
                                 >
                                   {status.tone === 'live' && (
-                                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lagoon" />
+                                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lab" />
                                   )}
                                   {status.lock && <LockIcon />}
                                   {status.text}

@@ -32,7 +32,7 @@ export default function CaseStudyToc({ items, label }: { items: TocItem[]; label
 
   return (
     <nav aria-label={label}>
-      <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-4">{label}</p>
+      <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-4">{label}</p>
       <ul className="border-l border-line">
         {items.map((item) => {
           const isActive = active === item.slug;
@@ -45,8 +45,8 @@ export default function CaseStudyToc({ items, label }: { items: TocItem[]; label
                   item.level === 3 ? 'pl-6' : 'pl-3'
                 } ${
                   isActive
-                    ? 'border-gold text-gold'
-                    : 'border-transparent text-text-subtle hover:text-text-muted'
+                    ? 'border-ink text-ink'
+                    : 'border-transparent text-subtle hover:text-muted'
                 }`}
               >
                 {item.text}

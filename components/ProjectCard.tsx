@@ -47,20 +47,20 @@ export default function ProjectCard({
         </div>
       </ViewTransition>
 
-      <div className="mb-2 flex items-center gap-2 text-sm text-text-muted">
+      <div className="mb-2 flex items-center gap-2 text-sm text-muted">
         <TrackMark track={trackOf(project)} />
         <span>{labels.type}</span>
         {isPrivate && (
-          <span className="inline-flex items-center gap-1 text-text-subtle">
+          <span className="inline-flex items-center gap-1 text-subtle">
             <span aria-hidden="true">·</span>
             <LockIcon />
             {labels.private}
           </span>
         )}
-        {year && <span className="ml-auto font-mono text-xs text-text-subtle">{year}</span>}
+        {year && <span className="ml-auto font-mono text-xs text-subtle">{year}</span>}
       </div>
 
-      <h3 className="mb-2 flex items-center gap-2.5 font-heading text-h3 font-normal text-cream transition-colors group-hover:text-gold">
+      <h3 className="mb-2 flex items-center gap-2.5 font-heading text-h3 font-normal text-ink transition-colors group-hover:text-ink">
         {project.icon && (
           <Image
             src={project.icon}
@@ -77,17 +77,17 @@ export default function ProjectCard({
         <span className="min-w-0 [text-wrap:wrap]">{project.title}</span>
         <span
           aria-hidden="true"
-          className="-translate-x-1 flex-shrink-0 text-gold opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-none"
+          className="-translate-x-1 flex-shrink-0 text-ink opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-none"
         >
           →
         </span>
       </h3>
 
-      <p className="mb-4 line-clamp-2 text-[0.9375rem] leading-relaxed text-text-muted">
+      <p className="mb-4 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">
         {project.tagline}
       </p>
 
-      <p className="mt-auto text-sm text-text-subtle">{project.techStack.slice(0, 3).join(' · ')}</p>
+      <p className="mt-auto text-sm text-subtle">{project.techStack.slice(0, 3).join(' · ')}</p>
     </Link>
   );
 }

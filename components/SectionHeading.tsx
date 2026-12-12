@@ -25,10 +25,10 @@ export default function SectionHeading({
   return (
     <div className={`${align === 'center' ? 'text-center' : ''} ${className}`}>
       {eyebrow && (
-        <p className="font-mono text-meta uppercase tracking-widest text-accent mb-3">{eyebrow}</p>
+        <p className="font-mono text-meta uppercase tracking-widest text-ink mb-3">{eyebrow}</p>
       )}
       <h2
-        className={`font-heading font-normal text-cream ${
+        className={`font-heading font-normal text-ink ${
           primary ? 'text-h2 mb-4' : 'text-h3 mb-2.5'
         }`}
       >
@@ -36,7 +36,7 @@ export default function SectionHeading({
       </h2>
       {subtitle && (
         <p
-          className={`text-text-muted ${primary ? 'text-lead max-w-xl' : 'max-w-lg'} ${
+          className={`text-muted ${primary ? 'text-lead max-w-xl' : 'max-w-lg'} ${
             align === 'center' ? 'mx-auto' : ''
           }`}
         >

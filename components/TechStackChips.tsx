@@ -30,8 +30,8 @@ export default function TechStackChips({
   // to action, so it rests at the muted tone and only brightens on hover.
   const chipClass =
     size === 'sm'
-      ? 'text-sm px-2 py-0.5 border border-line text-text-muted rounded'
-      : 'text-sm px-3 py-1 border border-line-strong text-text-muted rounded-control';
+      ? 'text-sm px-2 py-0.5 border border-line text-muted rounded'
+      : 'text-sm px-3 py-1 border border-line-strong text-muted rounded-control';
 
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -40,7 +40,7 @@ export default function TechStackChips({
           <Link
             key={tech}
             href={`/lab?filter=all&q=${encodeURIComponent(tech)}`}
-            className={`${chipClass} min-h-touch inline-flex items-center transition-colors hover:border-edge-accent hover:text-cream`}
+            className={`${chipClass} min-h-touch inline-flex items-center transition-colors hover:border-ink hover:text-ink`}
           >
             {tech}
           </Link>
@@ -52,7 +52,7 @@ export default function TechStackChips({
       )}
       {/* The overflow count is never a link — it isn't a technology. */}
       {overflow > 0 && (
-        <span className={`${chipClass} text-text-subtle`}>+{overflow}</span>
+        <span className={`${chipClass} text-subtle`}>+{overflow}</span>
       )}
     </div>
   );

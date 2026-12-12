@@ -19,8 +19,8 @@ export default function MetricsStrip({ metrics, label }: MetricsStripProps) {
           // dt first so the term is announced before its value; reversed
           // visually and packed to the top so values align when labels wrap.
           <div key={m.label} className="flex flex-col-reverse justify-end bg-navy px-5 py-5">
-            <dt className="text-sm leading-snug text-text-muted">{m.label}</dt>
-            <dd className="mb-2 font-heading text-stat leading-none text-cream [overflow-wrap:anywhere]">
+            <dt className="text-sm leading-snug text-muted">{m.label}</dt>
+            <dd className="mb-2 font-heading text-stat leading-none text-ink [overflow-wrap:anywhere]">
               {m.value}
             </dd>
           </div>

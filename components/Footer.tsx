@@ -31,19 +31,19 @@ export default function Footer() {
                 height={32}
                 className="h-8 w-8 rounded-[7px]"
               />
-              <p className="font-heading text-lead text-cream">AFM Studio</p>
+              <p className="font-heading text-lead text-ink">AFM Studio</p>
             </div>
-            <p className="mb-5 max-w-sm text-body leading-relaxed text-text-muted">{t('tagline')}</p>
-            <p className="font-mono text-xs text-text-subtle">{t('copyright', { year })}</p>
+            <p className="mb-5 max-w-sm text-body leading-relaxed text-muted">{t('tagline')}</p>
+            <p className="font-mono text-xs text-subtle">{t('copyright', { year })}</p>
           </div>
 
           <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-text-subtle">
+            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-subtle">
               {t('links_title')}
             </p>
             <nav aria-label={t('links_title')} className="flex flex-col">
               {pages.map(({ href, label }) => (
-                <Link key={href} href={href} className="inline-flex min-h-touch w-fit items-center text-sm text-text-muted transition-colors hover:text-cream">
+                <Link key={href} href={href} className="inline-flex min-h-touch w-fit items-center text-sm text-muted transition-colors hover:text-ink">
                   {label}
                 </Link>
               ))}
@@ -51,7 +51,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-text-subtle">
+            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-subtle">
               {t('social_title')}
             </p>
             <div className="flex flex-col">
@@ -61,7 +61,7 @@ export default function Footer() {
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex min-h-touch w-fit items-center text-sm text-text-muted transition-colors hover:text-cream"
+                  className="inline-flex min-h-touch w-fit items-center text-sm text-muted transition-colors hover:text-ink"
                 >
                   {label}
                 </a>

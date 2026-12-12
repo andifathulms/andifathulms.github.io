@@ -106,7 +106,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
       <div className="max-w-page mx-auto px-gutter h-16 flex items-center">
         <Link
           href="/"
-          className="group flex min-h-touch items-center gap-2.5 font-heading text-lead font-normal text-cream transition-colors hover:text-gold"
+          className="group flex min-h-touch items-center gap-2.5 font-heading text-lead font-normal text-ink transition-colors hover:text-ink"
           aria-label="AFM Studio — Andi Fathul Mukminin"
         >
           <Image
@@ -131,7 +131,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
                 href={href}
                 aria-current={current}
                 className={`nav-link inline-flex min-h-touch items-center text-sm transition-colors ${
-                  current ? 'text-cream' : 'text-text-muted hover:text-cream'
+                  current ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
               >
                 {label}
@@ -154,7 +154,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
           <CommandPalette projects={projects} pages={palettePages} />
         <button
           ref={toggleRef}
-          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded text-text-muted hover:text-cream transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded text-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? ta('close_menu') : ta('open_menu')}
           aria-expanded={menuOpen}
@@ -189,7 +189,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
                 href={href}
                 aria-current={current}
                 className={`min-h-touch inline-flex items-center text-base transition-colors ${
-                  current ? 'text-gold' : 'text-text-muted'
+                  current ? 'text-ink' : 'text-muted'
                 }`}
                 onClick={() => setMenuOpen(false)}
               >

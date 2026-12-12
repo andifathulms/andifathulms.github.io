@@ -75,27 +75,27 @@ export default async function ContactPage({
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left: intro */}
           <div>
-            <h1 className="font-heading text-h1 font-normal text-cream mb-4">
+            <h1 className="font-heading text-h1 font-normal text-ink mb-4">
               {t('title')}
             </h1>
-            <p className="font-heading text-h3 text-text-muted mb-6">{t('subtitle')}</p>
+            <p className="font-heading text-h3 text-muted mb-6">{t('subtitle')}</p>
 
             {/* Availability status */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 mb-8">
-              <span aria-hidden="true" className="inline-flex h-2 w-2 rounded-full bg-lagoon" />
-              <span className="text-sm text-text-muted">{t('availability')}</span>
+              <span aria-hidden="true" className="inline-flex h-2 w-2 rounded-full bg-lab" />
+              <span className="text-sm text-muted">{t('availability')}</span>
             </div>
 
-            <p className="text-text-muted leading-relaxed mb-8">{t('body')}</p>
+            <p className="text-muted leading-relaxed mb-8">{t('body')}</p>
 
-            <p className="text-body text-text-muted border-t border-line pt-6 max-w-md">
+            <p className="text-body text-muted border-t border-line pt-6 max-w-md">
               {t('note')}
             </p>
           </div>
 
           {/* Right: channels */}
           <div>
-            <p className="font-mono text-meta text-text-subtle uppercase tracking-wider mb-6">
+            <p className="font-mono text-meta text-subtle uppercase tracking-wider mb-6">
               {t('channels_label')}
             </p>
 
@@ -123,16 +123,16 @@ export default async function ContactPage({
                 control fighting the row for the same click. */}
             <a
               href={mailto}
-              className="group flex items-center gap-4 rounded-media border border-edge bg-deck px-5 py-4 transition-colors hover:border-edge-strong mb-2"
+              className="group flex items-center gap-4 rounded-media border border-control bg-deck px-5 py-4 transition-colors hover:border-ink mb-2"
             >
-              <span className="text-text-subtle transition-colors group-hover:text-cream">
+              <span className="text-subtle transition-colors group-hover:text-ink">
                 <ChannelIcon name="email" />
               </span>
               <div className="min-w-0">
-                <p className="font-mono text-meta uppercase tracking-wider text-text-subtle mb-1">
+                <p className="font-mono text-meta uppercase tracking-wider text-subtle mb-1">
                   {t('email_label')}
                 </p>
-                <span className="text-cream break-all">{CONTACT.email}</span>
+                <span className="text-ink break-all">{CONTACT.email}</span>
               </div>
             </a>
             <div className="flex justify-end mb-8">
@@ -148,7 +148,7 @@ export default async function ContactPage({
             {/* Tertiary — browsed, not acted on; a quieter list below a
                 break instead of two more rows sharing the channels' weight. */}
             <div className="border-t border-line pt-6">
-              <p className="font-mono text-meta text-text-subtle uppercase tracking-wider mb-3">
+              <p className="font-mono text-meta text-subtle uppercase tracking-wider mb-3">
                 {t('also_label')}
               </p>
               <div className="flex flex-col gap-3">
@@ -156,7 +156,7 @@ export default async function ContactPage({
                   href={CONTACT.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group min-h-touch inline-flex items-center gap-2.5 text-sm text-text-muted transition-colors hover:text-gold"
+                  className="group min-h-touch inline-flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-ink"
                 >
                   <ChannelIcon name="linkedin" />
                   {t('linkedin_cta')}
@@ -164,7 +164,7 @@ export default async function ContactPage({
                 <a
                   href={CONTACT.cvPdf}
                   download
-                  className="group min-h-touch inline-flex items-center gap-2.5 text-sm text-text-muted transition-colors hover:text-gold"
+                  className="group min-h-touch inline-flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-ink"
                 >
                   <ChannelIcon name="resume" />
                   {t('resume_download')}

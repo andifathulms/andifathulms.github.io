@@ -10,7 +10,7 @@ export default function TrackMark({ track, className = '' }: { track: Track; cla
     <span
       aria-hidden="true"
       className={`inline-block h-2 w-2 flex-shrink-0 rounded-[2px] ${
-        track === 'government' ? 'bg-clay' : 'bg-lagoon'
+        track === 'government' ? 'bg-gov' : 'bg-lab'
       } ${className}`}
     />
   );

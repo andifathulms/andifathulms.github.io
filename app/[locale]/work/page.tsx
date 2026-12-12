@@ -52,12 +52,12 @@ export default async function WorkPage({
     <div className="px-gutter pb-section pt-page-top">
       <div className="mx-auto max-w-page">
         <header className="mb-16 max-w-3xl">
-          <p className="mb-5 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-text-subtle">
+          <p className="mb-5 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-subtle">
             <TrackMark track="government" />
             {th('kicker')}
           </p>
-          <h1 className="mb-5 font-heading text-h1 font-normal text-cream">{t('title')}</h1>
-          <p className="text-lead text-text-muted">{t('subtitle', { count: projects.length })}</p>
+          <h1 className="mb-5 font-heading text-h1 font-normal text-ink">{t('title')}</h1>
+          <p className="text-lead text-muted">{t('subtitle', { count: projects.length })}</p>
         </header>
 
         <div className="flex flex-col">
@@ -79,13 +79,13 @@ export default async function WorkPage({
           className="group mt-8 flex flex-wrap items-center justify-between gap-4 rounded-media border border-line bg-deck p-6 transition-colors hover:border-line-strong sm:p-8"
         >
           <span>
-            <span className="mb-1 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-text-subtle">
+            <span className="mb-1 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-subtle">
               <TrackMark track="lab" />
               {t('lab_title')} · {labCount}
             </span>
-            <span className="block font-heading text-h3 text-cream">{t('lab_link_title')}</span>
+            <span className="block font-heading text-h3 text-ink">{t('lab_link_title')}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-gold">
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-ink">
             {t('lab_link')}
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
               →

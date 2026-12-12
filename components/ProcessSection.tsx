@@ -31,14 +31,14 @@ export default function ProcessSection() {
         <ol className="mb-10 grid grid-cols-1 gap-px overflow-hidden rounded-media border border-line bg-line md:grid-cols-3">
           {steps.map((step) => (
             <li key={step.label} className="bg-navy p-6 sm:p-7">
-              <p className="mb-4 font-mono text-meta text-gold">{step.label}</p>
-              <h3 className="mb-3 font-sans text-lead font-semibold text-cream">{step.title}</h3>
-              <p className="text-body leading-relaxed text-text-muted">{step.description}</p>
+              <p className="mb-4 font-mono text-meta text-ink">{step.label}</p>
+              <h3 className="mb-3 font-sans text-lead font-semibold text-ink">{step.title}</h3>
+              <p className="text-body leading-relaxed text-muted">{step.description}</p>
             </li>
           ))}
         </ol>
 
-        <p className="max-w-3xl border-l-2 border-edge-accent pl-5 text-lead text-text-prose">
+        <p className="max-w-3xl border-l-2 border-ink pl-5 text-lead text-prose">
           {t('note')}
         </p>
       </div>

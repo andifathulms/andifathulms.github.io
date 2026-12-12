@@ -22,20 +22,20 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
 
   return (
     <aside className="rounded-media border border-line-strong bg-deck p-5 sm:p-6" aria-label={t('at_a_glance')}>
-      <p className="mb-4 font-mono text-xs uppercase tracking-widest text-gold">{t('at_a_glance')}</p>
+      <p className="mb-4 font-mono text-xs uppercase tracking-widest text-ink">{t('at_a_glance')}</p>
       <dl className="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-3 text-[0.9375rem]">
         {rows.map((r) => (
           <div key={r.label} className="contents">
-            <dt className="pt-px text-sm text-text-subtle">{r.label}</dt>
-            <dd className={`text-cream ${r.mono ? 'font-mono text-sm' : ''}`}>{r.value}</dd>
+            <dt className="pt-px text-sm text-subtle">{r.label}</dt>
+            <dd className={`text-ink ${r.mono ? 'font-mono text-sm' : ''}`}>{r.value}</dd>
           </div>
         ))}
         {project.skills && project.skills.length > 0 && (
           <div className="contents">
-            <dt className="pt-1 text-sm text-text-subtle">{t('skills')}</dt>
+            <dt className="pt-1 text-sm text-subtle">{t('skills')}</dt>
             <dd className="flex flex-wrap gap-1.5">
               {project.skills.map((s) => (
-                <span key={s} className="rounded bg-deck-2 px-2 py-1 text-[0.8125rem] text-cream">
+                <span key={s} className="rounded bg-sunk px-2 py-1 text-[0.8125rem] text-ink">
                   {s}
                 </span>
               ))}
@@ -47,7 +47,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
       {/* Action links or private badge */}
       <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-line pt-5">
         {isPrivate ? (
-          <span className="inline-flex min-h-touch items-center gap-1.5 px-1 text-sm text-text-subtle">
+          <span className="inline-flex min-h-touch items-center gap-1.5 px-1 text-sm text-subtle">
             {t('private_badge')}
           </span>
         ) : (
@@ -58,14 +58,14 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-accent-2 border border-line-strong min-h-touch inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control hover:border-edge-strong transition-colors"
+                  className="text-sm text-gov border border-line-strong min-h-touch inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control hover:border-ink transition-colors"
                 >
                   {t('view_staging')} ↗
                   {/* The caveat used to live only in a `title`, which is
                       unavailable on touch and unreliable for screen readers.
                       It's in the accessible name now, and visible on the
                       badge — the hardcoded English "Staging" is gone too. */}
-                  <span className="text-meta uppercase tracking-wider text-accent-2 border-l border-line-muted pl-1.5">
+                  <span className="text-meta uppercase tracking-wider text-gov border-l border-line pl-1.5">
                     {t('staging_badge')}
                   </span>
                   <span className="sr-only">{t('staging_hint')}</span>
@@ -84,7 +84,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
                 </a>
               ))}
             {accessBadge === 'internal' && (
-              <span className="inline-flex min-h-touch items-center gap-1.5 px-1 text-sm text-text-subtle">
+              <span className="inline-flex min-h-touch items-center gap-1.5 px-1 text-sm text-subtle">
                 <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <rect x="2.5" y="6" width="9" height="6" rx="1" stroke="currentColor" strokeWidth="1.2" />
                   <path d="M4.5 6V4.5a2.5 2.5 0 015 0V6" stroke="currentColor" strokeWidth="1.2" />
@@ -94,7 +94,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
               </span>
             )}
             {accessBadge === 'registration' && (
-              <span className="inline-flex min-h-touch items-center gap-1.5 px-1 text-sm text-text-muted">
+              <span className="inline-flex min-h-touch items-center gap-1.5 px-1 text-sm text-muted">
                 {t('access_registration')}
                 <span className="sr-only">— {t('access_registration_hint')}</span>
               </span>
@@ -106,7 +106,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-text-muted border border-edge min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-edge-strong transition-colors"
+                    className="text-sm text-muted border border-control min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-ink transition-colors"
                   >
                     {t('view_github')} {project.githubUrl!.length > 1 ? `(${i + 1})` : ''} ↗
                   </a>
@@ -116,7 +116,7 @@ export default function AtAGlance({ project }: { project: ProjectMeta }) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-text-muted border border-edge min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-edge-strong transition-colors"
+                    className="text-sm text-muted border border-control min-h-touch inline-flex items-center px-3 py-1.5 rounded-control hover:border-ink transition-colors"
                   >
                     {t('view_github')} ↗
                   </a>

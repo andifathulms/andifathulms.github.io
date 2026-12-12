@@ -78,18 +78,18 @@ export default async function AboutPage({
             </div>
           ) : (
             <div className="w-64 h-64 md:w-80 md:h-80 mx-auto md:mx-0 rounded-2xl bg-deck border border-line flex items-center justify-center flex-shrink-0">
-              <span className="font-heading text-display text-accent select-none">AF</span>
+              <span className="font-heading text-display text-ink select-none">AF</span>
             </div>
           )}
 
           <div>
-            <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-4">
+            <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-4">
               {t('title')}
             </p>
-            <h1 className="font-heading text-h1 font-normal text-cream mb-3">
+            <h1 className="font-heading text-h1 font-normal text-ink mb-3">
               {PERSON.name}
             </h1>
-            <p className="text-lead text-text-muted mb-8">{t('intro')}</p>
+            <p className="text-lead text-muted mb-8">{t('intro')}</p>
             <div className="space-y-3">
               {[
                 { label: t('role_label'), value: t('role_value') },
@@ -97,24 +97,24 @@ export default async function AboutPage({
                 { label: t('location_label'), value: t('location_value') },
               ].map(({ label, value }) => (
                 <div key={label} className="flex gap-4 items-baseline">
-                  <span className="font-mono text-xs text-text-subtle uppercase tracking-widest w-28 flex-shrink-0">
+                  <span className="font-mono text-xs text-subtle uppercase tracking-widest w-28 flex-shrink-0">
                     {label}
                   </span>
-                  <span className="text-text-muted text-body">{value}</span>
+                  <span className="text-muted text-body">{value}</span>
                 </div>
               ))}
             </div>
 
             {/* Social / professional channels */}
             <div className="mt-8">
-              <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-3">
+              <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-3">
                 {t('connect_label')}
               </p>
               <SocialLinks />
               <a
                 href={CONTACT.cvPdf}
                 download
-                className="mt-4 inline-flex min-h-touch items-center gap-2 rounded-control border border-edge px-4 py-2 text-sm text-cream transition-colors hover:border-edge-strong"
+                className="mt-4 inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-4 py-2 text-sm text-ink transition-colors hover:border-ink"
               >
                 {t('cta_cv')}
                 <span aria-hidden="true">↓</span>
@@ -128,25 +128,25 @@ export default async function AboutPage({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
             {statItems.map((s) => (
               <div key={s.label}>
-                <p className="font-heading text-stat font-normal text-cream leading-none mb-1.5">
+                <p className="font-heading text-stat font-normal text-ink leading-none mb-1.5">
                   {s.value}
                 </p>
-                <p className="text-meta text-text-subtle leading-snug">{s.label}</p>
+                <p className="text-meta text-subtle leading-snug">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Positioning statement */}
-        <figure className="max-w-doc mb-16 border-l-2 border-edge-accent pl-6">
-          <blockquote className="font-heading text-h2 font-normal text-text-muted leading-snug">
+        <figure className="max-w-doc mb-16 border-l-2 border-ink pl-6">
+          <blockquote className="font-heading text-h2 font-normal text-muted leading-snug">
             {t('pull_quote')}
           </blockquote>
         </figure>
 
         <div className="max-w-prose">
           {/* 2. Bio paragraphs */}
-          <div className="space-y-6 text-lead text-text-prose leading-relaxed">
+          <div className="space-y-6 text-lead text-prose leading-relaxed">
             <p>{t('bio_1')}</p>
             <p>{t('bio_2')}</p>
             <p>{t('bio_3')}</p>
@@ -155,10 +155,10 @@ export default async function AboutPage({
 
           {/* 3. Availability */}
           <div className="border-t border-line mt-14 pt-10">
-            <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-3">
+            <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-3">
               {t('availability_label')}
             </p>
-            <p className="text-text-muted leading-relaxed">{t('availability')}</p>
+            <p className="text-muted leading-relaxed">{t('availability')}</p>
           </div>
 
           {/* 4. Tech stack — counted from the manifests, not asserted.
@@ -167,10 +167,10 @@ export default async function AboutPage({
               project) the same weight as Django (16) and omitted Vitest (16)
               entirely — exactly the drift counting removes. */}
           <div className="border-t border-line mt-14 pt-10">
-            <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-3">
+            <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-3">
               {t('stack_title')}
             </p>
-            <p className="text-body text-text-muted mb-8 max-w-xl">
+            <p className="text-body text-muted mb-8 max-w-xl">
               {t('stack_note', { total: stats.total })}
             </p>
 
@@ -181,7 +181,7 @@ export default async function AboutPage({
 
             {stackRest.length > 0 && (
               <details className="mt-1 group/details">
-                <summary className="cursor-pointer list-none font-mono text-xs text-text-subtle uppercase tracking-widest pt-3 pb-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none font-mono text-xs text-subtle uppercase tracking-widest pt-3 pb-1 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
                   {t('stack_show_more', { count: stackRest.length })}
                 </summary>
                 <div className="mt-2">
@@ -194,8 +194,8 @@ export default async function AboutPage({
             )}
 
             {stackOnce.length > 0 && (
-              <p className="mt-6 text-sm text-text-subtle leading-relaxed">
-                <span className="text-text-muted">{t('stack_once_label')}:</span>{' '}
+              <p className="mt-6 text-sm text-subtle leading-relaxed">
+                <span className="text-muted">{t('stack_once_label')}:</span>{' '}
                 {stackOnce.map((tech) => tech.name).join(' · ')}
               </p>
             )}
@@ -204,7 +204,7 @@ export default async function AboutPage({
           {/* 5. Selected work — connect the narrative to real projects */}
           {featured.length > 0 && (
             <div className="border-t border-line mt-14 pt-10">
-              <p className="font-mono text-xs text-text-subtle uppercase tracking-widest mb-5">
+              <p className="font-mono text-xs text-subtle uppercase tracking-widest mb-5">
                 {t('selected_work_label')}
               </p>
               <div className="flex flex-wrap gap-2.5 mb-5">
@@ -212,7 +212,7 @@ export default async function AboutPage({
                   <Link
                     key={project.slug}
                     href={`/work/${project.slug}`}
-                    className="group min-h-touch inline-flex items-center gap-1.5 rounded-control border border-edge px-3.5 py-2 text-sm text-text-muted transition-colors hover:border-edge-accent hover:text-gold"
+                    className="group min-h-touch inline-flex items-center gap-1.5 rounded-control border border-control px-3.5 py-2 text-sm text-muted transition-colors hover:border-ink hover:text-ink"
                   >
                     {project.title}
                   </Link>
@@ -220,7 +220,7 @@ export default async function AboutPage({
               </div>
               <Link
                 href="/work"
-                className="inline-flex min-h-touch items-center text-sm font-medium text-gold hover:text-cream transition-colors"
+                className="inline-flex min-h-touch items-center text-sm font-medium text-ink hover:text-ink transition-colors"
               >
                 {t('view_all_work')} →
               </Link>
@@ -229,10 +229,10 @@ export default async function AboutPage({
 
           {/* 6. CTA */}
           <div className="border-t border-line mt-14 pt-10">
-            <h2 className="font-heading text-h2 font-normal text-cream mb-3">
+            <h2 className="font-heading text-h2 font-normal text-ink mb-3">
               {t('cta_title')}
             </h2>
-            <p className="text-text-muted mb-6">{t('cta_body')}</p>
+            <p className="text-muted mb-6">{t('cta_body')}</p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
@@ -243,7 +243,7 @@ export default async function AboutPage({
               <a
                 href={CONTACT.cvPdf}
                 download
-                className="inline-flex min-h-touch items-center gap-2 rounded-control border border-edge px-5 py-3 text-sm font-medium text-cream transition-colors hover:border-edge-strong"
+                className="inline-flex min-h-touch items-center gap-2 rounded-control border border-control px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
               >
                 {t('cta_cv')}
                 <span aria-hidden="true">↓</span>

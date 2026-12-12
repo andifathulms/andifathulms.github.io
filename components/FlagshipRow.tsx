@@ -77,10 +77,10 @@ export default function FlagshipRow({
       </ViewTransition>
 
       <div>
-        <p className="mb-3 font-mono text-meta text-text-subtle">
+        <p className="mb-3 font-mono text-meta text-subtle">
           {[project.timeframe, project.role].filter(Boolean).join(' · ')}
         </p>
-        <Heading className="mb-3 flex items-center gap-3 font-heading text-h2 font-normal text-cream">
+        <Heading className="mb-3 flex items-center gap-3 font-heading text-h2 font-normal text-ink">
           {project.icon && (
             <Image
               src={project.icon}
@@ -91,11 +91,11 @@ export default function FlagshipRow({
               className="h-10 w-10 flex-shrink-0 rounded-lg border border-line object-cover"
             />
           )}
-          <Link href={href} className="transition-colors hover:text-gold">
+          <Link href={href} className="transition-colors hover:text-ink">
             {project.title}
           </Link>
         </Heading>
-        <p className="max-w-xl text-lead text-text-muted">{project.tagline}</p>
+        <p className="max-w-xl text-lead text-muted">{project.tagline}</p>
 
         {metrics.length > 0 && (
           <dl className="my-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:grid-cols-3">
@@ -103,8 +103,8 @@ export default function FlagshipRow({
               // Reversed so the dt is announced first; justify-end then packs
               // the pair to the top, so values line up when labels wrap.
               <div key={m.label} className="flex flex-col-reverse justify-end">
-                <dt className="text-sm leading-snug text-text-muted">{m.label}</dt>
-                <dd className="mb-1 font-heading text-[1.75rem] leading-none text-cream [overflow-wrap:anywhere]">
+                <dt className="text-sm leading-snug text-muted">{m.label}</dt>
+                <dd className="mb-1 font-heading text-[1.75rem] leading-none text-ink [overflow-wrap:anywhere]">
                   {m.value}
                 </dd>
               </div>
@@ -115,7 +115,7 @@ export default function FlagshipRow({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Link
             href={href}
-            className="group inline-flex min-h-touch items-center gap-1.5 text-sm font-medium text-gold transition-colors hover:text-cream"
+            className="group inline-flex min-h-touch items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-ink"
           >
             {labels.read}
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
@@ -126,7 +126,7 @@ export default function FlagshipRow({
             (status.pill ? (
               <StatusPill label={status.text} />
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-sm text-text-subtle">
+              <span className="inline-flex items-center gap-1.5 text-sm text-subtle">
                 {status.lock && <LockIcon />}
                 {status.text}
               </span>
@@ -156,10 +156,10 @@ export function FlagshipMini({ project }: { project: ProjectMeta }) {
         )}
       </span>
       <span className="min-w-0">
-        <span className="block font-heading text-[1.25rem] leading-tight text-cream transition-colors group-hover:text-gold">
+        <span className="block font-heading text-[1.25rem] leading-tight text-ink transition-colors group-hover:text-ink">
           {project.title}
         </span>
-        <span className="mt-1 line-clamp-2 block text-sm text-text-muted">{project.tagline}</span>
+        <span className="mt-1 line-clamp-2 block text-sm text-muted">{project.tagline}</span>
       </span>
     </Link>
   );
