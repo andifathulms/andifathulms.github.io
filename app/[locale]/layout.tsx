@@ -10,7 +10,7 @@ import { routing } from '@/i18n/routing';
 import { CONTACT, PERSON, SITE_NAME, SITE_URL } from '@/lib/site';
 import { getAllProjectSlugs, getTrackProjects } from '@/lib/content';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import BackCover from '@/components/BackCover';
 import Analytics from '@/components/Analytics';
 import '../globals.css';
 
@@ -123,7 +123,8 @@ export default async function LocaleLayout({
       // The intro script below sets data-intro before hydration.
       suppressHydrationWarning
     >
-      <body>
+      {/* id="top": the back cover's "Back to top" link lands here. */}
+      <body id="top">
         {/* Runs before the body paints: if this tab has already seen the
             intro, the folio marks must not replay (DESIGN-SPEC §7.1 rule 4). */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
@@ -154,7 +155,7 @@ export default async function LocaleLayout({
           >
             {children}
           </main>
-          <Footer />
+          <BackCover locale={locale} />
           <Analytics />
         </NextIntlClientProvider>
       </body>

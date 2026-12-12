@@ -172,7 +172,8 @@ content/
 ## Components to build
 
 - `Header` — logo mark + wordmark, nav links, locale switcher.
-- `Footer` — three-column layout.
+- `BackCover` — the ink band that is the footer on every page: channels, colophon
+  (home), foot row. `components/BackCoverSwitch.tsx` picks the variant per path.
 - `Hero` — home page hero with positioning statement + two CTAs.
 - `ServiceCard` — small card for the services grid.
 - `ProjectCard` — thumbnail, title, tagline, category tags, tech stack chips.
