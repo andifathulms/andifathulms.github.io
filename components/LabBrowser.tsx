@@ -339,7 +339,7 @@ export default function LabBrowser({ projects, startHere }: { projects: CardDTO[
   const terms = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
   const inScope = (p: CardDTO) =>
     filters.scope === 'all' || (filters.scope === 'government' ? p.track === 'government' : p.track === 'lab');
-  // Title and tagline count too, as they did in WorkGallery: CardDTO.terms holds stack, skills and tags only.
+  // Title and tagline count too, as they did before shelves: CardDTO.terms holds stack, skills and tags only.
   const haystacks = useMemo(
     () => new Map(projects.map((p) => [p.slug, `${p.title} ${p.tagline} ${p.terms}`.toLowerCase()])),
     [projects]

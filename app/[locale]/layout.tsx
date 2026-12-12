@@ -75,7 +75,7 @@ export default async function LocaleLayout({
   // If a *client* component starts using a new namespace, add it here or it
   // will throw MISSING_MESSAGE at runtime. Current readers:
   //   nav, a11y   Header, LocaleSwitcher      (every page)
-  //   work        WorkGallery, CardPreview    (home + work index)
+  //   work        LabBrowser                  (/lab)
   //   case_study  ScreenshotGallery           (case studies)
   //   palette     CommandPalette              (every page)
   //   cover       PrivateCover (inside lab cards)

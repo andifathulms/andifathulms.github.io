@@ -206,13 +206,6 @@ export function getSelectedProjects(locale?: string, track?: Track): Project[] {
     .filter((p): p is Project => p !== null && (!track || p.track === track));
 }
 
-/** The first 3 government systems (showcase.work order) that have a hero image. */
-export function getHeroProjects(locale?: string): Project[] {
-  return getTrackProjects('government', locale)
-    .filter((p) => p.hero)
-    .slice(0, 3);
-}
-
 /** Slim, localised card data. The only shape client components receive. */
 export function toCardDTO(p: Project, locale = 'en'): CardDTO {
   const status = statusOf(p, locale);
