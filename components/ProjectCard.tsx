@@ -60,7 +60,7 @@ export default function ProjectCard({
       </div>
 
       <h3 className="mb-2 flex items-center gap-2.5 font-heading text-h3 font-normal text-ink transition-colors group-hover:text-ink">
-        {project.icon && (
+        {project.icon ? (
           <Image
             src={project.icon}
             alt=""
@@ -69,6 +69,14 @@ export default function ProjectCard({
             height={28}
             className="h-7 w-7 flex-shrink-0 rounded-md border border-line object-cover"
           />
+        ) : (
+          // No product mark of its own: a monogram tile (DESIGN-SPEC §9.3).
+          <span
+            aria-hidden="true"
+            className="grid size-7 text-[0.9375rem] shrink-0 place-items-center bg-band font-heading font-normal leading-none text-band-text"
+          >
+            {Array.from(project.title.trim())[0]?.toUpperCase()}
+          </span>
         )}
         {/* The arrow is a sibling, not inline text: inline, it could be
             balanced onto a second line of a short title, which pushed the

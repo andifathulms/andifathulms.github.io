@@ -80,7 +80,7 @@ export default function FlagshipRow({
           {[project.timeframe, project.role].filter(Boolean).join(' · ')}
         </p>
         <Heading className="mb-3 flex items-center gap-3 font-heading text-h2 font-normal text-ink">
-          {project.icon && (
+          {project.icon ? (
             <Image
               src={project.icon}
               alt=""
@@ -89,6 +89,14 @@ export default function FlagshipRow({
               height={40}
               className="h-10 w-10 flex-shrink-0 rounded-lg border border-line object-cover"
             />
+          ) : (
+            // No product mark of its own: a monogram tile (DESIGN-SPEC §9.3).
+            <span
+              aria-hidden="true"
+              className="grid size-10 text-[1.25rem] shrink-0 place-items-center bg-band font-heading font-normal leading-none text-band-text"
+            >
+              {Array.from(project.title.trim())[0]?.toUpperCase()}
+            </span>
           )}
           <Link href={href} className="transition-colors hover:text-ink">
             {project.title}

@@ -143,7 +143,7 @@ export default async function CaseStudyPage({
 
         <header className="mb-10 max-w-4xl">
           <h1 className="mb-4 flex items-center gap-4 font-heading text-h1 font-normal tracking-[-0.025em] text-ink">
-            {project.icon && (
+            {project.icon ? (
               <Image
                 src={project.icon}
                 alt=""
@@ -152,6 +152,14 @@ export default async function CaseStudyPage({
                 height={56}
                 className="h-12 w-12 flex-shrink-0 rounded-xl border border-line object-cover md:h-14 md:w-14"
               />
+            ) : (
+              // No product mark of its own: a monogram tile (DESIGN-SPEC §9.3).
+              <span
+                aria-hidden="true"
+                className="grid size-12 text-[1.5rem] md:size-14 shrink-0 place-items-center bg-band font-heading font-normal leading-none text-band-text"
+              >
+                {Array.from(project.title.trim())[0]?.toUpperCase()}
+              </span>
             )}
             {project.title}
           </h1>
@@ -314,7 +322,7 @@ export default async function CaseStudyPage({
                 <span className="font-mono text-meta text-subtle">{t('prev_project')}</span>
                 <span className="font-heading text-lead text-ink group-hover:text-ink transition-colors inline-flex items-center gap-2">
                   <span className="transition-transform group-hover:-translate-x-0.5">←</span>
-                  {prev.icon && (
+                  {prev.icon ? (
                     <Image
                       src={prev.icon}
                       alt=""
@@ -323,6 +331,14 @@ export default async function CaseStudyPage({
                       height={24}
                       className="h-6 w-6 rounded-lg border border-control object-cover"
                     />
+                  ) : (
+                    // No product mark of its own: a monogram tile (DESIGN-SPEC §9.3).
+                    <span
+                      aria-hidden="true"
+                      className="grid size-6 text-[0.875rem] shrink-0 place-items-center bg-band font-heading font-normal leading-none text-band-text"
+                    >
+                      {Array.from(prev.title.trim())[0]?.toUpperCase()}
+                    </span>
                   )}
                   {prev.title}
                 </span>
@@ -337,7 +353,7 @@ export default async function CaseStudyPage({
               >
                 <span className="font-mono text-meta text-subtle">{t('next_project')}</span>
                 <span className="font-heading text-lead text-ink group-hover:text-ink transition-colors inline-flex items-center gap-2 justify-end">
-                  {next.icon && (
+                  {next.icon ? (
                     <Image
                       src={next.icon}
                       alt=""
@@ -346,6 +362,14 @@ export default async function CaseStudyPage({
                       height={24}
                       className="h-6 w-6 rounded-lg border border-control object-cover"
                     />
+                  ) : (
+                    // No product mark of its own: a monogram tile (DESIGN-SPEC §9.3).
+                    <span
+                      aria-hidden="true"
+                      className="grid size-6 text-[0.875rem] shrink-0 place-items-center bg-band font-heading font-normal leading-none text-band-text"
+                    >
+                      {Array.from(next.title.trim())[0]?.toUpperCase()}
+                    </span>
                   )}
                   {next.title}
                   <span className="transition-transform group-hover:translate-x-0.5">→</span>
