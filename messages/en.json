@@ -12,16 +12,16 @@
     "whatsapp": "Chat on WhatsApp"
   },
   "home": {
+    "meta_title": "Andi Fathul Mukminin — Fullstack developer at Otorita IKN",
     "hero": {
       "availability": "Open to full-time roles and select freelance work",
-      "headline": "I build government systems for Indonesia's <em>new capital</em>.",
-      "subheadline": "I'm Fathul, a fullstack developer at Otorita IKN. I take projects from a written spec to production. After hours I build explainers and tools about Indonesia.",
-      "fact_government": "government systems",
-      "fact_lab": "independent projects",
-      "fact_live": "live today",
+      "location": "Nusantara, East Kalimantan",
+      "local_time": "WITA, UTC+8, <clock></clock> local time",
+      "cta_cv_view": "View CV",
+      "headline": "I build government systems for Indonesia’s <em>new capital</em>.",
+      "subheadline": "I’m Fathul, a fullstack developer at Otorita IKN. I take projects from a written spec to production. After hours I build explainers and tools about Indonesia.",
       "cta_work": "See the government work",
-      "cta_cv": "Download CV",
-      "collage_label": "Screenshots of government systems"
+      "cta_cv": "Download CV"
     },
     "flagship": {
       "kicker": "Built for Nusantara · Otorita IKN",
@@ -30,39 +30,39 @@
       "view_all": "See all {count} government systems",
       "read": "Read the case study"
     },
+    "register": {
+      "title": "Government systems for Otorita IKN",
+      "col_system": "System",
+      "col_number": "What users notice",
+      "col_status": "Status",
+      "total": "{count} systems:",
+      "part_live": "{count} live",
+      "part_registration": "{count} with open registration",
+      "part_internal": "{count} behind the OIKN login",
+      "part_staging": "{count} on staging",
+      "part_waiting": "{count} waiting to launch",
+      "note": "Every number comes from the system’s own case study.",
+      "on_screen": "On screen"
+    },
+    "career": {
+      "title": "Shipping software to production since {year}",
+      "link": "The full CV",
+      "col_org": "Organisation",
+      "col_role": "Role",
+      "col_years": "Years"
+    },
     "lab": {
-      "kicker": "Independent lab · {count} projects",
+      "map_title": "{count} lab projects, by the problem they solve",
+      "map_also": "Plus {count} of the government systems above",
+      "map_all": "All {count}",
+      "map_foot": "Search all of them by name, topic or stack in the lab.",
       "title": "Things I build to understand them",
       "subtitle": "Explainers, data atlases, tools and games, mostly about Indonesia. Each one has its own write-up.",
-      "view_all": "Open the lab",
-      "tabs_label": "Project type"
+      "view_all": "Open the lab"
     },
     "process": {
       "title": "How I work",
-      "subtitle": "Every project starts as a written spec. That's how I move fast without losing track of why things were built.",
-      "steps": [
-        {
-          "label": "01 Spec",
-          "title": "Requirements, in writing",
-          "description": "Each project starts with a product requirements document: who it's for, what it does, and what success looks like."
-        },
-        {
-          "label": "02 Plan",
-          "title": "A technical plan before code",
-          "description": "The spec becomes a technical plan: stack, architecture, data model and the order to build things in."
-        },
-        {
-          "label": "03 Build",
-          "title": "Build, review, ship",
-          "description": "I build with Claude Code as my pair and review every change. The docs stay in the repo as a record of each decision."
-        }
-      ],
       "note": "I write a spec for every project, then build with Claude Code as my pair. The decisions, the review and the result are mine. This site was built the same way."
-    },
-    "stack": {
-      "title": "What I build with",
-      "subtitle": "Counted from the {total} projects on this site. Each row opens the projects that use it.",
-      "view_all": "See the full list"
     },
     "cta": {
       "title": "Hiring, or have a project in mind?",

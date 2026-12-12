@@ -12,16 +12,16 @@
     "whatsapp": "Chat di WhatsApp"
   },
   "home": {
+    "meta_title": "Andi Fathul Mukminin — Fullstack developer di Otorita IKN",
     "hero": {
       "availability": "Terbuka untuk posisi full-time dan proyek freelance tertentu",
+      "location": "Nusantara, Kalimantan Timur",
+      "local_time": "WITA, UTC+8, <clock></clock> waktu setempat",
+      "cta_cv_view": "Lihat CV",
       "headline": "Saya membangun sistem pemerintahan untuk <em>ibu kota baru</em> Indonesia.",
       "subheadline": "Saya Fathul, fullstack developer di Otorita IKN. Saya membawa proyek dari spesifikasi tertulis sampai produksi. Di luar jam kerja, saya membuat penjelasan interaktif dan alat tentang Indonesia.",
-      "fact_government": "sistem pemerintahan",
-      "fact_lab": "proyek mandiri",
-      "fact_live": "sudah live",
       "cta_work": "Lihat karya pemerintahan",
-      "cta_cv": "Unduh CV",
-      "collage_label": "Tangkapan layar sistem pemerintahan"
+      "cta_cv": "Unduh CV"
     },
     "flagship": {
       "kicker": "Dibangun untuk Nusantara · Otorita IKN",
@@ -30,39 +30,39 @@
       "view_all": "Lihat semua {count} sistem pemerintahan",
       "read": "Baca studi kasusnya"
     },
+    "register": {
+      "title": "Sistem pemerintahan untuk Otorita IKN",
+      "col_system": "Sistem",
+      "col_number": "Yang dirasakan pengguna",
+      "col_status": "Status",
+      "total": "{count} sistem:",
+      "part_live": "{count} live",
+      "part_registration": "{count} dengan pendaftaran terbuka",
+      "part_internal": "{count} di balik login OIKN",
+      "part_staging": "{count} di staging",
+      "part_waiting": "{count} menunggu peluncuran",
+      "note": "Setiap angka berasal dari studi kasus sistemnya sendiri.",
+      "on_screen": "Di layar"
+    },
+    "career": {
+      "title": "Merilis perangkat lunak ke produksi sejak {year}",
+      "link": "CV lengkap",
+      "col_org": "Organisasi",
+      "col_role": "Peran",
+      "col_years": "Tahun"
+    },
     "lab": {
-      "kicker": "Lab mandiri · {count} proyek",
+      "map_title": "{count} proyek lab, menurut masalah yang diselesaikan",
+      "map_also": "Ditambah {count} sistem pemerintahan di atas",
+      "map_all": "Semua {count}",
+      "map_foot": "Cari semuanya berdasarkan nama, topik, atau stack di lab.",
       "title": "Hal-hal yang saya bangun untuk memahaminya",
       "subtitle": "Penjelasan interaktif, atlas data, alat, dan game, sebagian besar tentang Indonesia. Masing-masing punya tulisannya sendiri.",
-      "view_all": "Buka lab",
-      "tabs_label": "Jenis proyek"
+      "view_all": "Buka lab"
     },
     "process": {
       "title": "Cara saya bekerja",
-      "subtitle": "Setiap proyek dimulai dari spesifikasi tertulis. Itu yang membuat saya bisa bergerak cepat tanpa lupa kenapa sesuatu dibangun.",
-      "steps": [
-        {
-          "label": "01 Spesifikasi",
-          "title": "Kebutuhan, ditulis dulu",
-          "description": "Setiap proyek dimulai dengan dokumen kebutuhan produk: untuk siapa, apa fungsinya, dan seperti apa hasil yang berhasil."
-        },
-        {
-          "label": "02 Rencana",
-          "title": "Rencana teknis sebelum kode",
-          "description": "Spesifikasi itu menjadi rencana teknis: stack, arsitektur, model data, dan urutan pengerjaannya."
-        },
-        {
-          "label": "03 Bangun",
-          "title": "Bangun, tinjau, rilis",
-          "description": "Saya membangun bersama Claude Code sebagai rekan kerja dan meninjau setiap perubahan. Dokumennya tetap ada di repo sebagai catatan setiap keputusan."
-        }
-      ],
       "note": "Saya menulis spesifikasi untuk setiap proyek, lalu membangunnya bersama Claude Code sebagai rekan kerja. Keputusan, tinjauan, dan hasilnya tetap tanggung jawab saya. Situs ini juga dibangun dengan cara yang sama."
-    },
-    "stack": {
-      "title": "Yang saya pakai untuk membangun",
-      "subtitle": "Dihitung dari {total} proyek di situs ini. Setiap baris membuka proyek yang memakainya.",
-      "view_all": "Lihat daftar lengkapnya"
     },
     "cta": {
       "title": "Sedang merekrut, atau punya proyek?",
