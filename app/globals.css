@@ -803,6 +803,299 @@
   margin: 1.5rem 0;
 }
 
+/* ------------------------------------------------------------------------
+   Case study (phase 06). Classes are prefixed cs-. Tokens only.
+   ------------------------------------------------------------------------ */
+@layer components {
+  /* Masthead fact row: 4 facts + actions at ≥1100; 4 + an actions row below;
+     2 × 2 + full-width actions under 640. */
+  .cs-facts {
+    margin-top: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 8.4fr) minmax(0, 2.2fr);
+    column-gap: var(--col-gap);
+    row-gap: 1rem;
+    align-items: start;
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 1rem 1.125rem;
+  }
+  .cs-facts dl {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 1.8fr) minmax(0, 1.6fr);
+    column-gap: var(--col-gap);
+    row-gap: 1rem;
+  }
+  .cs-facts dt { font-size: var(--text-label); font-weight: 500; color: var(--color-subtle); }
+  .cs-facts dd { margin-top: 0.3rem; font-size: var(--text-small); line-height: 1.45; color: var(--color-ink); }
+  .cs-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+  @media (max-width: 1099px) {
+    .cs-facts { grid-template-columns: minmax(0, 1fr); }
+    .cs-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 639px) {
+    .cs-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cs-actions > * { flex: 1 1 100%; }
+  }
+
+  /* Hero plate: full width, the file's own ratio. */
+  .cs-hero { margin-top: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem); }
+  .cs-hero-img { display: block; width: 100%; height: auto; }
+  .cs-hero[data-device='mobile'] .cs-hero-plate { max-width: 24rem; margin-inline: auto; }
+  @media (max-width: 639px) {
+    .cs-hero { margin-inline: calc(var(--gutter) * -1); }
+    .cs-hero .fm { display: none; }
+    .cs-hero figcaption { padding-inline: var(--gutter); }
+  }
+
+  /* Reading: chapter heads hang in cols 1–3, prose in cols 4–10 at the measure. */
+  .cs-reading { padding-top: var(--section); }
+  .cs-chapter {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+  .cs-chapter + .cs-chapter { margin-top: clamp(3rem, 2.4rem + 2.4vw, 4.5rem); }
+  /* Sticky inside its own grid area (row 1): it stays beside the first prose
+     block and lets go before the first figure, whose caption uses cols 1–3. */
+  .cs-chapter-h {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: calc(var(--header-h) + 3.75rem);
+    scroll-margin-top: calc(var(--header-h) + 3.75rem);
+    font-family: var(--font-heading);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .cs-block { grid-column: 4 / span 7; }
+  .cs-more { grid-column: 4 / span 9; }
+  .cs-hood-wrap { grid-column: 4 / span 9; }
+
+  .cs-prose {
+    max-width: var(--measure);
+    font-family: var(--font-heading);
+    font-size: var(--text-reading);
+    line-height: var(--text-reading--line-height, 1.66);
+    color: var(--color-prose);
+    text-wrap: pretty;
+  }
+  .cs-prose > * + * { margin-top: 1.05em; }
+  .cs-prose h3 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-family: var(--font-sans);
+    font-size: var(--text-decision);
+    font-weight: 600;
+    line-height: var(--text-decision--line-height, 1.35);
+    color: var(--color-ink);
+    text-wrap: balance;
+    scroll-margin-top: calc(var(--header-h) + 3.75rem);
+  }
+  .cs-prose > h3:first-child { margin-top: 0; }
+  .cs-prose h3 + * { margin-top: 0; }
+  .cs-prose a:not([class]) {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .cs-prose a:not([class]):hover { text-decoration-thickness: 2px; }
+  .cs-prose :where(ul, ol):not([class]) { padding-left: 1.25em; }
+  .cs-prose ul:not([class]) { list-style: disc; }
+  .cs-prose ol:not([class]) { list-style: decimal; }
+  .cs-prose :where(ul, ol):not([class]) > li + li { margin-top: 0.4em; }
+  .cs-prose li::marker { color: var(--color-subtle); }
+  .cs-prose strong { font-weight: 600; color: var(--color-ink); }
+  .cs-prose :where(em, i), .cs-tr {
+    font-family: var(--nf-serif-italic), var(--nf-serif-fallback), Georgia, serif;
+    font-style: italic;
+  }
+  .cs-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.05em 0.3em;
+    border-radius: var(--radius-control);
+    background: var(--color-sunk);
+  }
+  .cs-prose blockquote { padding-left: 1em; border-left: 2px solid var(--color-ink); color: var(--color-ink); }
+
+  /* Figures after the decision they prove: caption aside cols 1–3, image cols 4–12. */
+  .cs-fig {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+    margin-block: 2.5rem 1rem;
+  }
+  .cs-fig-aside { grid-column: 1 / span 3; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
+  .cs-fig-aside b { font-weight: 600; color: var(--color-ink); }
+  .cs-fig-main { grid-column: 4 / span 9; }
+  .cs-fig-main[data-device='mobile'] { grid-column: 4 / span 4; }
+  .cs-locator { position: relative; display: block; margin-bottom: 1rem; outline: 1px solid var(--color-line); background: var(--color-sheet); }
+  .cs-locator img { display: block; width: 100%; height: auto; }
+  .cs-locator i { position: absolute; border: 1.5px solid var(--color-ink); }
+  .cs-detail { position: relative; display: block; overflow: hidden; outline: 1px solid var(--color-line); background: var(--color-sheet); }
+  .cs-crop-img { position: absolute; max-width: none; height: auto !important; }
+  .cs-tr { display: block; margin-top: 0.5rem; font-size: 1rem; line-height: 1.45; color: var(--color-prose); }
+
+  @media (max-width: 899px) {
+    .cs-chapter-h { grid-column: 1 / -1; position: static; margin-bottom: 1rem; }
+    .cs-block, .cs-more, .cs-hood-wrap, .cs-fig-aside, .cs-fig-main { grid-column: 1 / -1; }
+    .cs-fig-aside { order: 2; margin-top: 0.875rem; }
+    .cs-locator { display: none; }
+    .cs-fig-main[data-device='mobile'] { grid-column: 1 / -1; max-width: 22rem; }
+  }
+
+  /* Under the hood: an engineer's spec sheet. */
+  .cs-hood-notes { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; color: var(--color-prose); }
+  .cs-hood-notes ul { list-style: none; padding: 0; }
+  .cs-hood-notes li { position: relative; margin-bottom: 0.75rem; padding-left: 1rem; break-inside: avoid; }
+  .cs-hood-notes li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 0.375rem; height: 1px; background: var(--color-ink); }
+  .cs-hood-notes :where(p, ul, ol) + :where(p, ul, ol) { margin-top: 0.75rem; }
+  .cs-hood-notes h3 { margin: 1rem 0 0.5rem; font-weight: 600; color: var(--color-ink); break-after: avoid; }
+  .cs-hood-notes strong { font-weight: 600; color: var(--color-ink); }
+  .cs-hood-notes a:not([class]) { color: var(--color-ink); text-decoration-line: underline; text-underline-offset: 0.18em; }
+  .cs-hood-notes code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.05em 0.3em;
+    border-radius: var(--radius-control);
+    background: var(--color-sunk);
+  }
+  @media (min-width: 1024px) { .cs-hood-notes { columns: 2; column-gap: 2.5rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    details.cs-hood[open] > .cs-hood-body { animation: cs-settle var(--dur-state, 220ms) var(--ease-enter) both; }
+  }
+
+  /* Running head (fixed under the site header) and its progress rule. */
+  .cs-running {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--header-h);
+    z-index: 40;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+    translate: 0 -110%;
+    visibility: hidden;
+    transition: translate 240ms var(--ease-standard), visibility 0s linear 240ms;
+  }
+  .cs-running[data-on] { translate: 0 0; visibility: visible; transition: translate 240ms var(--ease-standard), visibility 0s; }
+  .cs-running-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 2.75rem;
+    max-width: var(--container-page); /* = max-w-page: 1200 px of content plus the gutters */
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .cs-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-ink);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  @supports (animation-timeline: scroll()) {
+    .cs-progress { animation: cs-grow linear both; animation-timeline: scroll(root block); }
+  }
+  @supports not (animation-timeline: scroll()) {
+    .cs-progress { display: none; }
+  }
+  .cs-contents {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: min(24rem, calc(100vw - 1rem));
+    max-height: min(70vh, 32rem);
+    overflow: auto;
+    padding-block: 0.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-dialog);
+    background: var(--color-sheet);
+    color: var(--color-ink);
+  }
+
+  /* Lightbox */
+  .cs-lightbox::backdrop { background: color-mix(in srgb, var(--color-paper) 80%, transparent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-lightbox[open] { animation: cs-fade var(--dur-state, 220ms) var(--ease-enter) both; }
+  }
+
+  .cs-print-only { display: none; }
+}
+
+@keyframes cs-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cs-fade { from { opacity: 0; } }
+@keyframes cs-settle { from { opacity: 0; translate: 0 4px; } }
+
+/* Directional page moves (case-study next / previous / back to the index).
+   Only the article moves; the header and the screenshot morph do not. */
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-slide-from { from { translate: var(--vt-from) 0; } }
+@keyframes vt-slide-to { to { translate: var(--vt-to) 0; } }
+::view-transition-old(.nav-forward) {
+  --vt-to: -40px;
+  animation: var(--dur-exit, 160ms) var(--ease-exit) both vt-fade-out, var(--dur-move, 320ms) var(--ease-standard) both vt-slide-to;
+}
+::view-transition-new(.nav-forward) {
+  --vt-from: 40px;
+  animation: var(--dur-state, 220ms) var(--ease-enter) var(--dur-exit, 160ms) both vt-fade-in, var(--dur-move, 320ms) var(--ease-standard) both vt-slide-from;
+}
+::view-transition-old(.nav-back) {
+  --vt-to: 40px;
+  animation: var(--dur-exit, 160ms) var(--ease-exit) both vt-fade-out, var(--dur-move, 320ms) var(--ease-standard) both vt-slide-to;
+}
+::view-transition-new(.nav-back) {
+  --vt-from: -40px;
+  animation: var(--dur-state, 220ms) var(--ease-enter) var(--dur-exit, 160ms) both vt-fade-in, var(--dur-move, 320ms) var(--ease-standard) both vt-slide-from;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.nav-forward), ::view-transition-new(.nav-forward),
+  ::view-transition-old(.nav-back), ::view-transition-new(.nav-back) { animation: none !important; }
+}
+
+/* Case study on paper: a dossier someone can forward. Title and standfirst
+   stay on page 1, body ink is black, Under the hood is expanded, captions
+   print, and the last block says how to reach Fathul. */
+@media print {
+  @layer components {
+    .cs-running, .cs-next, .cs-lightbox, [data-print-hide], .cs-locator, .cs-article .fm { display: none !important; }
+    .cs-print-only { display: block !important; }
+    .cs-article,
+    .cs-article :where(h1, h2, h3, p, li, dt, dd, span, b, strong, a, figcaption) { color: #111 !important; }
+    .cs-article :where(.cs-fig-aside, .cs-hero figcaption, .cs-facts dt) { color: #333 !important; }
+    .cs-article .bg-band { background: #fff !important; border: 1px solid #999; }
+    .cs-facts, .cs-hero, .cs-fig, .cs-glance li { break-inside: avoid; }
+    .cs-hero { margin-top: 6mm; }
+    .cs-hero .cs-hero-img { width: auto !important; max-height: 11cm; margin-inline: auto; }
+    .cs-glance, .cs-reading { padding-top: 6mm !important; }
+    .cs-chapter { display: block; }
+    .cs-chapter + .cs-chapter { margin-top: 6mm; }
+    .cs-chapter-h { position: static; margin: 0 0 2mm; font-size: 15pt; }
+    .cs-prose { max-width: none; font-size: 10.5pt; line-height: 1.5; }
+    .cs-prose h3 { margin-top: 5mm; padding-top: 3mm; font-size: 11pt; }
+    .cs-fig { display: block; margin: 4mm 0; }
+    .cs-fig-aside { margin-top: 2mm; font-size: 9pt; }
+    .cs-fig-main img:not(.cs-crop-img) { width: auto !important; max-height: 9cm; }
+    .cs-detail { max-height: 9cm; }
+    details.cs-hood::details-content { content-visibility: visible; display: block; }
+    details.cs-hood summary > span[aria-hidden] { display: none; }
+    .cs-hood-notes { columns: 2; column-gap: 8mm; font-size: 9pt; }
+  }
+}
+
 /* =========================================================================
    ALTERNATE PALETTE "Tinta" (ink & bone). A drop-in for the owner who wants
    the site dark. NOT a theme toggle: one palette ships.
