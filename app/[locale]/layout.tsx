@@ -126,8 +126,12 @@ export default async function LocaleLayout({
   };
 
   return (
+    // data-scroll-behavior: Next 16 only switches the CSS smooth scroll off
+    // during navigation when this is set, so route changes jump to the top
+    // instantly and the card → case-study morph lands where it should.
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body>
