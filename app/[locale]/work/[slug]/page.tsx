@@ -76,7 +76,8 @@ export async function generateMetadata({
     path: `/work/${slug}`,
     title: project.title,
     description: project.tagline,
-    image: project.hero || '/og.png',
+    // Per-project share card, generated at build time by app/og/[file]/route.tsx.
+    image: `/og/${slug}-${locale}.png`,
     type: 'article',
   });
 }

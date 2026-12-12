@@ -8,7 +8,7 @@ import { hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { SITE_URL, SITE_NAME, PERSON } from '@/lib/site';
-import { getProjectSummaries } from '@/lib/content';
+import { getAllProjectSlugs, getTrackProjects } from '@/lib/content';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Analytics from '@/components/Analytics';
@@ -87,13 +87,11 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: 'a11y' });
 
   // The search palette's index: just enough to match and label a result.
-  const paletteProjects = getProjectSummaries(locale).map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    tagline: p.tagline,
-    track: p.track,
-    terms: p.terms,
-  }));
+  // The palette fetches /<locale>/search-index.json on first use. The header
+  // needs only the count (palette placeholder) and which case studies are
+  // government systems (nav marking).
+  const projectCount = getAllProjectSlugs().length;
+  const govSlugs = getTrackProjects('government').map((p) => p.slug);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -134,7 +132,7 @@ export default async function LocaleLayout({
           >
             {t('skip_to_content')}
           </a>
-          <Header projects={paletteProjects} />
+          <Header projectCount={projectCount} govSlugs={govSlugs} />
           {/* The skip link focuses this. It kept outline-none, so nothing
               confirmed the jump had happened. */}
           <main

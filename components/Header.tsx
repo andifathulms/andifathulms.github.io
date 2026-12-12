@@ -4,10 +4,10 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Link, usePathname } from '@/i18n/navigation';
 import LocaleSwitcher from './LocaleSwitcher';
-import CommandPalette, { type PaletteProject } from './CommandPalette';
+import CommandPalette from './CommandPalette';
 import { useEffect, useRef, useState } from 'react';
 
-export default function Header({ projects }: { projects: PaletteProject[] }) {
+export default function Header({ projectCount, govSlugs }: { projectCount: number; govSlugs: string[] }) {
   const t = useTranslations('nav');
   const ta = useTranslations('a11y');
   const pathname = usePathname();
@@ -27,7 +27,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
   // Case studies of both tracks live at /work/<slug>. Mark the index of the
   // project's own track: Work for government systems, Lab for the rest.
   const caseSlug = path.startsWith('/work/') ? path.slice('/work/'.length) : null;
-  const caseTrack = caseSlug ? projects.find((p) => p.slug === caseSlug)?.track : undefined;
+  const caseTrack = caseSlug ? (govSlugs.includes(caseSlug) ? 'government' : 'lab') : undefined;
   const currentFor = (href: string): 'page' | 'true' | undefined => {
     if (path === href) return 'page';
     if (caseTrack === 'government' && href === '/work') return 'true';
@@ -151,7 +151,7 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
         {/* One palette instance for every width — two would each bind ⌘K.
             On mobile it sits beside the menu button. */}
         <div className="ml-auto flex items-center gap-3 md:ml-5">
-          <CommandPalette projects={projects} pages={palettePages} />
+          <CommandPalette projectCount={projectCount} pages={palettePages} />
         <button
           ref={toggleRef}
           className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded text-muted hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

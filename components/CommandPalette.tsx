@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import TrackMark from './TrackMark';
 import type { Track } from '@/lib/project';
@@ -42,10 +42,10 @@ function escapeRegExp(text: string): string {
  * from the browser rather than from hand-rolled traps.
  */
 export default function CommandPalette({
-  projects,
+  projectCount,
   pages,
 }: {
-  projects: PaletteProject[];
+  projectCount: number;
   pages: { href: string; label: string }[];
 }) {
   const t = useTranslations('palette');
@@ -54,6 +54,21 @@ export default function CommandPalette({
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  const locale = useLocale();
+  // The index is a static file per locale (app/[locale]/search-index.json),
+  // fetched on first hover, focus or open instead of riding along in every page.
+  const [projects, setProjects] = useState<PaletteProject[]>([]);
+  const requested = useRef(false);
+  const loadIndex = useCallback(() => {
+    if (requested.current) return;
+    requested.current = true;
+    fetch(`/${locale}/search-index.json`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data: PaletteProject[]) => setProjects(data))
+      .catch(() => {
+        requested.current = false;
+      });
+  }, [locale]);
   // Platform only affects the hint label; the shortcut accepts both keys.
   // The server snapshot assumes Mac so the prerendered label is stable.
   const isMac = useSyncExternalStore(
@@ -63,11 +78,12 @@ export default function CommandPalette({
   );
 
   const open = useCallback(() => {
+    loadIndex();
     setQuery('');
     setActive(0);
     dialog.current?.showModal();
     input.current?.focus();
-  }, []);
+  }, [loadIndex]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -138,6 +154,8 @@ export default function CommandPalette({
       <button
         type="button"
         onClick={open}
+        onMouseEnter={loadIndex}
+        onFocus={loadIndex}
         aria-label={t('open')}
         className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-line-strong px-2.5 text-sm text-muted transition-colors hover:border-ink hover:text-ink"
       >
@@ -176,7 +194,7 @@ export default function CommandPalette({
               setActive(0);
             }}
             onKeyDown={onKeyDown}
-            placeholder={t('placeholder', { count: projects.length })}
+            placeholder={t('placeholder', { count: projectCount })}
             autoComplete="off"
             className="h-14 w-full bg-transparent text-body text-ink placeholder:text-subtle focus:outline-none"
           />
