@@ -1,179 +1,181 @@
-import * as si from 'simple-icons';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { PROFILE, mailtoHref, whatsappHref } from '@/lib/profile';
+import { getProfile } from '@/lib/profile.server';
+import { routeMetadata } from '@/lib/site';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
 import CopyButton from '@/components/CopyButton';
-import { CONTACT, routeMetadata } from '@/lib/site';
+import HoverPrefetchLink from '@/components/HoverPrefetchLink';
+import LocalTime from '@/components/LocalTime';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'contact' });
-  return routeMetadata({
-    locale,
-    path: '/contact',
-    title: t('title'),
-    description: t('subtitle'),
-  });
+  return routeMetadata({ locale, path: '/contact', title: t('title'), description: t('subtitle') });
 }
 
-// LinkedIn is no longer distributed by simple-icons (trademark request).
-const LINKEDIN_PATH =
-  'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z';
-
-function ChannelIcon({ name }: { name: string }) {
-  const cls = 'w-[18px] h-[18px]';
-  if (name === 'whatsapp') {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
-        <path d={si.siWhatsapp.path} />
-      </svg>
-    );
-  }
-  if (name === 'linkedin') {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
-        <path d={LINKEDIN_PATH} />
-      </svg>
-    );
-  }
-  if (name === 'resume') {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
-        <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-        <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z" />
-        <path d="M9 13h6M9 17h4" />
-      </svg>
-    );
-  }
-  // email
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={cls}>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3.5 7 8.5 6 8.5-6" />
-    </svg>
-  );
+interface Channel {
+  key: string;
+  term: string;
+  value: ReactNode;
+  /** Right-hand control or note; `sideClass` places it on small screens. */
+  side?: ReactNode;
+  sideClass?: string;
 }
 
-export default async function ContactPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+// inline-flex + min-h-touch: each value is its row's link, not a link inside
+// running text, so it gets the 44 px target (as on the back cover).
+const BIG_LINK =
+  'inline-flex min-h-touch items-center font-heading text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] text-ink underline decoration-line-strong decoration-1 underline-offset-[0.18em] hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
+const QUIET_LINK =
+  'inline-flex min-h-touch items-center text-body text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
+
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'contact' });
+  const profile = await getProfile(locale);
+  const idFirst = locale === 'id';
 
-  const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(t('email_subject'))}`;
-  const whatsapp = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t('whatsapp_message'))}`;
+  const mailto = mailtoHref(t('email_subject'));
+  const wa = whatsappHref(t('whatsapp_message'));
+
+  const email: Channel = {
+    key: 'email',
+    term: t('email_label'),
+    value: (
+      <a href={mailto} className={`${BIG_LINK} [overflow-wrap:anywhere]`}>
+        {PROFILE.email}
+      </a>
+    ),
+    side: (
+      <CopyButton
+        value={PROFILE.email}
+        copyLabel={t('copy')}
+        copiedLabel={t('copied')}
+        announcement={t('copied_announcement')}
+        failedLabel={t('copy_failed')}
+      />
+    ),
+    sideClass: 'col-start-2 row-span-2 row-start-1 self-center sm:col-start-3 sm:row-span-1',
+  };
+  const whatsapp: Channel = {
+    key: 'whatsapp',
+    term: t('whatsapp_label'),
+    value: (
+      <a href={wa} className={`${BIG_LINK} whitespace-nowrap`}>
+        {PROFILE.whatsappDisplay}
+      </a>
+    ),
+    side: <span className="text-label text-subtle">{t('wa_aside')}</span>,
+    sideClass: 'col-span-2 row-start-3 sm:col-span-1 sm:col-start-3 sm:row-start-1',
+  };
+  const channels: Channel[] = [
+    ...(idFirst ? [whatsapp, email] : [email, whatsapp]),
+    {
+      key: 'linkedin',
+      term: 'LinkedIn',
+      value: (
+        <a href={PROFILE.linkedin} className={QUIET_LINK}>
+          {PROFILE.linkedin.replace('https://', '')}
+        </a>
+      ),
+    },
+    {
+      key: 'cv',
+      term: 'CV',
+      value: (
+        <HoverPrefetchLink href="/cv" className={QUIET_LINK}>
+          {t('cv_view')}
+        </HoverPrefetchLink>
+      ),
+      side: (
+        <a href={PROFILE.cvPdf} download className={`${QUIET_LINK} text-small`}>
+          {t('cv_pdf')}
+        </a>
+      ),
+      sideClass: 'col-start-2 row-span-2 row-start-1 self-center sm:col-start-3 sm:row-span-1',
+    },
+  ];
+
+  const templates = [
+    { key: 'role', title: t('tpl_role'), note: t('note_role'), subject: t('tpl_role_subject'), body: t('tpl_role_body'), wa: t('tpl_role_wa') },
+    { key: 'project', title: t('tpl_project'), note: t('note_project'), subject: t('tpl_project_subject'), body: t('tpl_project_body'), wa: t('tpl_project_wa') },
+  ];
+
+  const emailButton = (href: string, label: string, primary = false, aria?: string) => (
+    <Button key="e" href={href} variant={primary ? 'primary' : 'secondary'} aria-label={aria}>
+      {label}
+    </Button>
+  );
+  const waButton = (href: string, label: string, primary = false, aria?: string) => (
+    <Button key="w" href={href} variant={primary ? 'primary' : 'secondary'} aria-label={aria}>
+      {label}
+    </Button>
+  );
 
   return (
-    <div className="pt-page-top pb-section px-gutter">
-      <div className="max-w-page mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Left: intro */}
-          <div>
-            <h1 className="font-heading text-h1 font-normal text-ink mb-4">
-              {t('title')}
-            </h1>
-            <p className="font-heading text-h3 text-muted mb-6">{t('subtitle')}</p>
-
-            {/* Availability status */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 mb-8">
-              <span aria-hidden="true" className="inline-flex h-2 w-2 rounded-full bg-lab" />
-              <span className="text-sm text-muted">{t('availability')}</span>
-            </div>
-
-            <p className="text-muted leading-relaxed mb-8">{t('body')}</p>
-
-            <p className="text-body text-muted border-t border-line pt-6 max-w-md">
-              {t('note')}
-            </p>
-          </div>
-
-          {/* Right: channels */}
-          <div>
-            <p className="font-mono text-meta text-subtle uppercase tracking-wider mb-6">
-              {t('channels_label')}
-            </p>
-
-            {/* Primary — the one clear CTA the page is built around. WhatsApp
-                carries a pre-filled message, so it's the lowest-friction path
-                to an actual reply; it gets the site's real primary-button
-                treatment instead of sharing weight with three other links. */}
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-media bg-gold px-5 py-4 text-navy transition-colors hover:bg-gold/90 mb-4"
-            >
-              <ChannelIcon name="whatsapp" />
-              <div>
-                <p className="font-mono text-meta uppercase tracking-wider text-navy/70 mb-1">
-                  {t('whatsapp_label')}
-                </p>
-                <span className="font-medium">{t('whatsapp_cta')}</span>
-              </div>
-            </a>
-
-            {/* Secondary — the whole row is the mailto link now; Copy sits
-                below as its own smaller affordance instead of a sibling
-                control fighting the row for the same click. */}
-            <a
-              href={mailto}
-              className="group flex items-center gap-4 rounded-media border border-control bg-deck px-5 py-4 transition-colors hover:border-ink mb-2"
-            >
-              <span className="text-subtle transition-colors group-hover:text-ink">
-                <ChannelIcon name="email" />
-              </span>
-              <div className="min-w-0">
-                <p className="font-mono text-meta uppercase tracking-wider text-subtle mb-1">
-                  {t('email_label')}
-                </p>
-                <span className="text-ink break-all">{CONTACT.email}</span>
-              </div>
-            </a>
-            <div className="flex justify-end mb-8">
-              <CopyButton
-                value={CONTACT.email}
-                copyLabel={t('copy')}
-                copiedLabel={t('copied')}
-                announcement={t('copied_announcement')}
-                failedLabel={t('copy_failed')}
-              />
-            </div>
-
-            {/* Tertiary — browsed, not acted on; a quieter list below a
-                break instead of two more rows sharing the channels' weight. */}
-            <div className="border-t border-line pt-6">
-              <p className="font-mono text-meta text-subtle uppercase tracking-wider mb-3">
-                {t('also_label')}
-              </p>
-              <div className="flex flex-col gap-3">
-                <a
-                  href={CONTACT.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group min-h-touch inline-flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-ink"
-                >
-                  <ChannelIcon name="linkedin" />
-                  {t('linkedin_cta')}
-                </a>
-                <a
-                  href={CONTACT.cvPdf}
-                  download
-                  className="group min-h-touch inline-flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-ink"
-                >
-                  <ChannelIcon name="resume" />
-                  {t('resume_download')}
-                </a>
-              </div>
-            </div>
-          </div>
+    <Container className="pb-(--section) pt-[clamp(1.5rem,1rem+2vw,3rem)]">
+      <header className="max-w-doc">
+        <h1 className="text-balance font-heading text-display text-ink">{t('subtitle')}</h1>
+        <p className="mt-5 inline-flex items-baseline gap-2.5 text-body text-ink">
+          <span aria-hidden="true" className="inline-block size-2 shrink-0 rounded-full bg-live" />
+          {profile.availability}
+        </p>
+        {/* 03's reply_line with the live time; body_v2 until the time is known (globals.css .clock-line) */}
+        <div className="clock-line mt-2 max-w-measure text-body text-prose">
+          <p className="clock-live">{t.rich('reply_line', { clock: () => <LocalTime locale={locale} /> })}</p>
+          <p className="clock-static">{t('body_v2')}</p>
         </div>
-      </div>
-    </div>
+        <div className="mt-7 flex flex-wrap gap-3">
+          {idFirst
+            ? [waButton(wa, t('whatsapp_cta'), true), emailButton(mailto, t('email_me'))]
+            : [emailButton(mailto, t('email_me'), true), waButton(wa, t('whatsapp_cta'))]}
+        </div>
+      </header>
+
+      <dl className="mt-12 border-t border-ink">
+        {channels.map((c) => (
+          <div
+            key={c.key}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 border-b border-line py-3 sm:min-h-16 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
+          >
+            <dt className="col-start-1 row-start-1 text-label font-medium text-subtle">{c.term}</dt>
+            <dd className="col-start-1 row-start-2 min-w-0 sm:col-start-2 sm:row-start-1">{c.value}</dd>
+            {c.side && <dd className={c.sideClass}>{c.side}</dd>}
+          </div>
+        ))}
+      </dl>
+
+      <section aria-labelledby="drafts" className="mt-16">
+        <h2 id="drafts" className="font-heading text-h2 font-normal text-ink">{t('templates_title')}</h2>
+        <p className="mt-2 max-w-measure text-body text-muted">{t('tpl_hint')}</p>
+        <div className="mt-6 grid gap-x-(--col-gap) gap-y-10 md:grid-cols-2">
+          {templates.map((x) => {
+            const viaEmail = emailButton(
+              mailtoHref(x.subject, x.body),
+              t('email_label'),
+              false,
+              t('tpl_aria', { channel: t('email_label'), template: x.title })
+            );
+            const viaWa = waButton(
+              whatsappHref(x.wa),
+              t('whatsapp_label'),
+              false,
+              t('tpl_aria', { channel: t('whatsapp_label'), template: x.title })
+            );
+            return (
+              <div key={x.key} className="border-t border-ink pt-4">
+                <h3 className="font-heading text-h4 text-ink">{x.title}</h3>
+                <p className="mt-2 text-body text-prose">{x.note}</p>
+                <div className="mt-4 flex flex-wrap gap-3">{idFirst ? [viaWa, viaEmail] : [viaEmail, viaWa]}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </Container>
   );
 }
