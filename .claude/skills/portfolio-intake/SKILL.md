@@ -1,14 +1,17 @@
 ---
 name: portfolio-intake
-description: Turn a project's PORTFOLIO_CONTEXT.md (schema portfolio-context/v2) into its case study on the AFM Studio site — meta.json, en.mdx and id.mdx — following VOICE.md. Use when the user runs /portfolio-intake, says a project's portfolio context was updated or exported, asks to add a new project to the portfolio, or asks to process pending contexts.
+description: Turn a project's PORTFOLIO_CONTEXT.md (schema portfolio-context/v3; v2 accepted) into its case study on the AFM Studio site — meta.json, en.mdx, id.mdx and its screens — following VOICE.md. Use when the user runs /portfolio-intake, says a project's portfolio context was updated or exported, asks to add a new project to the portfolio, or asks to process pending contexts.
 ---
 
 # Portfolio intake
 
 You are updating the AFM Studio portfolio from a fact sheet. The fact sheet is
 `content/projects/<slug>/PORTFOLIO_CONTEXT.md`, written in another repository
-by the prompt in `docs/portfolio-intake/EXPORT_PROMPT.md`. Your output is three
-files in the same folder: `meta.json`, `en.mdx`, `id.mdx`. Nothing else changes.
+by the prompt in `docs/portfolio-intake/EXPORT_PROMPT.md`. Your output is `meta.json`, `en.mdx` and `id.mdx` in that folder, the
+project's images under `public/images/projects/<slug>/` plus
+`content/projects/<slug>/og-hero.jpg` (all made by `npm run media`), and, for a
+new government system only, one line appended to `content/showcase.json`.
+Nothing else changes.
 
 Your job is to be a careful editor, not a writer. Every sentence you publish
 must be traceable to the fact sheet or to the current case study. When in
@@ -44,6 +47,10 @@ Run `node scripts/check-context.mjs <slug>`.
 4. Reference shape and tone, all three files each: `content/projects/lantara/`
    for government work, `content/projects/pola-hujan/` for lab work. If the
    slug you're processing is one of these, use `content/projects/cubiq/`.
+5. `content/showcase.json` — where government work and the selected list stand.
+6. `ls content/projects/<slug>/_incoming/` — the owner's raw captures, icon and
+   clip, if any. Never commit this folder (it is git-ignored).
+```
 
 ## Step 3 — Build the fact ledger (write it out, keep it for the report)
 
@@ -92,8 +99,7 @@ exists, make no usage claim with a number.
 - **New project** (no `meta.json`): build every field from the mapping below.
 - **Update**: edit, don't rewrite. Keep every existing sentence whose facts are
   still in the ledger. Change only what the fact sheet changes, add what it
-  adds, remove what it contradicts. Keep `order`, `featured`, `heroImage` and
-  extra `categoryTags` unless the user asked otherwise.
+  adds, remove what it contradicts. Keep `media.hero`, `media.focus`, `media.privacyReviewed`, `statusNote`, `topics` and extra `categoryTags` unless the user asked otherwise.
 - STOP if the fact sheet's `track` differs from the project's current track.
 
 ## Step 5 — Metrics (the most common mistake — read twice)
@@ -124,37 +130,79 @@ How to choose 3–4:
 The same rule applies to prose: codebase counts appear only under
 "Under the hood".
 
-## Step 6 — meta.json mapping
+## Step 6 — meta.json mapping (manifest v2)
 
 | Field | Rule |
 | --- | --- |
+| `manifest` | `2` |
 | `slug` | frontmatter `slug` (must equal the folder name) |
 | `title` | fact sheet `title` |
+| `track` | fact sheet `track`. STOP if it differs from the existing manifest. |
+| `problemShape` | fact sheet |
+| `topics` | v3: fact sheet `topics`. v2: propose one key from `content/taxonomy.json` by subject and say so in the report. Government: `[]`. Update: keep the existing value. |
 | `tagline` | VOICE.md tagline formula, ≤ 18 words, no em-dash, no final full stop, no stack names. From section 1. Update: keep the old one unless it's contradicted. |
 | `glance.for` | who uses it, ≤ 12 words, from section 2 |
 | `glance.result` | the outcome as a fragment, ≤ 14 words, starting with the status word itself, never with "Is"/"It is": "Live at aksara.ikn.go.id, built solo since July 2026", "Internal to OIKN; login required". No codebase counts, no usage numbers without a people row. |
 | `skills` | 3–4 recruiter-searchable skills from sections 4 and 7. Not library names. Update: keep unless wrong. |
-| `categoryTags` | contains `"Government"` iff `track` is `government`. New lab: `["Personal Project", "Web App"]`. New government: `["Government", "Web App"]`. Keep extra tags. |
-| `problemShape` | fact sheet |
-| `techStack` | fact sheet, same order |
-| `status` | `live`, `staging`, `internal` → `"active"`; `private`, `unreleased` → `"private"` |
+| `categoryTags` | search keywords only. New lab: `["Personal Project", "Web App"]`. New government: `["Government", "Web App"]`. Keep extra tags. |
+| `techStack` | fact sheet, same order, with names from `content/stack.json` `aliases` resolved (write "D3", never "D3.js") |
 | `role` | fact sheet `role`, Title Case ("Solo Developer") |
-| `timeframe` | same month → `"Aug 2026"`; same year → `"May – Jul 2026"`; across years → `"Dec 2025 – Feb 2026"`; ongoing → `"Jun 2025 – present"`. En dash with spaces, three-letter English months. |
-| `liveUrl` | `live`/`internal` → `liveUrl`; `staging` → `stagingUrl`; `private`/`unreleased` → `null` |
-| `liveIsStaging` | `true` only for `staging`; otherwise omit the key |
+| `team` | `solo` → `1`; `team of N` → `N` |
+| `dates` | `start` and `end` exactly as the fact sheet's `timeframe` (`YYYY-MM-DD` or `"ongoing"`); `launched` = frontmatter `launched` (date or `null`) |
+| `release` | frontmatter `status`, except: `live` with `access: internal` → `internal`; `live` with `access: registration` → `registration` |
+| `statusNote` | leave as it is; never invent one. New projects: omit unless the owner gives one. |
 | `access` | fact sheet |
-| `githubUrl` | fact sheet (`null` if private) |
-| `heroImage` | update: keep. New: `/images/projects/<slug>/hero.webp` if it exists, else `/images/projects/<slug>/cover.svg`, and report that a screenshot is needed. |
-| `order` | update: keep. New: highest existing `order` + 1. |
-| `featured` | update: keep. New: `false`. |
+| `liveUrl` | `live`/`internal` → `liveUrl` (may be `null` for an internal tool); otherwise `null` |
+| `stagingUrl` | fact sheet `stagingUrl` (or `null`) |
+| `repos` | v3: fact sheet `repos` as `[{ "url", "label": { "en", "id" }, "public" }]` (`label` only when 2+; "Backend"/"Frontend" read the same in both languages). v2: `githubUrl` → `[{ "url": <without .git>, "public": true }]`; `null` → `[]`. |
+| `domain` | government only: what the system is, ≤ 4 words, `{en, id}`, from section 1 ("Permit engine" / "Mesin perizinan"). Update: keep. |
+| `problem` | government only: the problem in one sentence, ≤ 24 words, `{en, id}`, from section 2; numbers only from the ledger. Update: keep unless contradicted. |
+| `headline` | index of the metric a user would feel most (default `0`), or `"result"` when no metric fits and `glance.result` should be shown instead. Update: keep. |
+| `outcome` | index of the "In numbers" metric; omit when it equals `headline`. Update: keep. |
 | `metrics` | Step 5 |
+| `media` | Step 6a |
 | `id` | Indonesian `tagline`, `glance`, `skills`, `metrics` (same count, same values; values may use Indonesian number formatting) |
-| `source` | `{ "schema": "portfolio-context/v2", "generated": "<frontmatter generated>" }` |
+| `source` | `{ "schema": <frontmatter schema>, "generated": <frontmatter generated>, "repo": <frontmatter repo> }` |
 
-Key order: `slug, title, tagline, glance, skills, categoryTags, problemShape,
-techStack, status, role, timeframe, liveUrl, liveIsStaging, access, githubUrl,
-heroImage, order, featured, metrics, id, source`. Two-space indent, UTF-8 (no
-`\u` escapes), trailing newline.
+Key order: `manifest, slug, title, track, problemShape, topics, tagline,
+glance, skills, categoryTags, techStack, role, team, dates, release,
+statusNote, access, liveUrl, stagingUrl, repos, domain, problem, headline,
+outcome, surfaces, metrics, media, id, source`.
+Two-space indent, UTF-8 (no `\u` escapes), trailing newline. Never write
+`order`, `featured`, `heroImage`, `status`, `liveIsStaging`, `githubUrl` or
+`timeframe`: they are v1 fields and the content check rejects them.
+
+## Step 6a — Media and captions
+
+1. If `_incoming/` has files, run `npm run media -- <slug>`. It converts the
+   PNGs into `screens/*.webp`, makes every thumb and `og-hero.jpg`, converts
+   the icon and the clip, and adds `file`, `device`, `W`, `H` to
+   `media.screens` with empty captions. With no `_incoming/` and existing
+   screens, skip to step 3.
+2. Open every new file in `public/images/projects/<slug>/screens/` with the
+   Read tool. If any shows a person's name (other than the owner's), an
+   NIP/NIK, a phone number, an email, a face, or someone else's messages:
+   STOP. List the files and ask the owner for demo-data or blurred captures.
+   Never crop, blur or edit a screenshot yourself.
+3. Write `caption {en, id}` for every screen: from section 10's caption columns
+   (v3), or from what the screen visibly shows plus section 10's line (v2).
+   ≤ 12 words, no final full stop, states what is on screen. A number only if
+   it is in the ledger. Add `alt {en, id}` only when the caption isn't enough
+   to describe the image.
+4. Set `decision` from section 10's Decision column, as the position of the
+   matching `###` under `## What I built` (keep the same order in en.mdx and
+   id.mdx). Set `data`: `none` → `"real"`, `demo` → `"demo"`, `blurred` →
+   `"blurred"`.
+5. `media.hero`: keep the existing one. For a new project the media script
+   picks the first desktop screen; if another screen shows the product
+   better, set it and run `npm run media -- <slug> --derive`. Say which in
+   the report.
+6. Never set `media.privacyReviewed`. For a government or non-public project
+   with screens, tell the owner the build fails until they look at every
+   screen and set it to that day's date.
+7. A new government system: append its slug to `work` in
+   `content/showcase.json` and say so in the report. Never edit `selected` or
+   `homePreview`, and never reorder `work`, unless the owner asks.
 
 ### Status words — use exactly these ideas, nothing stronger
 
@@ -216,7 +264,8 @@ Run all of these. Fix what they flag. Don't commit until they pass.
    count and metric warnings are never acceptable. Any other kept warning
    needs a reason in the report.
 2. `node -e "JSON.parse(require('fs').readFileSync('content/projects/<slug>/meta.json','utf8'))"`
-3. `node scripts/check-assets.mjs`
+3. `node scripts/check-assets.mjs && npm run check:content -- <slug>` — image
+   budgets, captions in both languages, thumbs, decisions, the privacy gate.
 4. `node scripts/check-intake.mjs <slug>` — the machine half of the audit:
    unsourced numbers, a next-steps section, launch dates without `launched`
    (including "since launch"), status words, unknown hostnames, usage claims
@@ -234,10 +283,12 @@ if you couldn't.
 
 ## Step 10 — Commit
 
-One project per commit, only its three files:
+One project per commit, only its own files:
 
 ```
-git add content/projects/<slug>/meta.json content/projects/<slug>/en.mdx content/projects/<slug>/id.mdx
+git add content/projects/<slug>/meta.json content/projects/<slug>/en.mdx content/projects/<slug>/id.mdx \
+        content/projects/<slug>/og-hero.jpg public/images/projects/<slug>/
+git add content/showcase.json   # only if Step 6a appended a government slug
 git commit -m "content(<slug>): take in portfolio context of <generated date>
 
 <what changed, as facts: "metrics: X → Y", "status wording: staging → live",
@@ -266,3 +317,10 @@ items withheld (by category); validator and lint warnings; open questions.
 - Say "in production" or "live since" beyond what the frontmatter supports.
 - Edit `PORTFOLIO_CONTEXT.md`, other projects, components or messages.
 - Record `source` if Step 9 failed.
+- Set `media.privacyReviewed`, or publish a screen with someone else's
+  personal data on it.
+- Edit `showcase.selected` or `showcase.homePreview`, or reorder `showcase.work`,
+  without the owner asking.
+- Commit `_incoming/` or anything in it.
+- Write v1 fields (`order`, `featured`, `heroImage`, `status`, `githubUrl`,
+  `liveIsStaging`, `timeframe`).

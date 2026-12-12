@@ -25,6 +25,8 @@
  *               N must take N from a section 5 row about people (users, staff,
  *               employees, visitors…). "43 units the system files documents
  *               under" is not "43 units use it".
+ *  9. repo      meta.source.repo equals the fact sheet's repo
+ *  (1 also covers screen captions in both languages)
  */
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -122,7 +124,8 @@ const claimText = [
   meta.glance?.for,
   meta.glance?.result,
   ...(meta.metrics ?? []).flatMap((m) => [m.value, m.label]),
-].join('\n');
+  ...(meta.media?.screens ?? []).flatMap((s) => [s.caption?.en, s.caption?.id, s.alt?.en, s.alt?.id]),
+].filter(Boolean).join('\n');
 const numberWordsOnly = (t) => numbers(t, { words: true });
 const unsourced = [...numberWordsOnly(claimText)].filter((n) => worth(n) && !sourced.has(n));
 if (unsourced.length) {
@@ -178,7 +181,15 @@ const hostOf = (u) => {
   }
 };
 const knownHosts = new Set(
-  [fm.liveUrl, fm.stagingUrl, fm.githubUrl, meta.liveUrl, ...(Array.isArray(meta.githubUrl) ? meta.githubUrl : [meta.githubUrl])]
+  [
+    fm.liveUrl,
+    fm.stagingUrl,
+    fm.githubUrl,
+    ...(fm.repos ?? []).map((r) => r?.url),
+    meta.liveUrl,
+    meta.stagingUrl,
+    ...(meta.repos ?? []).map((r) => r.url),
+  ]
     .filter(Boolean)
     .map(hostOf)
     .filter(Boolean)
@@ -196,6 +207,12 @@ if (newHosts.length) errors.push(`hostnames not among the project's own URLs: ${
 
 if (meta.source?.generated !== asDate(fm.generated)) {
   errors.push(`meta.source.generated is "${meta.source?.generated}", fact sheet generated is "${asDate(fm.generated)}"`);
+}
+
+// ---- 9. repo marker -----------------------------------------------------------
+
+if (fm.repo && meta.source?.repo !== fm.repo) {
+  errors.push(`meta.source.repo is "${meta.source?.repo}", fact sheet repo is "${fm.repo}"`);
 }
 
 // ---- 7. stack consistency (warning) ------------------------------------------

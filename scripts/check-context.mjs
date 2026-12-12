@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Validates PORTFOLIO_CONTEXT.md files against schema portfolio-context/v2
+ * Validates PORTFOLIO_CONTEXT.md files against schema portfolio-context/v3 (v2 still accepted)
  * (docs/portfolio-intake/EXPORT_PROMPT.md is the spec).
  *
  *   node scripts/check-context.mjs <slug> [<slug> …]   validate those projects
@@ -20,7 +20,10 @@ import matter from 'gray-matter';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const PROJECTS = join(ROOT, 'content/projects');
-const SCHEMA = 'portfolio-context/v2';
+const SCHEMAS = ['portfolio-context/v2', 'portfolio-context/v3'];
+const TOPIC_KEYS = JSON.parse(readFileSync(join(ROOT, 'content/taxonomy.json'), 'utf8')).topics.map((t) => t.key);
+const DEVICES = ['desktop', 'mobile'];
+const PERSONAL = ['none', 'demo', 'blurred', 'present'];
 
 const SECTIONS = [
   '1. Summary',
@@ -85,10 +88,12 @@ export function checkContext(file, expectedSlug) {
   const fm = parsed.data;
   const body = parsed.content;
 
-  if (fm.schema !== SCHEMA) {
-    errors.push(`schema is "${fm.schema ?? 'missing'}", expected "${SCHEMA}" (older contexts need re-export)`);
+  if (!SCHEMAS.includes(fm.schema)) {
+    errors.push(`schema is "${fm.schema ?? 'missing'}", expected ${SCHEMAS.join(' or ')} (older contexts need re-export)`);
     return { errors, warnings, data: fm };
   }
+  const v3 = fm.schema === 'portfolio-context/v3';
+  if (!v3) warnings.push('schema v2: no topics, repos or screens table; re-export with v3 when convenient');
 
   for (const key of ['slug', 'title', 'generated', 'repo', 'track', 'problemShape', 'status', 'access', 'role', 'team', 'timeframe', 'techStack']) {
     if (fm[key] === undefined || fm[key] === '') errors.push(`frontmatter: "${key}" is missing`);
@@ -114,10 +119,29 @@ export function checkContext(file, expectedSlug) {
   else if (fm.techStack.length > 10) warnings.push(`frontmatter: techStack has ${fm.techStack.length} items (max 10)`);
 
   const url = (v) => v === null || v === undefined || /^https?:\/\//.test(String(v));
-  for (const key of ['liveUrl', 'stagingUrl', 'githubUrl']) {
+  for (const key of v3 ? ['liveUrl', 'stagingUrl'] : ['liveUrl', 'stagingUrl', 'githubUrl']) {
     if (!url(fm[key])) errors.push(`frontmatter: ${key} must be a URL or null`);
   }
-  if (['live', 'internal'].includes(fm.status) && !fm.liveUrl) errors.push(`frontmatter: status "${fm.status}" needs a liveUrl`);
+  // v3: an internal tool (a bot) may have no URL at all.
+  const needsUrl = v3 ? ['live'] : ['live', 'internal'];
+  if (needsUrl.includes(fm.status) && !fm.liveUrl) errors.push(`frontmatter: status "${fm.status}" needs a liveUrl`);
+  if (v3) {
+    if (!Array.isArray(fm.topics)) errors.push('frontmatter: topics must be a list ([] for government)');
+    else {
+      for (const t of fm.topics) if (!TOPIC_KEYS.includes(t)) errors.push(`frontmatter: topic "${t}" is not one of ${TOPIC_KEYS.join(', ')}`);
+      if (fm.topics.length > 2) errors.push('frontmatter: at most 2 topics');
+      if (fm.track === 'lab' && fm.topics.length === 0) errors.push('frontmatter: a lab project needs 1–2 topics');
+      if (fm.track === 'government' && fm.topics.length) warnings.push('frontmatter: government projects take topics: []');
+    }
+    if (!Array.isArray(fm.repos)) errors.push('frontmatter: repos must be a list ([] if none)');
+    else {
+      for (const r of fm.repos) {
+        if (!/^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(r?.url ?? '')) errors.push(`frontmatter: repo url "${r?.url}" must be https://github.com/owner/name without .git`);
+        if (typeof r?.public !== 'boolean') errors.push(`frontmatter: repo ${r?.url}: public must be true or false`);
+        if (fm.repos.length > 1 && !r?.label) errors.push(`frontmatter: repo ${r?.url}: label is required when there is more than one repo`);
+      }
+    }
+  }
   if (fm.status === 'staging' && !fm.stagingUrl) errors.push('frontmatter: status "staging" needs a stagingUrl');
   if (['private', 'unreleased'].includes(fm.status) && fm.liveUrl) {
     warnings.push(`frontmatter: status "${fm.status}" but liveUrl is set; the site will not link it`);
@@ -145,6 +169,29 @@ export function checkContext(file, expectedSlug) {
 
   const decisions = (section('4. Decisions').match(/^###\s+Decision:/gm) ?? []).length;
   if (decisions < 3 || decisions > 6) errors.push(`section 4 has ${decisions} "### Decision:" entries (need 3–6)`);
+  if (v3) {
+    const screenRows = section('10. Screens')
+      .split('\n')
+      .filter((l) => /^\|/.test(l.trim()) && !/^\|\s*-/.test(l.trim()) && !/^\|\s*#\s*\|/.test(l.trim()))
+      .map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+    if (screenRows.length < 3 || screenRows.length > 8) errors.push(`section 10 has ${screenRows.length} screen rows (need 3–8)`);
+    screenRows.forEach((cells, i) => {
+      const n = i + 1;
+      if (cells.length < 7) return errors.push(`section 10 row ${n} needs 7 columns`);
+      const [, route, device, capEn, capId, decision, personal] = cells;
+      if (!route) errors.push(`section 10 row ${n}: route or view is empty`);
+      if (!DEVICES.includes(device)) errors.push(`section 10 row ${n}: device "${device}" is not desktop or mobile`);
+      for (const [lang, cap] of [['EN', capEn], ['ID', capId]]) {
+        if (!cap) errors.push(`section 10 row ${n}: caption (${lang}) is empty`);
+        else if (cap.split(/\s+/).length > 12) warnings.push(`section 10 row ${n}: caption (${lang}) is over 12 words`);
+      }
+      if (decision !== '-' && !(Number.isInteger(Number(decision)) && Number(decision) >= 1 && Number(decision) <= decisions)) {
+        errors.push(`section 10 row ${n}: decision "${decision}" must be "-" or 1–${decisions}`);
+      }
+      if (!PERSONAL.includes(personal)) errors.push(`section 10 row ${n}: personal data "${personal}" is not one of ${PERSONAL.join(' | ')}`);
+      if (personal === 'present') errors.push(`section 10 row ${n} shows personal data: capture it with demo data or blur it first (hard rule 6)`);
+    });
+  }
 
   const rows = section('5. Outcomes')
     .split('\n')
@@ -210,7 +257,7 @@ if (args[0] === '--pending') {
       pending.push(`${slug}  (frontmatter unreadable)`);
       continue;
     }
-    if (fm.schema !== SCHEMA) continue;
+    if (!SCHEMAS.includes(fm.schema)) continue;
     const metaFile = join(PROJECTS, slug, 'meta.json');
     if (!existsSync(metaFile)) {
       pending.push(`${slug}  (new project)`);
