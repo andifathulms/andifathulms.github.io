@@ -49,6 +49,7 @@ content/projects/*/CLAUDE.md
 content/projects/*/PORTFOLIO_CONTEXT.md
 content/projects/*/PRODUCT.md
 content/projects/*/AGENTS.md
+content/projects/*/*.md
 
 # Claude Code agent worktrees
 .claude/worktrees/
