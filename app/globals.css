@@ -531,6 +531,13 @@
   }
   .nav-item:hover::after { transform: scaleX(1); }
   .nav-item[aria-current]::after { transform: scaleX(1); height: 2px; }
+
+  /* Phase 4: the incoming swap layer sits on top of the outgoing one (lib/use-swap.ts sets data-top). */
+  .preview__layer[data-top] { z-index: 1; }
+  /* Below 1024px the register rows are plain links: no tick. */
+  @media (max-width: 1023.98px) {
+    .row-tick::before { display: none; }
+  }
 }
 
 /* ------------------------------------------------------------ view transitions
