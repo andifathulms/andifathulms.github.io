@@ -101,10 +101,11 @@ self-directed technical explainers in the same body of work.
   (`public/images/brand/logo-mark.svg`) with "AFM Studio" text — one logo
   system, not duplicated elsewhere.
 - Deliberately visually distinct from OIKN's "Nusantara" government design
-  system (khatulistiwa blue, terakota gold, pertiwi cream, buana dark) —
-  the navy/gold/clay/cream palette here is personal/freelance identity,
-  not government-affiliated, despite a coincidentally similar warm/editorial
-  spirit.
+  system (khatulistiwa blue, terakota gold, pertiwi cream, buana dark). The
+  "Kertas" palette here (archival paper, near-black ink, and three small
+  markers: seal red, lagoon, olive; see DESIGN.md) is a personal identity, not
+  government-affiliated. Every accent sits at least 15 ΔE00 from the OIKN
+  blue and gold (docs/redesign/DESIGN-SPEC.md §2.2).
 - Voice: defined in `VOICE.md` — plain, first person, specific, people
   before systems. The process (spec → build with Claude Code → review) is
   stated once, plainly, on About and in How I work: "I write a spec for

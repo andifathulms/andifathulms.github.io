@@ -23,40 +23,81 @@ it; the PRD covers *what* and *why*.
 
 ## Design tokens
 
-`DESIGN.md` is the source of truth for the visual system; the tokens live in
-the `@theme` block of `app/globals.css` (Tailwind v4). Do not hardcode hex
-values in components.
+`DESIGN.md` is the source of truth for the visual system ("Kertas", the paper
+dossier); the measured values and their reasons are in
+`docs/redesign/DESIGN-SPEC.md` §2. The tokens live in the `@theme` block of
+`app/globals.css` (Tailwind v4). Never hardcode a hex value in a component.
+Tailwind's default palette is switched off, so `bg-white` or `text-blue-500`
+compile to nothing.
 
 ```css
---color-navy:   #0A1520;  /* page background (archival ink)            */
---color-deck:   #0F1D2B;  /* raised surface: featured rows, panels      */
---color-deck-2: #14263A;  /* surface inside a deck: chips, code         */
---color-gold:   #E0AE52;  /* act here: primary CTA, links, active state */
---color-clay:   #E07A56;  /* government track marker                    */
---color-lagoon: #6FB8AB;  /* independent lab marker, "Live" status      */
---color-cream:  #EEE8DC;  /* text                                       */
+--color-paper:   #F3F3F0;  /* page ground                                   */
+--color-sheet:   #FFFFFF;  /* sheets, dialogs, plates: always border-line   */
+--color-sunk:    #E7E8E4;  /* hover/active rows, chips, kbd, inline code    */
+--color-band:    #16191C;  /* the back cover band, private covers           */
+--color-line:    #D5D7D2;  /* hairlines (decorative)                        */
+--color-control: #7E847D;  /* input and control borders (3:1)               */
+--color-ink:     #111416;  /* text, links, primary button, focus ring       */
+--color-prose:   #2A2F33;  /* long reading                                  */
+--color-muted:   #4D5458;  /* secondary copy                                */
+--color-subtle:  #5E666A;  /* captions, dt, column heads: the dimmest text  */
+--color-gov:     #8E2A3B;  /* government marker: 8px square + word          */
+--color-lab:     #0B6A61;  /* lab marker: 8px square + word                 */
+--color-live:    #4F6410;  /* live dot: 8px circle + word                   */
 ```
 
-- Dark-first design. Navy is the page; there is no light theme or toggle.
-- No gradients, no drop shadows, no glow/neon effects. Depth comes from the
-  navy → deck → deck-2 surfaces and hairline borders only.
-- Section dividers are neutral hairlines (`border-t border-line`).
-- Bordered chips are for filters, skills and the full stack list on case
-  studies. Project cards use a single label line instead.
+Also: `band-raised`, `line-strong`, `line-band`, `control-band`, `ink-hover`,
+`on-ink`, `band-text`, `band-muted`, `band-subtle` (see `app/globals.css`).
+
+- Light-first. Paper is the page; the dark band is the back cover (footer).
+  There is no theme toggle. The dark alternate palette "Tinta" is a drop-in
+  token block in a comment at the end of `globals.css`, for the owner only.
+- Ink is the only action colour. One filled (ink) button per screen; the
+  header has none. Links are underlined; no hue means "click".
+- No gradients, shadows, glow, blur or glass. Depth is paper → sheet (always
+  with `border border-line`) → sunk, plus hairlines.
+- Screenshots (plates), covers, sheets and the band are square. Controls 2px
+  (`rounded-control`), dialogs 4px (`rounded-dialog`).
+- Markers (`gov`, `lab`, `live`) are 8px shapes beside a word: never fills,
+  links, buttons or text colour. Status is a glyph + a word, never colour
+  alone. Errors are ink text with a glyph; there is no red.
+- Old names (`navy`, `deck`, `deck-2`, `gold`, `cream`, `clay`, `lagoon`,
+  `text-text-*`, `accent*`, `edge*`, `text-h1`, `text-stat`, `text-meta`,
+  `rounded-media`) are aliases for one release. Don't write them in new code;
+  the last redesign phase deletes them.
 
 ## Typography
 
-```js
-// fonts — loaded with next/font/google in app/[locale]/layout.tsx
-heading: 'Fraunces' (variable, SOFT + opsz axes) — fallback: Lora, Georgia, serif
-body:    'Geist' (sans)                          — fallback: Inter, system-ui, sans-serif
-mono:    'Geist Mono'                            — fallback: 'JetBrains Mono', monospace
+```ts
+// app/fonts.ts (next/font/google); variables set on <html> in app/[locale]/layout.tsx
+serif         Newsreader, variable (opsz axis), roman  --nf-serif          → font-heading  preloaded
+sans          Hanken Grotesk, variable (400/500/600)   --nf-sans           → font-sans     preloaded
+mono          IBM Plex Mono 400                        --nf-mono           → font-mono     lazy, code only
+serifFallback Source Serif 4 400 (Greek, ḥ, ẓ)         --nf-serif-fallback   inside font-heading, lazy
+serifItalic   Newsreader italic 400 (case studies)     --nf-serif-italic   app/[locale]/work/[slug]/fonts.ts, lazy
 ```
 
-- Headings use the serif (`font-heading`) at weight 400 (`font-normal`).
-- Body copy, nav, buttons and category labels use the sans (`font-sans`).
-- Numbers, dates, timeframes and kicker labels use the mono (`font-mono`).
-- Weights: 400–600. Never heavier.
+- The name, headings, standfirsts, figures and case-study prose use
+  Newsreader (`font-heading`) at 400. Weight 300 only where the rendered size
+  is 48px or more: `text-name` and `text-display` switch by themselves. Never
+  add `font-light` by hand.
+- UI, body, nav, buttons, labels and tables use Hanken Grotesk (the body
+  default), 400 / 500 / 600. Never heavier.
+- Mono is for code in "Under the hood" only. Never for labels, dates,
+  timeframes, numbers or metrics.
+- Use the scale tokens (`text-name`, `text-display`, `text-claim`,
+  `text-part`, `text-h2`, `text-h3`, `text-h4`, `text-standfirst`,
+  `text-result`, `text-figure`, `text-metric`, `text-reg`, `text-reading`,
+  `text-decision`, `text-lead`, `text-body`, `text-ui`, `text-small`,
+  `text-label`, `text-code`), not `text-sm` / `text-xl`. Nothing below 14px
+  (`text-label`). `text-prose` is the prose **colour**; the prose size is
+  `text-reading`.
+- No uppercase, no letter-spaced or mono labels, no styled `<em>` in
+  headlines. `font-synthesis: none`: never fake bold or italic.
+- Tabular lining figures everywhere (set on `body`). Curly quotes are written
+  in source.
+- Preload budget: ≤ 165 KiB of font files per route (measured 162.7). Don't
+  add preloaded fonts, weights or axes.
 
 ## Routing structure
 
@@ -136,9 +177,76 @@ content/
 - `ProjectCard` — thumbnail, title, tagline, category tags, tech stack chips.
 - `CaseStudyLayout` — shared layout for `/work/[slug]` pages.
 - `QuickFactsStrip` — role / timeframe / stack chips / action links / private badge.
-- `TechStackChips` — reusable small pill row, mono font.
+- `TechStackChips` — reusable chip row: Hanken at `text-label`, 1px `line-strong` border, 2px radius.
+- Base primitives live in `components/ui/` (`Container`, `Section`, `Button`,
+  `TextLink`, `Label`, `Sheet`, `Plate`, `PlateFrame`, `FolioMarks`, `Arrow`),
+  all named exports. Build pages from them; don't re-type button or container
+  class strings. Their props are frozen in `docs/redesign/CONTRACTS.md`.
 - `ProcessSection` — home page section explaining the workflow.
 - `LocaleSwitcher` — EN/ID text toggle, preserves current path.
+
+## UI, design and motion (every agent)
+
+This is binding for every change to the site's UI, whoever makes it. The
+standard is the same whatever model or person does the work.
+
+- **Read first.** `DESIGN.md` in full, and the `docs/redesign/DESIGN-SPEC.md`
+  section for the page or component you touch. DESIGN.md wins over taste; if
+  a change needs something it doesn't allow, change DESIGN.md in the same
+  commit and say why.
+- **Tokens only.** Colours, sizes, spacing, radii and durations come from
+  `app/globals.css`. No hex values, no Tailwind default colours, no arbitrary
+  colours (`bg-[#…]`), no old alias names in new code.
+- **Colour.** Ink is the only action colour; one filled button per screen.
+  Markers are 8px shapes with a word. No gradients, shadows, glow, blur or
+  glass. Sheets always carry a 1px `line` border.
+- **Type.** Newsreader for the name, headings and reading; Hanken for UI;
+  Plex Mono for code only. Weights 300 (≥ 48px only), 400, 500, 600. Nothing
+  below 14px. No uppercase or letter-spaced labels.
+- **Proof.** Screenshots are never filtered, tinted, zoomed or auto-cycled;
+  crops are CSS over the original file (`Plate`). No screen with a colleague's
+  name, NIP or message ever renders.
+- **Motion.** Only what DESIGN.md "Motion" allows, built from the classes and
+  tokens in `globals.css` and `components/Reveal.tsx`. CSS and React
+  `<ViewTransition>` only; no animation library, no smooth-scroll library.
+  Base styles are the final state: with motion off, JS off or no support the
+  page is complete. **The h1, the LCP image and every button are opaque in
+  the first frame**: never start them at `opacity: 0`, never wrap them in
+  `Reveal`. No count-ups, animated data, scroll-scrubbed text, parallax,
+  staggered section fade-ups, hover loops or auto-rotating media. One
+  `shot-<slug>` view-transition name per page. Keyboard-initiated actions are
+  instant.
+- **Layout.** Build with `components/ui/` (`Container`, `Section`, `Button`,
+  `TextLink`, `Label`, `Sheet`, `Plate`, `PlateFrame`). Touch targets at least 44×44px
+  (`min-h-touch`, `min-w-touch`). Focus visible on every control (never
+  `outline-none` without a `:focus-visible`/`:focus-within` replacement). No
+  layout shift on load or on a state change.
+- **Copy.** `VOICE.md`. EN and ID together in the same commit. Never invented
+  numbers, testimonials, logos or popularity; every number is read from a
+  manifest or a message file.
+- **Stack.** No `app/page.tsx`; no `redirect()`, config redirects, rewrites or
+  headers; no cookies, headers, server actions, forms, ISR, `'use cache'`,
+  PPR. Every `app/[locale]` page calls `setRequestLocale` before next-intl.
+  Client components read only the namespaces in `CLIENT_NAMESPACES`
+  (`app/[locale]/layout.tsx`) and import only types from `lib/content.ts`.
+  Never import `simple-icons`, `StackIcon` or `SocialLinks` into a
+  `'use client'` file. Long lists and grids use `HoverPrefetchLink`.
+- **Definition of done for a UI change:**
+  1. Screenshots before and after, at **390×844** and **1440×900**, EN and
+     ID, of every page touched, taken from the built site
+     (`npm run build`, then `npm run qa:shots`; the PNGs are in
+     `qa-output/shots/`), and actually looked at.
+  2. Every new or changed animation checked twice: with motion on (does it
+     do only what DESIGN.md allows?) and with reduced motion (the final state
+     at first paint). The QA kit's motion check (`QA_PHASE=NN npm run qa`)
+     must show the h1, the LCP image and every button fully drawn in the
+     first frame.
+  3. `npm run lint`, `npx tsc --noEmit --incremental false` and
+     `npm run build` pass. Validate on the built site, never on `next dev`
+     alone.
+  4. A keyboard pass: every control reachable, focus ring visible, Esc closes
+     what it opened.
+  5. DESIGN.md still describes what you built.
 
 ## Things to explicitly NOT build
 
@@ -147,11 +255,14 @@ content/
 - No CMS or admin UI.
 - No guestbook or comments.
 - No live third-party API integrations.
-- Header wordmark pairs the brand mark (`public/images/brand/logo-mark.svg` — navy square,
-  gold corner brackets, serif "A") with the "AFM Studio" text, per the exported
-  `exports/afmstudio/` lockup set. Favicon/apple-icon use the same mark
-  (`app/icon.png`, `app/apple-icon.png`). Don't introduce a second, different
-  mark elsewhere — this is the one logo for the site.
+- Header wordmark pairs the brand mark with the "AFM Studio" text. The mark is
+  an ink square, paper corner brackets and an outlined Newsreader "A":
+  `public/images/brand/logo-mark.svg` (as a file) and `components/BrandMark.tsx`
+  (the same paths inline, coloured by tokens). Favicon and apple-icon are
+  rendered from the SVG (`app/icon.png`, `app/apple-icon.png`,
+  `app/favicon.ico`). Don't introduce a second, different mark elsewhere; this
+  is the one logo for the site. Its corner brackets are also the site's
+  pattern ("folio marks", `public/images/patterns/folio.svg`, `pattern-folio`).
 
 ## Project asset sizes
 
