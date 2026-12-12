@@ -10,7 +10,20 @@
     "lint": "eslint",
     "lint:voice": "node scripts/voice-lint.mjs",
     "check:context": "node scripts/check-context.mjs",
-    "check:intake": "node scripts/check-intake.mjs"
+    "check:intake": "node scripts/check-intake.mjs",
+    "qa": "node scripts/qa/run-all.mjs",
+    "qa:static": "node scripts/qa/run-all.mjs --static",
+    "qa:shots": "node scripts/qa/shoot.mjs",
+    "qa:measure": "node scripts/qa/measure.mjs",
+    "qa:motion": "node scripts/qa/motion-check.mjs",
+    "qa:targets": "node scripts/qa/targets.mjs",
+    "qa:console": "node scripts/qa/console-check.mjs",
+    "qa:contrast": "node scripts/qa/contrast.mjs",
+    "qa:budgets": "node scripts/qa/budgets.mjs",
+    "qa:links": "node scripts/qa/links.mjs",
+    "qa:i18n": "node scripts/qa/i18n.mjs",
+    "qa:vt": "node scripts/qa/vt-names.mjs",
+    "qa:lighthouse": "node scripts/qa/lighthouse.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# redesign QA kit output (screenshots, reports): see docs/redesign/08-qa.md
+/qa-output/
+
 # next.js
 /.next/
 /out/
