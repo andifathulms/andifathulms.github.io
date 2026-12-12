@@ -77,11 +77,10 @@ export default async function LocaleLayout({
   // will throw MISSING_MESSAGE at runtime. Current readers:
   //   nav, a11y   Header, LocaleSwitcher      (every page)
   //   work        LabBrowser                  (/lab)
-  //   case_study  none since 06 (case-study client parts get strings as props)
   //   palette     CommandPalette              (every page)
   //   cover       PrivateCover (inside lab cards)
   //   lab         LabBrowser                  (/lab)
-  const CLIENT_NAMESPACES = ['nav', 'a11y', 'work', 'case_study', 'palette', 'cover', 'lab'] as const;
+  const CLIENT_NAMESPACES = ['nav', 'a11y', 'work', 'palette', 'cover', 'lab'] as const;
   const allMessages = await getMessages();
   const messages = Object.fromEntries(
     CLIENT_NAMESPACES.filter((ns) => ns in allMessages).map((ns) => [ns, allMessages[ns]])

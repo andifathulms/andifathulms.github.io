@@ -1,6 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- GitHub Pages serves this
-   file at any unknown URL, outside the app's router and locale layout, so its
-   links are plain full-page loads. */
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { sans, serif, serifFallback } from './fonts';

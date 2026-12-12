@@ -254,24 +254,6 @@ export function getProjectSummaries(locale = 'en'): CardDTO[] {
   );
 }
 
-/**
- * Previous / next within the same track, in that track's display order, so
- * reading through the government systems doesn't drop the reader into a game.
- */
-export function getAdjacentProjects(
-  currentSlug: string,
-  locale?: string
-): { prev: Project | null; next: Project | null } {
-  const current = resolveProject(currentSlug, locale);
-  if (!current) return { prev: null, next: null };
-  const all = getTrackProjects(current.track, locale);
-  const index = all.findIndex((p) => p.slug === currentSlug);
-  return {
-    prev: index > 0 ? all[index - 1] : null,
-    next: index < all.length - 1 ? all[index + 1] : null,
-  };
-}
-
 /** Screens of one project, resolved. */
 export function getProjectScreenshots(slug: string, locale?: string): ResolvedScreen[] {
   return resolveProject(slug, locale)?.gallery ?? [];
@@ -397,32 +379,6 @@ export function slugify(text: string): string {
     .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-}
-
-export interface TocItem {
-  level: 2 | 3;
-  text: string;
-  slug: string;
-}
-
-export function extractHeadings(mdx: string): TocItem[] {
-  const items: TocItem[] = [];
-  let inFence = false;
-  for (const raw of mdx.split('\n')) {
-    const line = raw.trim();
-    if (line.startsWith('```')) {
-      inFence = !inFence;
-      continue;
-    }
-    if (inFence) continue;
-    const m = /^(#{2,3})\s+(.*)$/.exec(line);
-    if (m) {
-      const level = m[1].length as 2 | 3;
-      const text = m[2].replace(/[*_`]/g, '').trim();
-      items.push({ level, text, slug: slugify(text) });
-    }
-  }
-  return items;
 }
 
 export function readingTimeMinutes(mdx: string): number {
