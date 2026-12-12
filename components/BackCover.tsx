@@ -65,7 +65,7 @@ export default async function BackCover({ locale }: { locale: string }) {
           {CONTACT.email}
         </a>
       </dd>
-      <div className={ACTION}>
+      <dd className={ACTION}>
         <CopyButton
           tone="band"
           value={CONTACT.email}
@@ -74,7 +74,7 @@ export default async function BackCover({ locale }: { locale: string }) {
           announcement={tc('copied_announcement')}
           failedLabel={tc('copy_failed')}
         />
-      </div>
+      </dd>
     </div>
   );
   const whatsapp = (
@@ -88,7 +88,7 @@ export default async function BackCover({ locale }: { locale: string }) {
           {CONTACT.whatsappDisplay}
         </a>
       </dd>
-      <span className={ASIDE}>{tc('wa_aside')}</span>
+      <dd className={ASIDE}>{tc('wa_aside')}</dd>
     </div>
   );
   const cv = (
@@ -99,9 +99,11 @@ export default async function BackCover({ locale }: { locale: string }) {
           {tc('cv_view')}
         </HoverPrefetchLink>
       </dd>
-      <a href={CONTACT.cvPdf} className={cx(ASIDE, 'inline-flex min-h-touch items-center text-band-muted underline-offset-[0.2em] hover:underline')}>
-        {tc('cv_pdf')}
-      </a>
+      <dd className={ASIDE}>
+        <a href={CONTACT.cvPdf} className="inline-flex min-h-touch items-center text-band-muted underline-offset-[0.2em] hover:underline">
+          {tc('cv_pdf')}
+        </a>
+      </dd>
     </div>
   );
   // Indonesian readers reach for WhatsApp first.
