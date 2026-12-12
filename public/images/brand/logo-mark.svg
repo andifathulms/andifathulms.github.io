@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect x="0" y="0" width="512" height="512" rx="26" fill="#0d1b2e" stroke="#1c2c42" stroke-width="1"></rect>
-  
-  <g stroke="#cda757" stroke-width="6" fill="none" opacity="1">
-    <path d="M 56 128 L 56 56 L 128 56"></path>
-    <path d="M 384 56 L 456 56 L 456 128"></path>
-    <path d="M 56 384 L 56 456 L 128 456"></path>
-    <path d="M 384 456 L 456 456 L 456 384"></path>
-  </g>
-  <text x="256" y="268.05" text-anchor="middle" dominant-baseline="central" font-family="&#39;Playfair Display&#39;, Georgia, serif" font-weight="800" font-size="241" fill="#f2ede2">A</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="2.5" fill="#111416"/><path d="M8 17V8h9M47 8h9v9M8 47v9h9M47 56h9v-9" fill="none" stroke="#F3F3F0" stroke-width="2.4" stroke-linecap="square"/><path fill="#F3F3F0" d="M25.93 35.59V34.18H36.81V35.59ZM41.46 42.15 43.87 42.99V43.59H34.85V42.99L37.62 42.18L30.21 24.8L31.04 24.75L24.2 42.16L26.91 42.99V43.59H20.13V42.99L22.57 42.15L30.99 21.41H32.48Z"/></svg>
