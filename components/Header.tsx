@@ -21,7 +21,20 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
     { href: '/about', label: t('about') },
     { href: '/cv', label: t('cv') },
   ];
-  const contactActive = pathname === '/contact';
+  // trailingSlash: true makes usePathname() return '/about/'. Compare without
+  // the slash, or nothing ever matches.
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  // Case studies of both tracks live at /work/<slug>. Mark the index of the
+  // project's own track: Work for government systems, Lab for the rest.
+  const caseSlug = path.startsWith('/work/') ? path.slice('/work/'.length) : null;
+  const caseTrack = caseSlug ? projects.find((p) => p.slug === caseSlug)?.track : undefined;
+  const currentFor = (href: string): 'page' | 'true' | undefined => {
+    if (path === href) return 'page';
+    if (caseTrack === 'government' && href === '/work') return 'true';
+    if (caseTrack === 'lab' && href === '/lab') return 'true';
+    return undefined;
+  };
+  const contactActive = path === '/contact';
   const palettePages = [
     { href: '/', label: 'AFM Studio' },
     ...navLinks,
@@ -111,16 +124,14 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-7 ml-auto" aria-label={ta('main_nav')}>
           {navLinks.map(({ href, label }) => {
-            // Case studies from both tracks live under /work/[slug], so only
-            // the index pages mark a nav item current.
-            const active = pathname === href;
+            const current = currentFor(href);
             return (
               <Link
                 key={href}
                 href={href}
-                aria-current={active ? 'page' : undefined}
-                className={`nav-link text-sm transition-colors ${
-                  active ? 'text-cream' : 'text-text-muted hover:text-cream'
+                aria-current={current}
+                className={`nav-link inline-flex min-h-touch items-center text-sm transition-colors ${
+                  current ? 'text-cream' : 'text-text-muted hover:text-cream'
                 }`}
               >
                 {label}
@@ -171,14 +182,14 @@ export default function Header({ projects }: { projects: PaletteProject[] }) {
           className="md:hidden border-t border-line bg-navy px-gutter py-4 flex flex-col gap-4"
         >
           {[...navLinks, { href: '/contact', label: t('contact') }].map(({ href, label }) => {
-            const active = pathname === href || pathname.startsWith(href + '/');
+            const current = href === '/contact' ? (contactActive ? 'page' : undefined) : currentFor(href);
             return (
               <Link
                 key={href}
                 href={href}
-                aria-current={active ? 'page' : undefined}
+                aria-current={current}
                 className={`min-h-touch inline-flex items-center text-base transition-colors ${
-                  active ? 'text-gold' : 'text-text-muted'
+                  current ? 'text-gold' : 'text-text-muted'
                 }`}
                 onClick={() => setMenuOpen(false)}
               >

@@ -228,7 +228,7 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -6px;
+  bottom: 6px;
   height: 1px;
   background-color: var(--color-gold);
   transform: scaleX(0);
@@ -236,7 +236,7 @@ body {
   transition: transform 0.25s ease;
 }
 .nav-link:hover::after,
-.nav-link[aria-current='page']::after {
+.nav-link[aria-current]::after {
   transform: scaleX(1);
 }
 @media (prefers-reduced-motion: reduce) {
