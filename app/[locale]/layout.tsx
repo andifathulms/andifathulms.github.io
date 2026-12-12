@@ -79,7 +79,8 @@ export default async function LocaleLayout({
   //   case_study  ScreenshotGallery           (case studies)
   //   palette     CommandPalette              (every page)
   //   cover       PrivateCover (inside lab cards)
-  const CLIENT_NAMESPACES = ['nav', 'a11y', 'work', 'case_study', 'palette', 'cover'] as const;
+  //   lab         LabBrowser                  (/lab)
+  const CLIENT_NAMESPACES = ['nav', 'a11y', 'work', 'case_study', 'palette', 'cover', 'lab'] as const;
   const allMessages = await getMessages();
   const messages = Object.fromEntries(
     CLIENT_NAMESPACES.filter((ns) => ns in allMessages).map((ns) => [ns, allMessages[ns]])

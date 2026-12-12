@@ -562,13 +562,33 @@
 ::view-transition-new(site-header) { animation: none; }
 /* Keyboard navigation (⌘K) passes transitionTypes: ['instant']: no fade. */
 :root:active-view-transition-type(instant)::view-transition-old(root) { animation: none; }
-/* reflow (/lab filters, a later phase) */
+/* reflow (/lab filters, phase 5) */
 ::view-transition-group(.reflow-move) {
   animation-duration: var(--dur-move);
   animation-timing-function: var(--ease-standard);
 }
 ::view-transition-old(.reflow-out) { animation: var(--dur-exit) var(--ease-exit) both fade-out; }
 ::view-transition-new(.reflow-in) { animation: var(--dur-state) var(--ease-enter) 80ms both fade-in; }
+
+/* Phase 5: the /lab filter sheet below 900px rises from the bottom when
+   opened and drops when closed. The reflow rules above already cover the
+   lab re-layout. */
+.lab-sheet {
+  transition:
+    translate var(--dur-move) var(--ease-enter),
+    display var(--dur-move) allow-discrete,
+    overlay var(--dur-move) allow-discrete;
+}
+.lab-sheet:not([open]) {
+  translate: 0 100%;
+  transition-duration: var(--dur-exit);
+  transition-timing-function: var(--ease-exit);
+}
+@starting-style {
+  .lab-sheet[open] {
+    translate: 0 100%;
+  }
+}
 
 /* ------------------------------------------------------------ reduced motion
    The final state at first paint. Durations stay a hair above zero so

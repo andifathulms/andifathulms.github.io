@@ -79,10 +79,10 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
       )}
       <Container as="section" aria-labelledby="work-h" className="pt-[clamp(2rem,1.2rem+3vw,3.5rem)]">
         <div className="grid grid-cols-12 items-end gap-x-(--col-gap) gap-y-4">
-          <h1 id="work-h" className="col-span-12 font-heading text-display text-ink min-[900px]:col-span-6">
+          <h1 id="work-h" className="col-span-12 font-heading text-display text-ink nav:col-span-6">
             {t('title')}
           </h1>
-          <p className="col-span-12 pb-1.5 text-pretty text-body text-prose min-[900px]:col-span-6">
+          <p className="col-span-12 pb-1.5 text-pretty text-body text-prose nav:col-span-6">
             {t('subtitle', { count: projects.length })}
           </p>
         </div>

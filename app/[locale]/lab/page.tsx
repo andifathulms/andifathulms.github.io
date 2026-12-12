@@ -1,9 +1,11 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
+import LabBrowser from '@/components/LabBrowser';
+import { Button } from '@/components/ui/Button';
+import { Container } from '@/components/ui/Container';
+import { getProjectSummaries, getSelectedProjects, getTrackProjects } from '@/lib/content';
+import { TOPICS, topicLabel } from '@/lib/topics';
 import { routeMetadata } from '@/lib/site';
-import WorkGallery from '@/components/WorkGallery';
-import TrackMark from '@/components/TrackMark';
-import { getProjectSummaries, getTrackProjects } from '@/lib/content';
 
 export async function generateMetadata({
   params,
@@ -21,36 +23,59 @@ export async function generateMetadata({
 }
 
 /**
- * The independent lab. The gallery receives every project, not just the lab
- * ones, so a stack search from the About page ("Django — 16 projects") can
- * switch to "All" and show the government systems that use it too.
+ * The lab. LabBrowser gets every project as a card DTO (government included),
+ * so a stack link from About or a case study (/lab?filter=all&q=Django) still
+ * finds the government systems that use it.
  */
-export default async function LabPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function LabPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'work' });
+  const th = await getTranslations({ locale, namespace: 'home' });
+  const tl = await getTranslations({ locale, namespace: 'lab' });
 
   const projects = getProjectSummaries(locale);
-  const labCount = getTrackProjects('lab').length;
+  const lab = projects.filter((p) => p.track === 'lab');
+  const govCount = projects.length - lab.length;
+  const startHere = getSelectedProjects(locale, 'lab')
+    .slice(0, 3)
+    .map((p) => p.slug);
+  const firstSentence = (s: string) => `${s.split('. ')[0].replace(/\.$/, '')}.`;
 
   return (
-    <div className="px-gutter pb-section pt-page-top">
-      <div className="mx-auto max-w-page">
-        <header className="mb-12 max-w-3xl">
-          <p className="mb-5 inline-flex items-center gap-2.5 font-mono text-meta uppercase tracking-wider text-subtle">
-            <TrackMark track="lab" />
-            {t('lab_title')} · {labCount}
-          </p>
-          <h1 className="mb-5 font-heading text-h1 font-normal text-ink">{t('lab_title')}</h1>
-          <p className="text-lead text-muted">{t('lab_subtitle', { count: labCount })}</p>
-        </header>
-
-        <WorkGallery projects={projects} />
+    <Container as="section" aria-labelledby="lab-h" className="pt-[clamp(2rem,1.2rem+3vw,3.5rem)]">
+      <div className="grid grid-cols-12 items-end gap-x-(--col-gap) gap-y-4">
+        <h1 id="lab-h" className="col-span-12 text-balance font-heading text-display text-ink nav:col-span-6">
+          {th('lab.title')}
+        </h1>
+        <p className="col-span-12 pb-1.5 text-pretty text-body text-prose nav:col-span-6">
+          {t('lab_subtitle', { count: lab.length })}
+        </p>
       </div>
-    </div>
+      <nav aria-label={tl('topics_nav')} className="mt-5 flex flex-wrap gap-x-6 text-small">
+        {TOPICS.map((tp) => (
+          <a
+            key={tp.key}
+            href={`#${tp.key}`}
+            className="inline-flex min-h-touch items-center gap-1.5 text-ink underline decoration-line-strong decoration-1 underline-offset-[0.22em] hover:decoration-ink"
+          >
+            {topicLabel(tp.key, locale)}
+            <span className="text-subtle">{lab.filter((p) => p.topics.includes(tp.key)).length}</span>
+          </a>
+        ))}
+      </nav>
+
+      <LabBrowser projects={projects} startHere={startHere} />
+
+      <div className="mt-(--section) flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line pt-8">
+        <div>
+          <h2 className="font-heading text-h3 text-ink">{tl('gov_link_title')}</h2>
+          <p className="mt-1 max-w-[30rem] text-small text-muted">{firstSentence(t('subtitle', { count: govCount }))}</p>
+        </div>
+        <Button href="/work" variant="secondary">
+          {th('hero.cta_work')}
+        </Button>
+      </div>
+    </Container>
   );
 }
