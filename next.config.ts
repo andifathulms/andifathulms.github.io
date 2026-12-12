@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   // Transitions API navigate as before.
   experimental: {
     viewTransition: true,
+    // app/global-not-found.tsx becomes out/404.html, which GitHub Pages
+    // serves for every unknown URL.
+    globalNotFound: true,
   },
   images: {
     unoptimized: true,
