@@ -154,43 +154,6 @@
 }
 
 /* -------------------------------------------------------------------------
-   ALIASES, ONE RELEASE ONLY (DESIGN-SPEC §2.3). They keep every unmigrated
-   bg-navy / text-gold / border-edge / text-text-muted legible. Never write an
-   old name in new code. The last redesign phase deletes this block.
-   ------------------------------------------------------------------------- */
-@theme {
-  --color-navy: var(--color-paper);
-  --color-deck: var(--color-sheet);
-  --color-deck-2: var(--color-sunk);
-  --color-cream: var(--color-ink);
-  --color-gold: var(--color-ink);
-  --color-clay: var(--color-gov);
-  --color-lagoon: var(--color-lab);
-  --color-text: var(--color-ink);
-  --color-text-prose: var(--color-prose);
-  --color-text-muted: var(--color-muted);
-  --color-text-subtle: var(--color-subtle);
-  --color-accent: var(--color-ink);
-  --color-accent-2: var(--color-gov);
-  --color-accent-3: var(--color-lab);
-  --color-line-muted: var(--color-line);
-  --color-edge: var(--color-control);
-  --color-edge-strong: var(--color-ink);
-  --color-edge-accent: var(--color-ink);
-
-  --text-h1: var(--text-display);
-  --text-h1--line-height: 1.03;
-  --text-h1--letter-spacing: -0.02em;
-  --text-stat: var(--text-figure);
-  --text-stat--line-height: 1;
-  --text-meta: var(--text-label);
-  --text-meta--line-height: 1.35;
-
-  --container-prose: var(--container-measure);
-  --radius-media: 0px;            /* screenshots and panels are square now */
-}
-
-/* -------------------------------------------------------------------------
    Runtime variables. The --dur-* names are what markup and later phases use
    (duration-(--dur-state)). --gutter, --section… mirror the @theme spacing
    so DESIGN-SPEC snippets like px-(--gutter) work unchanged.
@@ -664,15 +627,11 @@
   }
 
   /* A filled ink button would print as a black slab: print an outline. */
-  [class*='bg-ink'],
-  [class*='bg-gold'] {
+  [class*='bg-ink'] {
     background: transparent !important;
     color: #000 !important;
     border: 1px solid #000 !important;
   }
-  [class*='bg-navy'],
-  [class*='bg-deck'],
-  [class*='bg-cream'],
   [class*='bg-band'] {
     background: transparent !important;
   }

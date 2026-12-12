@@ -61,10 +61,7 @@ Also: `band-raised`, `line-strong`, `line-band`, `control-band`, `ink-hover`,
 - Markers (`gov`, `lab`, `live`) are 8px shapes beside a word: never fills,
   links, buttons or text colour. Status is a glyph + a word, never colour
   alone. Errors are ink text with a glyph; there is no red.
-- Old names (`navy`, `deck`, `deck-2`, `gold`, `cream`, `clay`, `lagoon`,
-  `text-text-*`, `accent*`, `edge*`, `text-h1`, `text-stat`, `text-meta`,
-  `rounded-media`) are aliases for one release. Don't write them in new code;
-  the last redesign phase deletes them.
+- The one-release aliases (navy, deck, gold, cream, clay, lagoon, text-text-*, accent*, edge*, text-h1, text-stat, text-meta, max-w-prose, rounded-media) were removed in 08 Part C. Use the Kertas names only.
 
 ## Typography
 
