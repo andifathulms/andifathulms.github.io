@@ -1,8 +1,8 @@
 import type { Track } from '@/lib/project';
 
 /**
- * The small square that says which track a project belongs to: clay for
- * government work, lagoon for the independent lab. A marker, never a fill
+ * The small square that says which track a project belongs to: gov for
+ * government work, lab for the independent lab. A marker, never a fill
  * (DESIGN.md, the Track Rule).
  */
 export default function TrackMark({ track, className = '' }: { track: Track; className?: string }) {

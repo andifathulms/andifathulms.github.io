@@ -125,7 +125,7 @@
   /* Containers. max-w-page px-gutter = 1200px of content + gutters. */
   --container-page: calc(75rem + 2 * var(--spacing-gutter));
   --container-doc: 48rem;         /* 768  CV sheet, document pages */
-  --container-measure: 40rem;     /* 640  prose width; never max-w-prose for new code */
+  --container-measure: 40rem;     /* 640  prose width (max-w-measure) */
 
   /* Spacing tokens (Tailwind's 4px scale stays: 1 2 3 4 6 8 12 16 24 32) */
   --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);     /* 20 -> 48 */
