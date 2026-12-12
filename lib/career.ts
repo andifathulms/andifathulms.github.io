@@ -1,15 +1,27 @@
 /**
  * Career record for the home page (DESIGN-SPEC §5.6), read from
- * messages/<locale>.json → cv.experience. Each entry's `meta` starts with its
- * dates ("Dec 2021 – May 2025 · South Jakarta · hybrid"); the English entry is
- * the one parsed, because its month names are fixed.
+ * messages/<locale>.json → cv.experience, the same entries the CV page
+ * prints. Dates come from the structured `start`/`end` fields (identical in
+ * EN and ID); role, organisation and place come from the page's language.
+ * The entry shape is owned by phase 07 (CONTRACTS §5.1).
  */
 import { formatTimeframe } from './project';
 
 export interface CvEntry {
+  key: string;
   role: string;
   org: string;
-  meta: string;
+  /** YYYY-MM */
+  start: string;
+  /** YYYY-MM, or "ongoing" */
+  end: string;
+  place: string;
+  mode: string;
+  unit?: string;
+  /** Civil-service title: shown on the CV, not on About (owner decision). */
+  title?: string;
+  body: string;
+  points: string[];
 }
 
 export interface CareerRole {
@@ -27,12 +39,6 @@ export interface CareerRole {
   when: string;
 }
 
-const MONTHS: Record<string, number> = {
-  Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
-};
-/** Segments of `meta` that describe the job, not the place. */
-const NOT_PLACE = /directorate|direktorat|civil service|jabatan/i;
-
 const ym = (y: number, m: number) => `${y}-${String(m).padStart(2, '0')}`;
 
 export function monthIndex(value: string): number {
@@ -45,30 +51,15 @@ function nextMonth(value: string): string {
   return ym(Math.floor(i / 12), (i % 12) + 1);
 }
 
-function parseRange(meta: string): { start: string; end: string } {
-  const first = meta.split(' · ')[0].trim();
-  const m = /^([A-Z][a-z]{2}) (\d{4}) – (?:(present)|([A-Z][a-z]{2}) (\d{4}))$/.exec(first);
-  if (!m || !MONTHS[m[1]] || (m[4] && !MONTHS[m[4]])) {
-    throw new Error(`cv.experience meta "${meta}": expected "Mon YYYY – Mon YYYY" or "Mon YYYY – present" before the first " · "`);
-  }
-  const start = ym(Number(m[2]), MONTHS[m[1]]);
-  return { start, end: m[3] ? 'ongoing' : ym(Number(m[5]), MONTHS[m[4]]) };
-}
-
 export function careerRoles(en: CvEntry[], local: CvEntry[], locale: string, now = new Date()): CareerRole[] {
   const thisMonth = ym(now.getFullYear(), now.getMonth() + 1);
   return en.map((entry, i) => {
-    const { start, end } = parseRange(entry.meta);
-    const l = local[i] ?? entry;
-    const place = l.meta
-      .split(' · ')
-      .slice(1)
-      .filter((s) => !NOT_PLACE.test(s))
-      .join(', ');
+    const { start, end } = entry;
+    const l = local.find((e) => e.key === entry.key) ?? local[i] ?? entry;
     return {
       org: l.org.replace(/\s*\(.*\)\s*$/, ''),
       role: l.role,
-      place,
+      place: [l.place, l.mode].filter(Boolean).join(', '),
       start,
       end,
       barTo: nextMonth(end === 'ongoing' ? thisMonth : end),

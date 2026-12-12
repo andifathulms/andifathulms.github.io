@@ -7,7 +7,8 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { CONTACT, PERSON, SITE_NAME, SITE_URL } from '@/lib/site';
+import { CONTACT, SITE_NAME, SITE_URL } from '@/lib/site';
+import { personJsonLd } from '@/lib/profile';
 import { getAllProjectSlugs, getTrackProjects } from '@/lib/content';
 import Header from '@/components/Header';
 import BackCover from '@/components/BackCover';
@@ -101,17 +102,7 @@ export default async function LocaleLayout({
   const projectCount = getAllProjectSlugs().length;
   const govSlugs = getTrackProjects('government').map((p) => p.slug);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: PERSON.name,
-    jobTitle: PERSON.jobTitle,
-    email: `mailto:${PERSON.email}`,
-    url: SITE_URL,
-    image: `${SITE_URL}/icon.png`,
-    worksFor: { '@type': 'Organization', name: PERSON.worksFor },
-    sameAs: PERSON.sameAs,
-  };
+  const jsonLd = personJsonLd(SITE_URL);
 
   return (
     // data-scroll-behavior: Next 16 only switches the CSS smooth scroll off

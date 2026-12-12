@@ -1,40 +1,34 @@
+import { PROFILE } from './profile';
+
 // Canonical site URL — user GitHub Pages site (no basePath).
 export const SITE_URL = 'https://andifathulms.github.io';
 
 export const SITE_NAME = 'AFM Studio';
 
-// Contact channels — single source of truth for the contact page + footer.
+// Contact channels, social links and the JSON-LD person are views of
+// lib/profile.ts, so a changed number or address is edited in one place.
 export const CONTACT = {
-  email: 'officialandifathul@gmail.com',
-  whatsapp: '6281355056456', // international format, no leading 0 / no +
-  // How the number is shown (it is already printed on the PDF CV). Keep in
-  // step with `whatsapp`.
-  whatsappDisplay: '+62 813-5505-6456',
-  linkedin: 'https://linkedin.com/in/andifathulmukminin',
-  github: 'https://github.com/andifathulms',
-  // The PDF résumé, served as-is from public/. /cv is the web version.
-  cvPdf: '/CV_Andi_Fathul_Mukminin_Salahuddin.pdf',
+  email: PROFILE.email,
+  whatsapp: PROFILE.whatsapp,
+  whatsappDisplay: PROFILE.whatsappDisplay,
+  linkedin: PROFILE.linkedin,
+  github: PROFILE.github,
+  cvPdf: PROFILE.cvPdf,
 };
 
-// Social / professional channels — surfaced on About, home, and footer.
 export const SOCIALS = [
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/andifathulmukminin', icon: 'linkedin' },
-  { label: 'GitHub', href: 'https://github.com/andifathulms', icon: 'github' },
-  { label: 'TikTok', href: 'https://tiktok.com/@nusantaramapper', icon: 'tiktok' },
-  { label: 'Email', href: `mailto:${CONTACT.email}`, icon: 'email' },
+  { label: 'LinkedIn', href: PROFILE.linkedin, icon: 'linkedin' },
+  { label: 'GitHub', href: PROFILE.github, icon: 'github' },
+  { label: 'TikTok', href: PROFILE.tiktok, icon: 'tiktok' },
+  { label: 'Email', href: `mailto:${PROFILE.email}`, icon: 'email' },
 ] as const;
 
-// Person behind the studio — used for JSON-LD structured data.
 export const PERSON = {
-  name: 'Andi Fathul Mukminin',
-  jobTitle: 'Fullstack Developer',
-  worksFor: 'Otorita IKN (Nusantara Capital Authority)',
-  email: 'officialandifathul@gmail.com',
-  sameAs: [
-    'https://github.com/andifathulms',
-    'https://linkedin.com/in/andifathulmukminin',
-    'https://tiktok.com/@nusantaramapper',
-  ],
+  name: PROFILE.name,
+  jobTitle: PROFILE.jobTitle,
+  worksFor: PROFILE.employer.legalName,
+  email: PROFILE.email,
+  sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.tiktok],
 };
 
 /**
