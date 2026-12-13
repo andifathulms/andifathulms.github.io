@@ -23,7 +23,7 @@ export default function StackUsageList({
           href={`/lab?q=${encodeURIComponent(tech.name)}`}
           className="group flex min-h-touch items-center gap-3 border-b border-line py-2.5 no-underline transition-colors duration-(--dur-hover) ease-standard hover:border-line-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
         >
-          <StackIcon name={tech.name} className="size-5 shrink-0 text-subtle transition-colors group-hover:text-ink" />
+          <StackIcon name={tech.name} fallback className="size-5 shrink-0 text-subtle transition-colors group-hover:text-ink" />
           <span className="text-body text-prose transition-colors group-hover:text-ink">{tech.name}</span>
           <span className="ml-auto text-label text-muted tabular-nums">{countLabel(tech.count)}</span>
         </HoverPrefetchLink>

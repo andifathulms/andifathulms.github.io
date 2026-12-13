@@ -26,19 +26,47 @@ const SLUG_MAP: Record<string, keyof typeof si> = {
   'GitHub Actions': 'siGithubactions',
   'Leaflet': 'siLeaflet',
   'D3': 'siD3',
+  // Not the tool's own mark, but the standard it implements or the org that makes it.
+  'react-markdown': 'siMarkdown',
+  'vite-plugin-pwa': 'siPwa',
+  'whatsapp-web.js': 'siWhatsapp',
+  'Framer Motion': 'siFramer',
+  'TanStack Query': 'siReactquery',
+  'React Flow': 'siXyflow',
+  'TimescaleDB': 'siTimescale',
+  'GLSL': 'siOpengl',
 };
+
+/** Names whose automatic match is a different product (Canvas → Canvas LMS). */
+const NO_LOGO = new Set(['Canvas']);
+
+/** "GitHub Pages" → "siGithubpages", the simple-icons export naming. */
+function autoKey(name: string): string {
+  return 'si' + name.toLowerCase().replace(/\+/g, 'plus').replace(/\./g, 'dot').replace(/[^a-z0-9]/g, '').replace(/^./, (c) => c.toUpperCase());
+}
 
 interface Props {
   name: string;
   className?: string;
+  /** When there is no logo, draw a letter tile the same size so rows stay aligned. */
+  fallback?: boolean;
 }
 
-export default function StackIcon({ name, className = 'w-5 h-5' }: Props) {
-  const key = SLUG_MAP[name];
-  if (!key) return null;
+export default function StackIcon({ name, className = 'w-5 h-5', fallback = false }: Props) {
+  const key = SLUG_MAP[name] ?? autoKey(name);
+  const icon = NO_LOGO.has(name) ? undefined : (si as Record<string, SimpleIcon | undefined>)[key];
 
-  const icon = si[key] as SimpleIcon | undefined;
-  if (!icon) return null;
+  if (!icon) {
+    if (!fallback) return null;
+    return (
+      <span
+        aria-hidden="true"
+        className={`${className} inline-flex items-center justify-center rounded-[3px] border border-current font-sans text-[0.625rem] leading-none font-semibold`}
+      >
+        {name.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase()}
+      </span>
+    );
+  }
 
   return (
     <svg
