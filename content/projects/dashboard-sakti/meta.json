@@ -8,7 +8,7 @@
   "tagline": "A nightly pipeline and dashboard that replaces OIKN's manual budget downloads for all six of its budget units",
   "glance": {
     "for": "OIKN's planning bureau and data team",
-    "result": "Working end to end on simulated data, waiting on Ministry credentials"
+    "result": "In production at pandu.ikn.go.id, behind OIKN single sign-on"
   },
   "skills": [
     "Data pipelines",
@@ -35,13 +35,9 @@
     "end": "2026-06",
     "launched": null
   },
-  "release": "unreleased",
-  "statusNote": {
-    "en": "Awaiting Ministry credentials",
-    "id": "Menunggu kredensial Kemenkeu"
-  },
+  "release": "internal",
   "access": "internal",
-  "liveUrl": "https://dataintegrator.ikn.go.id",
+  "liveUrl": "https://pandu.ikn.go.id",
   "stagingUrl": null,
   "repos": [],
   "domain": {
@@ -124,7 +120,7 @@
     "tagline": "Pipeline malam dan dashboard yang menggantikan unduhan anggaran manual di keenam satker OIKN",
     "glance": {
       "for": "Biro perencanaan dan tim data OIKN",
-      "result": "Berjalan penuh dengan data simulasi, menunggu kredensial dari Kemenkeu"
+      "result": "Berjalan di produksi di pandu.ikn.go.id, di balik single sign-on OIKN"
     },
     "skills": [
       "Pipeline data",
