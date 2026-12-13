@@ -186,7 +186,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     </h3>
                     <p className="text-small text-muted">{[r.place, r.mode, r.unit].filter(Boolean).join(' · ')}</p>
                     {r.alongside && <p className="mt-1 text-label text-subtle">{t('alongside', { org: r.alongside })}</p>}
-                    <p className="mt-2 max-w-measure text-body text-prose">{r.body || r.points[0]}</p>
+                    {(() => {
+                      // The CV's current-role line points "below" to its system list and
+                      // ends in a colon; on About the systems sit above, and the points follow.
+                      const body = r.current ? t('oikn_body') : r.body || r.points[0];
+                      return (
+                        <>
+                          <p className="mt-2 max-w-measure text-body text-prose">{body}</p>
+                          {body.endsWith(':') && r.points.length > 0 && (
+                            <ul className="mt-2 max-w-measure list-disc space-y-1.5 pl-5 text-body text-prose marker:text-subtle">
+                              {r.points.map((pt) => (
+                                <li key={pt}>{pt}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </li>
               ))}
@@ -197,6 +213,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <h2 id="education" className={H2}>{tcv('education_title')}</h2>
             <p className="mt-4 border-t border-ink pt-4 text-body text-prose">{profile.education}</p>
           </section>
+
+          {/* The walasuji, with the one sentence that explains it (DESIGN-SPEC §4.4, placement 3). */}
+          <figure className="mt-16 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:gap-8">
+            <div aria-hidden="true" className="relative size-48 shrink-0 border border-line text-ink">
+              <span className="pattern-walasuji inset-0 [--tile:4rem]" />
+            </div>
+            <figcaption className="max-w-[28rem] text-body text-prose">{t('walasuji_note')}</figcaption>
+          </figure>
 
           <section aria-labelledby="after-hours" className="mt-16">
             <h2 id="after-hours" className={H2}>{t('h_after_hours')}</h2>

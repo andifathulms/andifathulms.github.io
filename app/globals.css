@@ -277,6 +277,19 @@
   mask: url("/images/patterns/folio.svg") var(--seed, 0 0) / var(--tile, 12rem) var(--tile, 12rem) repeat;
 }
 
+/* The walasuji tile (public/images/patterns/walasuji.svg, 64×64): the woven
+   bamboo lattice of Bugis ceremony, drawn as an over-under double-strip
+   weave. The owner is Bugis (DESIGN-SPEC §4.4). At most three placements:
+   the home binding strip, the default share image, the About figure. Same
+   rules as pattern-folio; --tile is one 64-unit cell (default 3rem). */
+@utility pattern-walasuji {
+  position: absolute;
+  pointer-events: none;
+  background-color: currentColor;
+  -webkit-mask: url("/images/patterns/walasuji.svg") 0 0 / var(--tile, 3rem) var(--tile, 3rem) repeat;
+  mask: url("/images/patterns/walasuji.svg") 0 0 / var(--tile, 3rem) var(--tile, 3rem) repeat;
+}
+
 @layer components {
   /* ---------------------------------------------------- folio marks
      The four corner brackets of the logo, as printer's crop marks around a

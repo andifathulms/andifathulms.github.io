@@ -4,6 +4,8 @@ import { getPortfolioStats, getTrackProjects } from '@/lib/content';
 import { statusOf } from '@/lib/project';
 import { BRAND } from '@/lib/brand-colors';
 import { PROFILE } from '@/lib/profile';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
 // The site's default share image, one per locale: out/<locale>/og.png.
 // Pages without their own image (home, /work, /lab, about, contact, CV) point
@@ -58,6 +60,11 @@ function cropMarks() {
   ));
 }
 
+// The walasuji lattice along the bottom edge (DESIGN-SPEC §4.4, placement 2).
+const WALASUJI = `data:image/svg+xml;base64,${readFileSync(
+  path.join(process.cwd(), 'public/images/patterns/walasuji.svg')
+).toString('base64')}`;
+
 export async function GET(_req: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   const locale = raw === 'id' ? 'id' : 'en';
@@ -74,7 +81,21 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: BRAND.paper, padding: 64, gap: 48 }}>
+      <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', background: BRAND.paper, padding: 64, gap: 48 }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 28,
+            display: 'flex',
+            opacity: 0.12,
+            backgroundImage: `url(${WALASUJI})`,
+            backgroundRepeat: 'repeat',
+            backgroundSize: '28px 28px',
+          }}
+        />
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, height: '100%' }}>
           <div style={{ display: 'flex', fontSize: 22, color: BRAND.muted }}>AFM Studio</div>
           <div style={{ display: 'flex', marginTop: 28, fontSize: 60, lineHeight: 1.05, color: BRAND.ink }}>
