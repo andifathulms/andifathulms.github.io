@@ -86,7 +86,8 @@ export default function GovRegister({
               <p className="text-small text-prose [grid-area:num]">{row.headline.text}</p>
             ) : row.headline?.value ? (
               <p className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 [grid-area:num] lg:grid-cols-[6.5rem_minmax(0,1fr)] lg:max-[75rem]:grid-cols-1 lg:max-[75rem]:gap-y-0.5">
-                <span className="whitespace-nowrap font-heading text-[1.125rem] leading-[1.2] tracking-[-0.01em] text-ink lg:text-right lg:text-[1.375rem] lg:max-[75rem]:text-left">
+                {/* justify-self-end: a value wider than the column (Jejak's "50–5,000 m") grows to the left into the gap after the name, instead of into its label. */}
+                <span className="whitespace-nowrap font-heading text-[1.125rem] leading-[1.2] tracking-[-0.01em] text-ink lg:justify-self-end lg:text-right lg:text-[1.375rem] lg:max-[75rem]:justify-self-start lg:max-[75rem]:text-left">
                   {row.headline.value}
                 </span>
                 <span className="text-small text-muted">{row.headline.label}</span>

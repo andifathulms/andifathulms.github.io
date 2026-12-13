@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import HoverPrefetchLink from './HoverPrefetchLink';
+import ShapeGlyph from './ShapeGlyph';
 import { TextLink } from './ui/TextLink';
 
 export interface LabMapRow {
@@ -15,8 +16,8 @@ export interface LabMapRow {
 }
 
 /**
- * The lab as five typographic rows by problem shape (DESIGN-SPEC §5.7): no
- * thumbnails, no arrows, no government titles.
+ * The lab as five rows by problem shape (DESIGN-SPEC §5.7), each with its line
+ * glyph: no thumbnails, no arrows, no government titles.
  */
 export default function LabMap({
   title,
@@ -44,8 +45,11 @@ export default function LabMap({
             className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-y-2 border-b border-line py-5 [grid-template-areas:'what_n'_'ex_ex'_'all_all'] sm:grid-cols-12 sm:gap-x-(--col-gap) sm:[grid-template-areas:none]"
           >
             <div className="[grid-area:what] sm:col-span-5 sm:[grid-area:auto] lg:col-span-4">
-              <h3 className="font-heading text-h4 text-ink">{row.label}</h3>
-              <p className="mt-1 max-w-[22rem] text-small text-muted">{row.desc}</p>
+              <div className="flex items-center gap-3">
+                <ShapeGlyph shape={row.key} className="size-7 shrink-0 text-ink" />
+                <h3 className="font-heading text-h4 text-ink">{row.label}</h3>
+              </div>
+              <p className="mt-1 max-w-[22rem] text-small text-muted sm:pl-10">{row.desc}</p>
             </div>
             <p className="text-right font-heading text-[1.875rem] leading-none tracking-[-0.02em] text-ink tabular-nums [grid-area:n] sm:col-span-1 sm:text-[2.25rem] sm:[grid-area:auto]">
               {row.count}
